@@ -1,5 +1,6 @@
 import { motion, useScroll, useTransform, useSpring, useMotionValue } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { getAssetUrl } from "../../lib/assets";
 
 export function useMouseParallax(strength = 20) {
   const x = useMotionValue(0);
@@ -57,11 +58,56 @@ export function CharReveal({ text, className = "" }: { text: string; className?:
 }
 
 export function InitialLoader({ onComplete }: { onComplete: () => void }) {
-  useEffect(() => {
-    onComplete();
-  }, [onComplete]);
+  const onCompleteRef = useRef(onComplete);
+  onCompleteRef.current = onComplete;
 
-  return null;
+  useEffect(() => {
+    const t = setTimeout(() => onCompleteRef.current(), 3500);
+    return () => clearTimeout(t);
+  }, []);
+
+  return (
+    <motion.div
+      initial={{ opacity: 1 }}
+      exit={{ opacity: 0, y: -20 }}
+      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-muted"
+    >
+      <div className="relative flex items-center justify-center w-full h-full">
+        <motion.div
+          className="absolute"
+          initial={{ opacity: 1, filter: "blur(0px)" }}
+          animate={{ opacity: 0, scale: 0.95, filter: "blur(4px)" }}
+          transition={{ delay: 1.3, duration: 0.4 }}
+        >
+          <div className="relative">
+            <img
+              src={getAssetUrl("/Acceleron_Short_Logo.png")}
+              alt=""
+              className="h-16 md:h-24 object-contain drop-shadow-xl filter brightness-0 opacity-15"
+            />
+            <motion.img
+              src={getAssetUrl("/Acceleron_Short_Logo.png")}
+              alt="Acceleron Solutions"
+              className="absolute inset-0 h-16 md:h-24 object-contain drop-shadow-xl"
+              initial={{ clipPath: "inset(0 100% 0 0)" }}
+              animate={{ clipPath: "inset(0 0% 0 0)" }}
+              transition={{ duration: 1.1, ease: "easeInOut" }}
+            />
+          </div>
+        </motion.div>
+
+        <motion.img
+          src={getAssetUrl("/logo.png")}
+          alt="Acceleron Solutions"
+          className="absolute h-16 md:h-24 object-contain drop-shadow-xl"
+          initial={{ opacity: 0, scale: 1.05, filter: "blur(4px)" }}
+          animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+          transition={{ delay: 1.3, duration: 0.4 }}
+        />
+      </div>
+    </motion.div>
+  );
 }
 
 export function MagneticButton({

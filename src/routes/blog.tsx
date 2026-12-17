@@ -104,10 +104,11 @@ function BlogListingPage() {
               {CATEGORIES.map((cat) => (
                 <button
                   key={cat}
+                  type="button"
                   onClick={() => setSelectedCategory(cat)}
-                  className={`px-4 py-2 rounded-md text-xs font-semibold transition-all duration-200 ${selectedCategory === cat
-                    ? "bg-brand-red text-white"
-                    : "bg-white text-black hover:border-black border border-neutral-300"
+                  className={`px-4 py-2 rounded-md text-xs font-semibold transition-colors duration-200 cursor-pointer ${selectedCategory === cat
+                    ? "bg-brand-red text-white border border-transparent"
+                    : "bg-white text-black hover:bg-neutral-50 border border-neutral-300"
                     }`}
                 >
                   {cat}
@@ -119,20 +120,20 @@ function BlogListingPage() {
 
         {/* FEATURED ARTICLE SECTION */}
         {selectedCategory === "All Posts" && !searchQuery && featuredPost && (
-          <div id="featured-article" className="mb-16">
+          <div id="featured-article" className="mb-16 pb-12 border-b border-border/60">
             <Reveal>
               <Link
                 to="/blog/$slug"
                 params={{ slug: featuredPost.slug }}
-                className="group grid lg:grid-cols-12 gap-8 items-center rounded-md border border-neutral-200 bg-white p-6 sm:p-8 hover:border-black transition-all duration-300 overflow-hidden block"
+                className="card-link group grid lg:grid-cols-12 gap-8 items-center rounded-md bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red/60 focus-visible:ring-offset-2 overflow-hidden"
               >
-                <div className="lg:col-span-7 relative h-64 sm:h-80 lg:h-96 rounded-2xl overflow-hidden bg-muted">
+                <div className="lg:col-span-7 relative h-64 sm:h-80 lg:h-96 rounded-md overflow-hidden bg-muted">
                   <img
                     src={getAssetUrl(featuredPost.image)}
                     alt={featuredPost.title}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                   />
-                  <div className="absolute top-4 left-4 bg-brand-gradient text-white px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider shadow-md">
+                  <div className="absolute top-4 left-4 bg-brand-red text-white px-3 py-1 rounded-sm text-[11px] font-bold uppercase tracking-wider shadow-sm">
                     Featured Article
                   </div>
                 </div>
@@ -140,17 +141,16 @@ function BlogListingPage() {
                 <div className="lg:col-span-5 flex flex-col justify-between space-y-4">
                   <div className="space-y-3">
                     <div className="flex items-center gap-3 text-xs text-muted-foreground font-semibold">
-                      <span className="text-brand font-bold uppercase tracking-wider">
+                      <span className="text-brand-red font-bold uppercase tracking-wider">
                         SAP &amp; Enterprise Technology
                       </span>
                       <span>•</span>
-                      <span className="flex items-center gap-1">
-                        <Calendar className="h-3.5 w-3.5" />
+                      <span className="tcs-underline-subtle">
                         {featuredPost.date}
                       </span>
                     </div>
 
-                    <h2 className="text-2xl sm:text-3xl font-bold text-foreground group-hover:text-brand transition-colors leading-tight">
+                    <h2 className="text-2xl sm:text-3xl font-bold text-foreground leading-tight tcs-underline">
                       {featuredPost.title}
                     </h2>
 
@@ -177,9 +177,9 @@ function BlogListingPage() {
                         </div>
                       </div>
                     )}
-                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-brand group-hover:text-brand-red transition-colors">
-                      <span>Read Full Article</span>
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-foreground group-hover:text-brand-red transition-colors">
+                      <span className="tcs-underline-subtle">Read Full Article</span>
+                      <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                     </span>
                   </div>
                 </div>
@@ -203,7 +203,6 @@ function BlogListingPage() {
 
           {filteredPosts.length === 0 ? (
             <div className="text-center py-16 rounded-3xl border border-dashed border-border bg-card p-12">
-              <BookOpen className="h-12 w-12 text-muted-foreground mx-auto mb-4 opacity-50" />
               <h4 className="text-lg font-bold text-foreground mb-1">
                 No matching articles found
               </h4>
@@ -211,60 +210,61 @@ function BlogListingPage() {
                 Try searching with different keywords or switch categories.
               </p>
               <button
+                type="button"
                 onClick={() => {
                   setSelectedCategory("All Posts");
                   setSearchQuery("");
                 }}
-                className="rounded-full bg-brand-gradient px-6 py-2.5 text-xs font-bold text-white shadow-glow hover:scale-105 transition-all"
+                className="btn btn-primary btn-md"
               >
                 Reset Filters
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
               {filteredPosts.map((post, idx) => (
-                <Reveal key={post.slug} delay={(idx % 6) * 0.08}>
+                <Reveal key={post.slug} delay={(idx % 6) * 0.08} className="h-full">
                   <Link
                     to="/blog/$slug"
                     params={{ slug: post.slug }}
-                    className="group rounded-md border border-neutral-200 bg-white p-5 h-full flex flex-col justify-between hover:border-black transition-all duration-300 block"
+                    className="card-link group rounded-md h-full flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red/60 focus-visible:ring-offset-2"
                   >
                     <div>
                       {/* Thumbnail */}
-                      <div className="relative aspect-[16/10] rounded-md overflow-hidden mb-5 bg-black">
+                      <div className="relative aspect-[16/10] rounded-md overflow-hidden mb-4 bg-muted">
                         <img
                           src={getAssetUrl(post.image)}
                           alt={post.title}
                           loading="lazy"
-                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                          className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                         />
-                        <div className="absolute top-3 left-3 bg-black text-white px-2.5 py-1 rounded-sm text-[10px] font-bold uppercase tracking-wider">
+                        <div className="absolute top-3 left-3 bg-black/80 text-white px-2.5 py-1 rounded-sm text-[10px] font-bold uppercase tracking-wider">
                           {post.category}
                         </div>
                       </div>
 
                       {/* Meta: Read time & Date */}
-                      <div className="flex items-center gap-3 text-[11px] text-muted-foreground mb-2 font-medium">
-                        <span className="flex items-center gap-1">
-                          <Calendar className="h-3 w-3" /> {post.date}
+                      <div className="flex items-center gap-3 text-xs text-muted-foreground mb-2 font-medium">
+                        <span className="tcs-underline-subtle">
+                          {post.date}
                         </span>
                         <span>•</span>
-                        <span className="flex items-center gap-1">
-                          <Clock className="h-3 w-3" /> {post.readTime}
+                        <span>
+                          {post.readTime}
                         </span>
                       </div>
 
                       {/* Title & Excerpt */}
-                      <h4 className="text-lg font-bold text-foreground mb-2 group-hover:text-brand transition-colors line-clamp-2 leading-snug">
+                      <h4 className="text-lg sm:text-xl font-bold text-foreground mb-2 line-clamp-2 leading-snug tcs-underline">
                         {post.title}
                       </h4>
-                      <p className="text-xs text-muted-foreground line-clamp-3 leading-relaxed mb-4">
+                      <p className="text-xs sm:text-sm text-muted-foreground line-clamp-3 leading-relaxed mb-4">
                         {post.excerpt}
                       </p>
                     </div>
 
                     {/* Author & Read More */}
-                    <div className="pt-4 border-t border-border/50 flex items-center justify-between text-xs">
+                    <div className="pt-3 border-t border-border/50 flex items-center justify-between text-xs">
                       {post.author ? (
                         <div className="flex items-center gap-2 truncate pr-2">
                           <img
@@ -281,9 +281,9 @@ function BlogListingPage() {
                           Acceleron Engineering
                         </span>
                       )}
-                      <span className="font-bold text-brand group-hover:text-brand-red transition-colors flex items-center gap-1 shrink-0">
-                        <span>Read</span>
-                        <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                      <span className="font-bold text-foreground group-hover:text-brand-red transition-colors flex items-center gap-1 shrink-0">
+                        <span className="tcs-underline-subtle">Read</span>
+                        <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
                       </span>
                     </div>
                   </Link>

@@ -234,7 +234,7 @@ function ClientsPage() {
                 <div className="hidden sm:inline-flex items-center p-0.5 rounded-full border border-border bg-muted/40 shrink-0">
                   <button
                     onClick={() => setViewMode("cards")}
-                    className={`p-1.5 rounded-full text-xs transition-colors ${
+                    className={`px-3 py-1 rounded-full text-xs font-semibold transition-colors ${
                       viewMode === "cards"
                         ? "bg-card text-foreground shadow-xs"
                         : "text-muted-foreground hover:text-foreground"
@@ -242,11 +242,11 @@ function ClientsPage() {
                     title="Detailed Card View"
                     aria-label="Detailed Card View"
                   >
-                    <LayoutGrid className="h-3.5 w-3.5" />
+                    Cards
                   </button>
                   <button
                     onClick={() => setViewMode("logos")}
-                    className={`p-1.5 rounded-full text-xs transition-colors ${
+                    className={`px-3 py-1 rounded-full text-xs font-semibold transition-colors ${
                       viewMode === "logos"
                         ? "bg-card text-foreground shadow-xs"
                         : "text-muted-foreground hover:text-foreground"
@@ -254,7 +254,7 @@ function ClientsPage() {
                     title="Compact Logo Wall"
                     aria-label="Compact Logo Wall"
                   >
-                    <Grid3X3 className="h-3.5 w-3.5" />
+                    Logos
                   </button>
                 </div>
               </div>
@@ -267,16 +267,16 @@ function ClientsPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
                   {filteredClients.map((client, idx) => (
                     <Reveal key={client.id} delay={Math.min(0.2, (idx % 4) * 0.04)}>
-                      <div className="group relative flex flex-col justify-between p-5 rounded-lg border border-border bg-card hover:border-black hover:shadow-md transition-all duration-300 h-full">
+                      <div className="relative flex flex-col justify-between p-5 rounded-lg border border-border bg-card h-full">
                         <div>
-                          {/* Clean Logo Viewport - No clunky inner box borders */}
+                          {/* Clean Logo Viewport */}
                           <div className="h-20 w-full flex items-center justify-center p-2 mb-4 bg-white rounded-md border border-neutral-200">
                             <img
                               src={getAssetUrl(client.logo)}
                               alt={client.name}
                               loading="lazy"
                               decoding="async"
-                              className="max-h-12 w-auto max-w-[85%] object-contain transition-transform duration-300 group-hover:scale-105"
+                              className="max-h-12 w-auto max-w-[85%] object-contain"
                             />
                           </div>
 
@@ -284,7 +284,7 @@ function ClientsPage() {
                           <span className="text-[10px] font-bold uppercase tracking-wider text-brand-red block mb-1">
                             {client.category}
                           </span>
-                          <h3 className="text-sm font-bold text-foreground group-hover:text-brand-red transition-colors">
+                          <h3 className="text-sm font-bold text-foreground">
                             {client.name}
                           </h3>
 
@@ -302,15 +302,15 @@ function ClientsPage() {
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4">
                   {filteredClients.map((client, idx) => (
                     <Reveal key={client.id} delay={Math.min(0.2, (idx % 6) * 0.02)}>
-                      <div className="group relative flex flex-col items-center justify-center p-4 rounded-lg border border-border bg-card hover:border-black hover:shadow-sm transition-all h-28 text-center">
+                      <div className="relative flex flex-col items-center justify-center p-4 rounded-lg border border-border bg-card h-28 text-center">
                         <img
                           src={getAssetUrl(client.logo)}
                           alt={client.name}
                           loading="lazy"
                           decoding="async"
-                          className="max-h-12 w-auto max-w-[85%] object-contain transition-transform duration-300 group-hover:scale-105"
+                          className="max-h-12 w-auto max-w-[85%] object-contain"
                         />
-                        <span className="text-[11px] font-semibold text-foreground truncate max-w-full mt-2 group-hover:text-brand-red transition-colors">
+                        <span className="text-[11px] font-semibold text-foreground truncate max-w-full mt-2">
                           {client.name}
                         </span>
                       </div>
@@ -358,11 +358,8 @@ function ClientsPage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
               {ENGAGEMENT_PILLARS.map((item, idx) => (
                 <Reveal key={item.title} delay={idx * 0.1}>
-                  <div className="rounded-md border border-border bg-card p-6 sm:p-8 hover:border-black transition-colors shadow-xs h-full flex flex-col justify-between">
+                  <div className="rounded-md border border-border bg-card p-6 sm:p-8 shadow-xs h-full flex flex-col justify-between">
                     <div>
-                      <div className="flex items-center justify-start text-brand-red mb-6">
-                        <item.icon className="h-5 w-5" />
-                      </div>
                       <span className="text-[10px] font-bold uppercase tracking-wider text-brand-red block mb-1">
                         {item.subtitle}
                       </span>
@@ -370,9 +367,8 @@ function ClientsPage() {
                       <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
                     </div>
 
-                    <div className="pt-6 mt-6 border-t border-border/60 flex items-center justify-between text-xs font-semibold text-foreground">
+                    <div className="pt-6 mt-6 border-t border-border/60 text-xs font-semibold text-foreground">
                       <span>{item.highlight}</span>
-                      <CheckCircle2 className="h-4 w-4 text-emerald-600" />
                     </div>
                   </div>
                 </Reveal>
@@ -396,15 +392,15 @@ function ClientsPage() {
                     </p>
                     <div className="flex flex-wrap items-center gap-6 text-xs text-muted-foreground">
                       <div className="flex items-center gap-2">
-                        <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-brand-red shrink-0" aria-hidden="true" />
                         <span>Confidential Enterprise NDA</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-brand-red shrink-0" aria-hidden="true" />
                         <span>Dedicated Solution Architect</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-brand-red shrink-0" aria-hidden="true" />
                         <span>Fixed-Price / SLA Models</span>
                       </div>
                     </div>
@@ -416,7 +412,6 @@ function ClientsPage() {
                       hash="form"
                       className="inline-flex items-center justify-center gap-2 rounded-md bg-brand-red hover:bg-brand-red-dark text-white px-6 py-3.5 text-sm font-semibold shadow-sm transition-all"
                     >
-                      <Calendar className="h-4 w-4" />
                       <span>Schedule Executive Briefing</span>
                       <ArrowRight className="h-4 w-4 ml-1" />
                     </Link>
@@ -424,7 +419,6 @@ function ClientsPage() {
                       to="/about"
                       className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-card hover:bg-muted/50 text-foreground px-6 py-3.5 text-sm font-semibold transition-colors"
                     >
-                      <Building2 className="h-4 w-4" />
                       <span>Explore Our Heritage</span>
                       <ArrowUpRight className="h-4 w-4 ml-1" />
                     </Link>

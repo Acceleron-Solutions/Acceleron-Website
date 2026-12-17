@@ -67,8 +67,7 @@ export function CsrCollageCard({
 
         {/* Top Badges */}
         <div className="absolute top-3 left-3 z-20 pointer-events-none">
-          <span className="inline-flex items-center gap-1.5 rounded-sm bg-brand-red text-white px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
-            <Heart className="h-3 w-3 fill-white" />
+          <span className="inline-flex items-center rounded-sm bg-brand-red text-white px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
             {initiative.kicker}
           </span>
         </div>
@@ -163,8 +162,7 @@ export function CsrCollageCard({
         </div>
       ) : (
         <div className="mt-2.5 px-1 flex items-center justify-between text-[11px] text-muted-foreground font-medium">
-          <span className="flex items-center gap-1.5">
-            <Sparkles className="h-3 w-3 text-brand-red" />
+          <span>
             Acceleron Cares Initiative Spotlight
           </span>
           <button

@@ -466,14 +466,12 @@ export function Nav() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 bg-[#1E2222] text-white transition-all duration-200 ${
-          scrolled && !activeDropdown ? "shadow-lg shadow-black/25" : ""
-        }`}
+        className={`fixed inset-x-0 top-0 z-50 bg-[#1E2222] text-white transition-all duration-200 ${scrolled && !activeDropdown ? "shadow-lg shadow-black/25" : ""
+          }`}
       >
         <div
-          className={`mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 transition-[height] duration-200 ${
-            scrolled ? "h-14 lg:h-16" : "h-16 lg:h-[72px]"
-          }`}
+          className={`mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 transition-[height] duration-200 ${scrolled ? "h-14 lg:h-16" : "h-16 lg:h-[72px]"
+            }`}
         >
           {/* Left Cluster: Pure White Brand Wordmark + Left-Aligned TCS Navigation Links */}
           <div className="flex items-center gap-8 xl:gap-12 min-w-0">
@@ -487,9 +485,9 @@ export function Nav() {
               }}
             >
               <img
-                src={getAssetUrl("/logo.png")}
+                src={getAssetUrl("/Acceleronwhitelogo.png")}
                 alt="Acceleron Solutions"
-                className="h-9 sm:h-10 lg:h-11 w-auto object-contain border-0 outline-none brightness-0 invert opacity-95 transition-opacity hover:opacity-100"
+                className="h-9 sm:h-10 lg:h-11 w-auto object-contain border-0 outline-none opacity-95 transition-opacity hover:opacity-100"
               />
             </Link>
 
@@ -528,17 +526,15 @@ export function Nav() {
                           }
                           setActiveDropdown(isOpen ? null : (l.dropdown ?? null));
                         }}
-                        className={`relative flex items-center gap-1.5 py-2 text-[14.5px] xl:text-[15px] tracking-normal transition-colors cursor-pointer outline-hidden focus:outline-hidden focus-visible:ring-1 focus-visible:ring-white/75 focus-visible:rounded-xs ${
-                          isOpen || active
+                        className={`relative flex items-center gap-1.5 py-2 text-[14.5px] xl:text-[15px] tracking-normal transition-colors cursor-pointer outline-hidden focus:outline-hidden focus-visible:ring-1 focus-visible:ring-white/75 focus-visible:rounded-xs ${isOpen || active
                             ? "text-white font-medium"
                             : "text-[#C8CDD2] hover:text-white font-normal"
-                        }`}
+                          }`}
                       >
                         <span>{l.label}</span>
                         <ChevronDown
-                          className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                            isOpen ? "rotate-180 text-white" : "text-white/70"
-                          }`}
+                          className={`h-3.5 w-3.5 transition-transform duration-200 ${isOpen ? "rotate-180 text-white" : "text-white/70"
+                            }`}
                         />
                         {(isOpen || active) && (
                           <span
@@ -551,11 +547,10 @@ export function Nav() {
                       <Link
                         to={l.href as any}
                         onClick={() => setActiveDropdown(null)}
-                        className={`relative flex items-center py-2 text-[14.5px] xl:text-[15px] tracking-normal transition-colors outline-hidden focus:outline-hidden focus-visible:ring-1 focus-visible:ring-white/75 focus-visible:rounded-xs ${
-                          active
+                        className={`relative flex items-center py-2 text-[14.5px] xl:text-[15px] tracking-normal transition-colors outline-hidden focus:outline-hidden focus-visible:ring-1 focus-visible:ring-white/75 focus-visible:rounded-xs ${active
                             ? "text-white font-medium"
                             : "text-[#C8CDD2] hover:text-white font-normal"
-                        }`}
+                          }`}
                       >
                         <span>{l.label}</span>
                         {active && (
@@ -644,243 +639,235 @@ export function Nav() {
               if (timeoutRef.current) clearTimeout(timeoutRef.current);
             }}
             onMouseLeave={handleMouseLeave}
-            className={`fixed inset-x-0 ${
-              scrolled ? "top-14 lg:top-16" : "top-16 lg:top-[72px]"
-            } w-full z-40 bg-[#1E2222] text-white border-b border-white/15 shadow-2xl hidden lg:block animate-in fade-in duration-150`}
+            className={`fixed inset-x-0 ${scrolled ? "top-14 lg:top-16" : "top-16 lg:top-[72px]"
+              } w-full z-40 bg-[#1E2222] text-white border-b border-white/15 shadow-2xl hidden lg:block animate-in fade-in duration-150`}
           >
-              <div className="mx-auto max-w-7xl px-4 sm:px-6 py-10 lg:py-12">
-                {activeDropdown === "services" ? (
-                  <div className="grid grid-cols-12 gap-8 lg:gap-12 items-start">
-                    {/* Column 1: Editorial Intro Summary (3 cols) */}
-                    <div className="col-span-3 pr-2">
-                      <h3 className="text-2xl font-normal tracking-tight text-white leading-[1.25]">
-                        {activePractice.headline}
-                      </h3>
-                      <p className="mt-3 text-[13.5px] text-[#A3A8AE] leading-relaxed">
-                        {activePractice.narrative}
-                      </p>
-                      <div className="mt-6">
+            <div className="mx-auto max-w-7xl px-4 sm:px-6 py-10 lg:py-12">
+              {activeDropdown === "services" ? (
+                <div className="grid grid-cols-12 gap-8 lg:gap-12 items-start">
+                  {/* Column 1: Editorial Intro Summary (3 cols) */}
+                  <div className="col-span-3 pr-2">
+                    <h3 className="text-2xl font-normal tracking-tight text-white leading-[1.25]">
+                      {activePractice.headline}
+                    </h3>
+                    <p className="mt-3 text-[13.5px] text-[#A3A8AE] leading-relaxed">
+                      {activePractice.narrative}
+                    </p>
+                    <div className="mt-6">
+                      <Link
+                        to={activePractice.hubHref as any}
+                        onClick={() => setActiveDropdown(null)}
+                        className="inline-flex items-center gap-2 text-sm font-medium text-white hover:text-[#E5E7EB] transition-colors group"
+                      >
+                        <span>{activePractice.hubCta}</span>
+                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                      </Link>
+                    </div>
+                  </div>
+
+                  {/* Column 2: Clean Divider-Separated Practice Selector with Chevrons (3 cols) */}
+                  <div className="col-span-3">
+                    {MEGA_PRACTICES.map((p) => {
+                      const isSelected = selectedPracticeId === p.id;
+                      return (
                         <Link
-                          to={activePractice.hubHref as any}
+                          key={p.id}
+                          to={p.hubHref as any}
                           onClick={() => setActiveDropdown(null)}
-                          className="inline-flex items-center gap-2 text-sm font-medium text-white hover:text-[#E5E7EB] transition-colors group"
-                        >
-                          <span>{activePractice.hubCta}</span>
-                          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                        </Link>
-                      </div>
-                    </div>
-
-                    {/* Column 2: Clean Divider-Separated Practice Selector with Chevrons (3 cols) */}
-                    <div className="col-span-3">
-                      {MEGA_PRACTICES.map((p) => {
-                        const isSelected = selectedPracticeId === p.id;
-                        return (
-                          <Link
-                            key={p.id}
-                            to={p.hubHref as any}
-                            onClick={() => setActiveDropdown(null)}
-                            onMouseEnter={() => setSelectedPracticeId(p.id)}
-                            onFocus={() => setSelectedPracticeId(p.id)}
-                            className={`group flex items-center justify-between w-full border-b border-white/15 py-3.5 transition-colors text-left ${
-                              isSelected
-                                ? "text-white font-medium border-white/35"
-                                : "text-[#A3A8AE] hover:text-white"
+                          onMouseEnter={() => setSelectedPracticeId(p.id)}
+                          onFocus={() => setSelectedPracticeId(p.id)}
+                          className={`group flex items-center justify-between w-full border-b border-white/15 py-3.5 transition-colors text-left ${isSelected
+                              ? "text-white font-medium border-white/35"
+                              : "text-[#A3A8AE] hover:text-white"
                             }`}
-                          >
-                            <span className="text-[15px] leading-snug pr-3">
-                              {p.name}
-                            </span>
-                            <ChevronRight
-                              className={`h-4 w-4 shrink-0 transition-transform ${
-                                isSelected
-                                  ? "text-white translate-x-0.5"
-                                  : "text-white/45 group-hover:text-white group-hover:translate-x-0.5"
+                        >
+                          <span className="text-[15px] leading-snug pr-3">
+                            {p.name}
+                          </span>
+                          <ChevronRight
+                            className={`h-4 w-4 shrink-0 transition-transform ${isSelected
+                                ? "text-white translate-x-0.5"
+                                : "text-white/45 group-hover:text-white group-hover:translate-x-0.5"
                               }`}
-                            />
-                          </Link>
-                        );
-                      })}
-                    </div>
+                          />
+                        </Link>
+                      );
+                    })}
+                  </div>
 
-                    {/* Column 3: Sub-Services / Product Hubs in Clean Borderless Dark List (6 cols) */}
-                    <div className="col-span-6 pl-2">
-                      {selectedPracticeId === "products" ? (
-                        <>
-                          <div className="grid grid-cols-2 gap-x-8">
-                            {PRODUCT_HUBS.map((hub) => (
-                              <Link
-                                key={hub.name}
-                                to={hub.href as any}
-                                onClick={() => setActiveDropdown(null)}
-                                className="group flex items-center justify-between gap-3 border-b border-white/15 py-3.5 transition-colors"
-                              >
-                                <div className="min-w-0">
-                                  <div className="text-[14.5px] font-normal text-[#E5E7EB] group-hover:text-white transition-colors">
-                                    {hub.name}
-                                  </div>
-                                  <div className="text-xs text-[#9BA1A8] mt-0.5 line-clamp-1">
-                                    {hub.desc}
-                                  </div>
+                  {/* Column 3: Sub-Services / Product Hubs in Clean Borderless Dark List (6 cols) */}
+                  <div className="col-span-6 pl-2">
+                    {selectedPracticeId === "products" ? (
+                      <>
+                        <div className="grid grid-cols-2 gap-x-8">
+                          {PRODUCT_HUBS.map((hub) => (
+                            <Link
+                              key={hub.name}
+                              to={hub.href as any}
+                              onClick={() => setActiveDropdown(null)}
+                              className="group flex items-center justify-between gap-3 border-b border-white/15 py-3.5 transition-colors"
+                            >
+                              <div className="min-w-0">
+                                <div className="text-[14.5px] font-normal text-[#E5E7EB] group-hover:text-white transition-colors">
+                                  {hub.name}
                                 </div>
-                                <ChevronRight className="h-4 w-4 text-white/40 group-hover:text-white group-hover:translate-x-0.5 transition-all shrink-0" />
+                                <div className="text-xs text-[#9BA1A8] mt-0.5 line-clamp-1">
+                                  {hub.desc}
+                                </div>
+                              </div>
+                              <ChevronRight className="h-4 w-4 text-white/40 group-hover:text-white group-hover:translate-x-0.5 transition-all shrink-0" />
+                            </Link>
+                          ))}
+                        </div>
+
+                        <div className="mt-6">
+                          <div className="grid grid-cols-3 gap-x-6 gap-y-2.5">
+                            {PRODUCTS.slice(0, 6).map((prod) => (
+                              <Link
+                                key={prod.name}
+                                to={prod.href as any}
+                                onClick={() => setActiveDropdown(null)}
+                                className="group flex items-center justify-between text-[13px] text-[#A3A8AE] hover:text-white transition-colors py-1"
+                              >
+                                <span className="truncate">{prod.name}</span>
+                                <ArrowRight className="h-3 w-3 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all shrink-0 text-white" />
                               </Link>
                             ))}
                           </div>
+                          <div className="mt-5">
+                            <Link
+                              to="/products"
+                              onClick={() => setActiveDropdown(null)}
+                              className="inline-flex items-center gap-2 text-xs font-medium text-white hover:text-[#D0D4D9] transition-colors group"
+                            >
+                              <span>Explore All Platforms</span>
+                              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                            </Link>
+                          </div>
+                        </div>
+                      </>
+                    ) : (
+                      (() => {
+                        const subServices: MegaSubItem[] = activePractice.subItems
+                          ? activePractice.subItems
+                          : activePractice.categoryMap
+                            ? SUB_SERVICES_DATA.filter((sub) =>
+                              activePractice.categoryMap!.includes(sub.category),
+                            ).map((sub) => ({
+                              title: sub.title,
+                              href: getSubUrl(activePractice.hubHref, sub.title),
+                              slug: sub.slug,
+                              desc: sub.desc,
+                            }))
+                            : [];
 
-                          <div className="mt-6">
-                            <div className="grid grid-cols-3 gap-x-6 gap-y-2.5">
-                              {PRODUCTS.slice(0, 6).map((prod) => (
-                                <Link
-                                  key={prod.name}
-                                  to={prod.href as any}
-                                  onClick={() => setActiveDropdown(null)}
-                                  className="group flex items-center justify-between text-[13px] text-[#A3A8AE] hover:text-white transition-colors py-1"
-                                >
-                                  <span className="truncate">{prod.name}</span>
-                                  <ArrowRight className="h-3 w-3 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all shrink-0 text-white" />
-                                </Link>
-                              ))}
+                        return (
+                          <>
+                            <div className="grid grid-cols-2 gap-x-8">
+                              {subServices.map((sub) => {
+                                const subUrl = sub.href;
+                                const isSubActive = location.pathname === subUrl;
+                                return (
+                                  <Link
+                                    key={sub.slug || sub.title}
+                                    to={subUrl as any}
+                                    onClick={() => setActiveDropdown(null)}
+                                    className={`group flex items-center justify-between border-b py-3.5 text-[14px] transition-colors ${isSubActive
+                                        ? "border-white/35 text-white font-medium"
+                                        : "border-white/15 text-[#B4B9BE] hover:text-white"
+                                      }`}
+                                  >
+                                    <span className="truncate pr-3">{sub.title}</span>
+                                    <ArrowRight
+                                      className={`h-3.5 w-3.5 transition-all text-white shrink-0 ${isSubActive
+                                          ? "opacity-100"
+                                          : "opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0"
+                                        }`}
+                                    />
+                                  </Link>
+                                );
+                              })}
                             </div>
-                            <div className="mt-5">
+                            <div className="mt-6">
                               <Link
-                                to="/products"
+                                to="/services"
                                 onClick={() => setActiveDropdown(null)}
                                 className="inline-flex items-center gap-2 text-xs font-medium text-white hover:text-[#D0D4D9] transition-colors group"
                               >
-                                <span>Explore All Platforms</span>
+                                <span>View All Services &amp; Practices</span>
                                 <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                               </Link>
                             </div>
-                          </div>
-                        </>
-                      ) : (
-                        (() => {
-                          const subServices: MegaSubItem[] = activePractice.subItems
-                            ? activePractice.subItems
-                            : activePractice.categoryMap
-                            ? SUB_SERVICES_DATA.filter((sub) =>
-                                activePractice.categoryMap!.includes(sub.category),
-                              ).map((sub) => ({
-                                title: sub.title,
-                                href: getSubUrl(activePractice.hubHref, sub.title),
-                                slug: sub.slug,
-                                desc: sub.desc,
-                              }))
-                            : [];
-
-                          return (
-                            <>
-                              <div className="grid grid-cols-2 gap-x-8">
-                                {subServices.map((sub) => {
-                                  const subUrl = sub.href;
-                                  const isSubActive = location.pathname === subUrl;
-                                  return (
-                                    <Link
-                                      key={sub.slug || sub.title}
-                                      to={subUrl as any}
-                                      onClick={() => setActiveDropdown(null)}
-                                      className={`group flex items-center justify-between border-b py-3.5 text-[14px] transition-colors ${
-                                        isSubActive
-                                          ? "border-white/35 text-white font-medium"
-                                          : "border-white/15 text-[#B4B9BE] hover:text-white"
-                                      }`}
-                                    >
-                                      <span className="truncate pr-3">{sub.title}</span>
-                                      <ArrowRight
-                                        className={`h-3.5 w-3.5 transition-all text-white shrink-0 ${
-                                          isSubActive
-                                            ? "opacity-100"
-                                            : "opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0"
-                                        }`}
-                                      />
-                                    </Link>
-                                  );
-                                })}
-                              </div>
-                              <div className="mt-6">
-                                <Link
-                                  to="/services"
-                                  onClick={() => setActiveDropdown(null)}
-                                  className="inline-flex items-center gap-2 text-xs font-medium text-white hover:text-[#D0D4D9] transition-colors group"
-                                >
-                                  <span>View All Services &amp; Practices</span>
-                                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-                                </Link>
-                              </div>
-                            </>
-                          );
-                        })()
-                      )}
-                    </div>
-                  </div>
-                ) : (
-                  <div className="grid grid-cols-12 gap-8 lg:gap-12 items-start">
-                    {/* Left Column: Organization & Heritage (4 cols) */}
-                    <div className="col-span-4 pr-4">
-                      <h3 className="text-2xl font-normal tracking-tight text-white leading-[1.25]">
-                        Built on Legacy. Driven by Innovation.
-                      </h3>
-                      <p className="mt-3 text-[13.5px] text-[#A3A8AE] leading-relaxed">
-                        Acceleron Solutions is the enterprise technology arm of the Gainwell Group, engineering high-impact digital transformation through SAP, Zoho, predictive AI, and cloud architectures.
-                      </p>
-                      <div className="mt-6">
-                        <Link
-                          to="/about"
-                          onClick={() => setActiveDropdown(null)}
-                          className="inline-flex items-center gap-2 text-sm font-medium text-white hover:text-[#D0D4D9] transition-colors group"
-                        >
-                          <span>Learn About Our Heritage</span>
-                          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                        </Link>
-                      </div>
-                    </div>
-
-                    {/* Right Column: Clean TCS Divider Rows without Boxed Cards (8 cols) */}
-                    <div className="col-span-8 grid grid-cols-2 gap-x-10 pl-2">
-                      {WHO_WE_ARE.map((item) => {
-                        const isItemActive =
-                          location.pathname === item.href ||
-                          location.pathname.startsWith(`${item.href}/`);
-                        return (
-                          <Link
-                            key={item.name}
-                            to={item.href as any}
-                            onClick={() => setActiveDropdown(null)}
-                            className={`group flex items-center justify-between gap-4 border-b py-4 transition-colors ${
-                              isItemActive
-                                ? "border-white/35 text-white"
-                                : "border-white/15 text-white/90 hover:text-white hover:border-white/30"
-                            }`}
-                          >
-                            <div className="min-w-0 flex-1">
-                              <div
-                                className={`text-[15px] transition-colors ${
-                                  isItemActive
-                                    ? "text-white font-medium"
-                                    : "text-[#E5E7EB] group-hover:text-white font-normal"
-                                }`}
-                              >
-                                {item.name}
-                              </div>
-                              <p className="text-xs text-[#9BA1A8] mt-1 line-clamp-1">
-                                {item.desc}
-                              </p>
-                            </div>
-                            <ChevronRight
-                              className={`h-4 w-4 shrink-0 transition-all ${
-                                isItemActive
-                                  ? "text-white translate-x-0.5"
-                                  : "text-white/45 group-hover:text-white group-hover:translate-x-0.5"
-                              }`}
-                            />
-                          </Link>
+                          </>
                         );
-                      })}
+                      })()
+                    )}
+                  </div>
+                </div>
+              ) : (
+                <div className="grid grid-cols-12 gap-8 lg:gap-12 items-start">
+                  {/* Left Column: Organization & Heritage (4 cols) */}
+                  <div className="col-span-4 pr-4">
+                    <h3 className="text-2xl font-normal tracking-tight text-white leading-[1.25]">
+                      Built on Legacy. Driven by Innovation.
+                    </h3>
+                    <p className="mt-3 text-[13.5px] text-[#A3A8AE] leading-relaxed">
+                      Acceleron Solutions is the enterprise technology arm of the Gainwell Group, engineering high-impact digital transformation through SAP, Zoho, predictive AI, and cloud architectures.
+                    </p>
+                    <div className="mt-6">
+                      <Link
+                        to="/about"
+                        onClick={() => setActiveDropdown(null)}
+                        className="inline-flex items-center gap-2 text-sm font-medium text-white hover:text-[#D0D4D9] transition-colors group"
+                      >
+                        <span>Learn About Our Heritage</span>
+                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                      </Link>
                     </div>
                   </div>
-                )}
-              </div>
+
+                  {/* Right Column: Clean TCS Divider Rows without Boxed Cards (8 cols) */}
+                  <div className="col-span-8 grid grid-cols-2 gap-x-10 pl-2">
+                    {WHO_WE_ARE.map((item) => {
+                      const isItemActive =
+                        location.pathname === item.href ||
+                        location.pathname.startsWith(`${item.href}/`);
+                      return (
+                        <Link
+                          key={item.name}
+                          to={item.href as any}
+                          onClick={() => setActiveDropdown(null)}
+                          className={`group flex items-center justify-between gap-4 border-b py-4 transition-colors ${isItemActive
+                              ? "border-white/35 text-white"
+                              : "border-white/15 text-white/90 hover:text-white hover:border-white/30"
+                            }`}
+                        >
+                          <div className="min-w-0 flex-1">
+                            <div
+                              className={`text-[15px] transition-colors ${isItemActive
+                                  ? "text-white font-medium"
+                                  : "text-[#E5E7EB] group-hover:text-white font-normal"
+                                }`}
+                            >
+                              {item.name}
+                            </div>
+                            <p className="text-xs text-[#9BA1A8] mt-1 line-clamp-1">
+                              {item.desc}
+                            </p>
+                          </div>
+                          <ChevronRight
+                            className={`h-4 w-4 shrink-0 transition-all ${isItemActive
+                                ? "text-white translate-x-0.5"
+                                : "text-white/45 group-hover:text-white group-hover:translate-x-0.5"
+                              }`}
+                          />
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
         </>
       )}
@@ -892,9 +879,8 @@ export function Nav() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className={`lg:hidden fixed inset-x-0 ${
-              scrolled ? "top-14" : "top-16"
-            } bg-[#1E2222] text-white border-b border-white/15 shadow-2xl max-h-[calc(100vh-4rem)] overflow-y-auto z-40`}
+            className={`lg:hidden fixed inset-x-0 ${scrolled ? "top-14" : "top-16"
+              } bg-[#1E2222] text-white border-b border-white/15 shadow-2xl max-h-[calc(100vh-4rem)] overflow-y-auto z-40`}
           >
             <div className="mx-auto max-w-7xl px-4 py-5 flex flex-col gap-1">
               {NAV_LINKS.map((l) => (
@@ -910,14 +896,12 @@ export function Nav() {
                         className="flex w-full items-center justify-between py-3.5 text-sm font-medium text-white hover:text-white/90 transition-colors cursor-pointer"
                         aria-expanded={mobileExpanded === "services"}
                       >
-                        <span className="flex items-center gap-2.5">
-                          <Layers className="h-4 w-4 text-brand-red" />
+                        <span>
                           {l.label}
                         </span>
                         <ChevronDown
-                          className={`h-4 w-4 text-white/70 transition-transform duration-200 ${
-                            mobileExpanded === "services" ? "rotate-180 text-white" : ""
-                          }`}
+                          className={`h-4 w-4 text-white/70 transition-transform duration-200 ${mobileExpanded === "services" ? "rotate-180 text-white" : ""
+                            }`}
                         />
                       </button>
                       <AnimatePresence>
@@ -960,14 +944,12 @@ export function Nav() {
                         className="flex w-full items-center justify-between py-3.5 text-sm font-medium text-white hover:text-white/90 transition-colors cursor-pointer"
                         aria-expanded={mobileExpanded === "who-we-are"}
                       >
-                        <span className="flex items-center gap-2.5">
-                          <Building2 className="h-4 w-4 text-brand-red" />
+                        <span>
                           {l.label}
                         </span>
                         <ChevronDown
-                          className={`h-4 w-4 text-white/70 transition-transform duration-200 ${
-                            mobileExpanded === "who-we-are" ? "rotate-180 text-white" : ""
-                          }`}
+                          className={`h-4 w-4 text-white/70 transition-transform duration-200 ${mobileExpanded === "who-we-are" ? "rotate-180 text-white" : ""
+                            }`}
                         />
                       </button>
                       <AnimatePresence>

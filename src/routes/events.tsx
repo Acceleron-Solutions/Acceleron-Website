@@ -141,19 +141,18 @@ function EventsPage() {
             <Reveal key={evt.id}>
               <div className="rounded-md border border-neutral-200 bg-white p-6 sm:p-10 relative overflow-hidden">
                 <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-gradient text-white shadow-md">
-                    <Sparkles className="h-3.5 w-3.5" />
+                  <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-gradient text-white shadow-md">
                     {evt.badge}
                   </span>
                   <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-muted-foreground">
-                    <span className="flex items-center gap-1.5 bg-muted/50 px-3 py-1.5 rounded-full border border-border">
-                      <Calendar className="h-4 w-4 text-brand" /> {evt.date}
+                    <span className="bg-muted/50 px-3 py-1.5 rounded-full border border-border">
+                      {evt.date}
                     </span>
-                    <span className="flex items-center gap-1.5 bg-muted/50 px-3 py-1.5 rounded-full border border-border">
-                      <Clock className="h-4 w-4 text-brand" /> {evt.time}
+                    <span className="bg-muted/50 px-3 py-1.5 rounded-full border border-border">
+                      {evt.time}
                     </span>
-                    <span className="flex items-center gap-1.5 bg-muted/50 px-3 py-1.5 rounded-full border border-border">
-                      <Video className="h-4 w-4 text-brand-red" /> {evt.format}
+                    <span className="bg-muted/50 px-3 py-1.5 rounded-full border border-border">
+                      {evt.format}
                     </span>
                   </div>
                 </div>
@@ -177,7 +176,7 @@ function EventsPage() {
                             key={aIdx}
                             className="flex items-start gap-2.5 text-xs sm:text-sm text-foreground/80 font-medium"
                           >
-                            <CheckCircle2 className="h-4 w-4 text-brand shrink-0 mt-0.5" />
+                            <span className="h-1.5 w-1.5 rounded-full bg-brand-red shrink-0 mt-2" aria-hidden="true" />
                             <span>{item}</span>
                           </li>
                         ))}
@@ -192,10 +191,7 @@ function EventsPage() {
                       </div>
                       <div className="space-y-3">
                         {evt.speakers.map((spk, sIdx) => (
-                          <div key={sIdx} className="flex items-center gap-3">
-                            <div className="h-10 w-10 rounded-md border border-neutral-300 text-brand-red flex items-center justify-center font-bold text-xs shrink-0">
-                              <Users className="h-5 w-5" />
-                            </div>
+                          <div key={sIdx}>
                             <div>
                               <div className="text-xs font-bold text-foreground">
                                 {spk.name}
@@ -254,12 +250,12 @@ function EventsPage() {
           </div>
         </Reveal>
 
-        <div className="grid grid-cols-2 gap-2.5 sm:gap-6 md:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 md:gap-10">
           {PAST_EVENTS.map((past, pIdx) => (
             <Reveal key={past.id} delay={pIdx * 0.08} className="h-full">
-              <div className="rounded-md border border-neutral-200 bg-white p-3 sm:p-6 md:p-8 h-full flex flex-col justify-between hover:border-black transition-all duration-300">
+              <article className="tcs-card group h-full flex flex-col justify-between">
                 <div>
-                  <div className="relative aspect-[16/10] sm:aspect-[16/9] rounded-xl sm:rounded-2xl overflow-hidden mb-3 sm:mb-5 bg-muted/40 flex items-center justify-center">
+                  <div className="relative aspect-[16/10] sm:aspect-[16/9] rounded-md overflow-hidden mb-4 bg-muted/40 flex items-center justify-center">
                     {/* Ambient blurred backdrop prevents blank space while avoiding crop */}
                     <img
                       src={getAssetUrl(past.image)}
@@ -271,43 +267,45 @@ function EventsPage() {
                       src={getAssetUrl(past.image)}
                       alt={past.title}
                       loading="lazy"
-                      className="relative z-10 max-h-full max-w-full object-contain transition-transform duration-500 hover:scale-105"
+                      className="relative z-10 max-h-full max-w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                     />
-                    <div className="absolute top-2 left-2 sm:top-3 sm:left-3 z-20 bg-black/70 backdrop-blur-md text-white px-2 py-0.5 sm:px-3 sm:py-1 rounded-full text-[8px] sm:text-[10px] font-bold uppercase tracking-wider">
+                    <div className="absolute top-3 left-3 z-20 bg-black/75 backdrop-blur-sm text-white px-2.5 py-1 rounded-sm text-[10px] font-bold uppercase tracking-wider">
                       {past.category}
                     </div>
                   </div>
 
-                  <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4 text-[10px] sm:text-xs text-muted-foreground mb-2 sm:mb-3 font-semibold">
-                    <span className="flex items-center gap-1.5">
-                      <Calendar className="h-3.5 w-3.5 text-brand" /> {past.date}
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground mb-2 font-medium">
+                    <span className="tcs-underline-subtle">
+                      {past.date}
                     </span>
                     <span>•</span>
-                    <span className="flex items-center gap-1.5">
-                      <MapPin className="h-3.5 w-3.5 text-brand" /> {past.location}
+                    <span>
+                      {past.location}
                     </span>
                   </div>
 
-                  <h3 className="text-xs sm:text-lg md:text-xl font-bold text-foreground mb-1.5 sm:mb-2 leading-snug line-clamp-2">
-                    {past.title}
+                  <h3 className="text-lg sm:text-xl font-bold text-foreground mb-2 leading-snug line-clamp-2">
+                    <Link
+                      to="/contact"
+                      className="card-link text-foreground tcs-underline after:absolute after:inset-0 focus:outline-none"
+                    >
+                      {past.title}
+                    </Link>
                   </h3>
 
-                  <p className="text-[10px] sm:text-xs md:text-sm text-muted-foreground leading-relaxed mb-2.5 sm:mb-4 line-clamp-2 sm:line-clamp-3">
+                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-4 line-clamp-3">
                     {past.description}
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-border/50 flex items-center justify-between text-xs font-bold">
-                  <span className="text-muted-foreground">Session Completed</span>
-                  <Link
-                    to="/contact"
-                    className="text-brand hover:text-brand-red transition-colors inline-flex items-center gap-1"
-                  >
-                    <span>Request Deck &amp; Video</span>
-                    <Download className="h-3.5 w-3.5" />
-                  </Link>
+                <div className="pt-3 border-t border-border/50 flex items-center justify-between text-xs font-bold">
+                  <span className="text-muted-foreground font-medium">Session Completed</span>
+                  <span className="text-foreground group-hover:text-brand-red transition-colors inline-flex items-center gap-1.5">
+                    <span className="tcs-underline-subtle">Request Deck &amp; Video</span>
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                  </span>
                 </div>
-              </div>
+              </article>
             </Reveal>
           ))}
         </div>

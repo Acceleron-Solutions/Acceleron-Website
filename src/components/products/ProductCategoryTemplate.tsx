@@ -191,7 +191,7 @@ export function ProductCategoryTemplate({ data }: ProductCategoryTemplateProps) 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {data.products.map((prod, pIdx) => (
               <Reveal key={prod.name} delay={pIdx * 0.06} className="h-full">
-                <div className="group rounded-md border border-border bg-card p-6 sm:p-7 h-full shadow-xs hover:border-black transition-colors flex flex-col justify-between">
+                <article className="tcs-card group rounded-md border border-border bg-card p-6 sm:p-7 h-full shadow-xs flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between gap-3 mb-5">
                       <ProductCardIcon
@@ -206,8 +206,13 @@ export function ProductCategoryTemplate({ data }: ProductCategoryTemplateProps) 
                       </span>
                     </div>
 
-                    <h3 className="text-xl font-bold text-foreground mb-3 group-hover:text-brand-red transition-colors">
-                      <Link to={prod.href as any}>{prod.name}</Link>
+                    <h3 className="text-xl font-bold text-foreground mb-3 leading-snug">
+                      <Link
+                        to={prod.href as any}
+                        className="card-link text-foreground tcs-underline after:absolute after:inset-0 focus:outline-none"
+                      >
+                        {prod.name}
+                      </Link>
                     </h3>
 
                     <p className="text-muted-foreground text-sm leading-relaxed mb-6">
@@ -221,7 +226,7 @@ export function ProductCategoryTemplate({ data }: ProductCategoryTemplateProps) 
                         </div>
                         {prod.features.map((feat, fIdx) => (
                           <div key={fIdx} className="flex items-start gap-2.5 text-xs text-black">
-                            <CheckCircle2 className="h-3.5 w-3.5 text-brand-red shrink-0 mt-0.5" />
+                            <span className="h-1.5 w-1.5 rounded-full bg-brand-red shrink-0 mt-1.5" aria-hidden="true" />
                             <span>{feat}</span>
                           </div>
                         ))}
@@ -230,18 +235,15 @@ export function ProductCategoryTemplate({ data }: ProductCategoryTemplateProps) 
                   </div>
 
                   <div className="pt-4 border-t border-border flex items-center justify-between">
-                    <Link
-                      to={prod.href as any}
-                      className="inline-flex items-center gap-2 text-xs font-semibold text-brand-red hover:underline transition-colors"
-                    >
-                      <span>Explore Solution &amp; Demo</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
+                    <span className="inline-flex items-center gap-2 text-xs font-semibold text-brand-red">
+                      <span className="tcs-underline-subtle">Explore Solution &amp; Demo</span>
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                    </span>
                     <span className="text-[11px] font-semibold text-black">
                       Acceleron IP
                     </span>
                   </div>
-                </div>
+                </article>
               </Reveal>
             ))}
           </div>
@@ -264,11 +266,8 @@ export function ProductCategoryTemplate({ data }: ProductCategoryTemplateProps) 
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
               {data.pillars.map((pillar, idx) => (
                 <Reveal key={pillar.title} delay={idx * 0.08}>
-                  <div className="rounded-md border border-border bg-card p-6 shadow-xs hover:border-black transition-colors h-full flex flex-col justify-between">
+                  <div className="rounded-md border border-border bg-card p-6 shadow-xs h-full flex flex-col justify-between">
                     <div>
-                      <div className="flex items-center justify-start text-brand-red mb-5">
-                        <pillar.icon className="h-5 w-5" />
-                      </div>
                       <h3 className="text-lg font-bold text-foreground mb-2.5">
                         {pillar.title}
                       </h3>
@@ -302,10 +301,7 @@ export function ProductCategoryTemplate({ data }: ProductCategoryTemplateProps) 
               <div className="space-y-3">
                 {data.sectors.map((sec, sIdx) => (
                   <Reveal key={sec.title} delay={sIdx * 0.06}>
-                    <div className="rounded-md border border-border bg-card p-5 shadow-xs hover:border-black transition-colors flex items-start gap-4">
-                      <div className="flex items-center justify-center text-brand-red shrink-0 mt-0.5">
-                        <Building2 className="h-4 w-4" />
-                      </div>
+                    <div className="rounded-md border border-border bg-card p-5 shadow-xs">
                       <div>
                         <h4 className="text-base font-bold text-foreground mb-1">
                           {sec.title}
@@ -324,8 +320,7 @@ export function ProductCategoryTemplate({ data }: ProductCategoryTemplateProps) 
             <div className="lg:col-span-5">
               <Reveal delay={0.15}>
                 <div className="rounded-md border border-border bg-card p-7 sm:p-8 shadow-xs">
-                  <div className="flex items-center gap-3 mb-6">
-                    <Award className="h-7 w-7 text-brand-red" />
+                  <div className="mb-6">
                     <h3 className="text-2xl font-bold text-foreground">
                       Why Partner with Acceleron?
                     </h3>
@@ -334,7 +329,7 @@ export function ProductCategoryTemplate({ data }: ProductCategoryTemplateProps) 
                   <div className="space-y-4 mb-8">
                     {data.whyPartner.map((reason, rIdx) => (
                       <div key={rIdx} className="flex items-start gap-3">
-                        <CheckCircle2 className="h-5 w-5 text-brand-red shrink-0 mt-0.5" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-brand-red shrink-0 mt-2" aria-hidden="true" />
                         <span className="text-sm text-black leading-relaxed">
                           {reason}
                         </span>
@@ -381,19 +376,19 @@ export function ProductCategoryTemplate({ data }: ProductCategoryTemplateProps) 
                 <Link
                   key={cat.slug}
                   to={cat.href as any}
-                  className="group rounded-md border border-border bg-card p-6 shadow-xs hover:border-black transition-colors flex flex-col justify-between"
+                  className="card-link group rounded-md border border-border bg-card p-6 shadow-xs flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red/60 focus-visible:ring-offset-2"
                 >
                   <div>
-                    <h4 className="text-lg font-bold text-foreground group-hover:text-brand-red transition-colors mb-2">
+                    <h4 className="text-lg font-bold text-foreground mb-2 tcs-underline">
                       {cat.title}
                     </h4>
                     <p className="text-xs text-muted-foreground leading-relaxed mb-4">
                       {cat.desc}
                     </p>
                   </div>
-                  <div className="flex items-center text-xs font-bold text-brand-red group-hover:translate-x-1 transition-transform">
-                    <span>Open Category Hub</span>
-                    <ArrowRight className="h-3.5 w-3.5 ml-1" />
+                  <div className="flex items-center text-xs font-bold text-brand-red">
+                    <span className="tcs-underline-subtle">Open Category Hub</span>
+                    <ArrowRight className="h-3.5 w-3.5 ml-1 transition-transform duration-200 group-hover:translate-x-1" />
                   </div>
                 </Link>
               ))}
@@ -430,8 +425,7 @@ export function ProductCategoryTemplate({ data }: ProductCategoryTemplateProps) 
                 </div>
 
                 <div className="pt-6 border-t border-border flex flex-wrap items-center justify-center gap-6 text-xs text-muted-foreground">
-                  <div className="flex items-center gap-2">
-                    <Mail className="h-4 w-4 text-brand-red" />
+                  <div>
                     <a
                       href="mailto:enquiry@acceleronsolutions.io"
                       className="hover:text-foreground transition-colors font-medium"
@@ -440,8 +434,7 @@ export function ProductCategoryTemplate({ data }: ProductCategoryTemplateProps) 
                     </a>
                   </div>
                   <div className="hidden sm:block text-border">•</div>
-                  <div className="flex items-center gap-2">
-                    <Phone className="h-4 w-4 text-brand-red" />
+                  <div>
                     <a
                       href="tel:03335346222"
                       className="hover:text-foreground transition-colors font-medium"
@@ -450,8 +443,7 @@ export function ProductCategoryTemplate({ data }: ProductCategoryTemplateProps) 
                     </a>
                   </div>
                   <div className="hidden sm:block text-border">•</div>
-                  <div className="flex items-center gap-2">
-                    <Clock className="h-4 w-4 text-brand-red" />
+                  <div>
                     <span>Response within 1 business day</span>
                   </div>
                 </div>

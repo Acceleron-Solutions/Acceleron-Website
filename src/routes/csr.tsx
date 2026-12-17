@@ -212,21 +212,18 @@ function CsrPage() {
                     <Reveal delay={0.25}>
                       {/* Header Badges */}
                       <div className="flex flex-wrap items-center gap-2 mb-3">
-                        <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-brand-red">
-                          <Sparkles className="h-3 w-3" />
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-brand-red">
                           {item.kicker}
                         </span>
 
                         {item.partner && (
-                          <span className="inline-flex items-center gap-1 rounded-full border border-border bg-muted/50 px-3 py-1 text-[11px] font-semibold text-black">
-                            <HandHeart className="h-3 w-3 text-brand-red" />
+                          <span className="rounded-full border border-border bg-muted/50 px-3 py-1 text-[11px] font-semibold text-black">
                             {item.partner}
                           </span>
                         )}
 
                         {item.date && (
-                          <span className="inline-flex items-center gap-1 rounded-full border border-border bg-muted/30 px-3 py-1 text-[11px] font-semibold text-muted-foreground">
-                            <Calendar className="h-3 w-3 text-brand-red" />
+                          <span className="rounded-full border border-border bg-muted/30 px-3 py-1 text-[11px] font-semibold text-muted-foreground">
                             {item.date}
                           </span>
                         )}
@@ -304,21 +301,20 @@ function CsrPage() {
                   </p>
                   <div className="grid sm:grid-cols-3 gap-3 pt-3">
                     <div className="flex items-center gap-2 text-xs font-medium text-black">
-                      <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-brand-red shrink-0" aria-hidden="true" />
                       <span>Paid volunteer hours &amp; youth mentorship</span>
                     </div>
                     <div className="flex items-center gap-2 text-xs font-medium text-black">
-                      <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-brand-red shrink-0" aria-hidden="true" />
                       <span>Digital literacy &amp; STEM foundational support</span>
                     </div>
                     <div className="flex items-center gap-2 text-xs font-medium text-black">
-                      <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-brand-red shrink-0" aria-hidden="true" />
                       <span>Neighborhood civic cleanup &amp; green initiatives</span>
                     </div>
                   </div>
                 </div>
                 <div className="lg:col-span-4 flex flex-col items-center justify-center text-center p-6 rounded-md bg-muted/50 border border-border">
-                  <Users className="h-10 w-10 text-brand-red mb-2" />
                   <div className="text-3xl font-extrabold text-foreground">100%</div>
                   <div className="text-xs font-bold uppercase tracking-wider text-brand-red mt-1">
                     Team-Driven Impact
@@ -366,7 +362,6 @@ function CsrPage() {
                       to="/careers"
                       className="inline-flex items-center justify-center gap-2 rounded-md bg-brand-red hover:bg-brand-red-dark text-white px-6 py-3.5 text-sm font-semibold shadow-sm transition-all"
                     >
-                      <Heart className="h-4 w-4" />
                       <span>Join Our Purpose-Driven Team</span>
                       <ArrowRight className="h-4 w-4 ml-1" />
                     </Link>
@@ -375,7 +370,6 @@ function CsrPage() {
                       hash="form"
                       className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-card hover:bg-muted/50 text-foreground px-6 py-3.5 text-sm font-semibold transition-colors"
                     >
-                      <Mail className="h-4 w-4" />
                       <span>Partner with Acceleron Cares</span>
                       <ArrowUpRight className="h-4 w-4 ml-1" />
                     </Link>

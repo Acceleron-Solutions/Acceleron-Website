@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import {
   Newspaper,
@@ -155,6 +155,22 @@ function NewsPage() {
   const [activeArticle, setActiveArticle] = useState<NewsItem | null>(null);
   const [showAllNews, setShowAllNews] = useState(false);
 
+  const isModalOpen = activeArticle !== null;
+
+  useEffect(() => {
+    if (!isModalOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActiveArticle(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [isModalOpen]);
+
   const filteredArticles = useMemo(() => {
     return selectedCategory === "All News"
       ? NEWS_ARTICLES
@@ -185,33 +201,38 @@ function NewsPage() {
         className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-12 sm:py-16 border-b border-border/60"
       >
         <Reveal>
-          <div className="rounded-md border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 p-6 sm:p-10 relative overflow-hidden">
+          <article className="tcs-card group bg-white p-0 sm:p-2 relative overflow-hidden">
             <div className="grid lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-7 relative h-64 sm:h-80 lg:h-[380px] rounded-2xl overflow-hidden bg-muted">
+              <div className="lg:col-span-7 relative h-64 sm:h-80 lg:h-[380px] rounded-md overflow-hidden bg-muted">
                 <img
                   src={getAssetUrl(featuredArticle.image)}
                   alt={featuredArticle.title}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
-                <div className="absolute top-4 left-4 bg-brand-red text-white px-3.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider shadow-md">
+                <div className="absolute top-4 left-4 bg-brand-red text-white px-3 py-1 rounded-sm text-[10px] font-bold uppercase tracking-wider shadow-sm">
                   Corporate Expansion
                 </div>
               </div>
 
               <div className="lg:col-span-5 space-y-4">
                 <div className="flex items-center gap-3 text-xs text-muted-foreground font-semibold">
-                  <span className="text-brand font-bold uppercase tracking-wider">
+                  <span className="text-brand-red font-bold uppercase tracking-wider">
                     {featuredArticle.category}
                   </span>
                   <span>•</span>
-                  <span className="flex items-center gap-1">
-                    <Calendar className="h-3.5 w-3.5 text-brand-red" />
+                  <span className="tcs-underline-subtle">
                     {featuredArticle.date}
                   </span>
                 </div>
 
                 <h2 className="text-2xl sm:text-3xl font-bold text-foreground leading-tight">
-                  {featuredArticle.title}
+                  <button
+                    type="button"
+                    onClick={() => setActiveArticle(featuredArticle)}
+                    className="text-left tcs-underline after:absolute after:inset-0 focus:outline-none cursor-pointer"
+                  >
+                    {featuredArticle.title}
+                  </button>
                 </h2>
 
                 <p className="text-sm text-muted-foreground leading-relaxed">
@@ -219,25 +240,22 @@ function NewsPage() {
                 </p>
 
                 <div className="pt-4 border-t border-border/60 flex items-center justify-between">
-                  <button
-                    onClick={() => setActiveArticle(featuredArticle)}
-                    className="inline-flex items-center gap-2 rounded-full bg-brand-gradient px-6 py-2.5 text-xs font-bold text-white shadow-glow hover:scale-105 transition-all"
-                  >
-                    <span>Read Full Release</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </button>
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-foreground group-hover:text-brand-red transition-colors">
+                    <span className="tcs-underline-subtle">Read Full Release</span>
+                    <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+                  </span>
                   <span className="text-xs text-muted-foreground font-medium">
                     New Delhi Hub
                   </span>
                 </div>
               </div>
             </div>
-          </div>
+          </article>
         </Reveal>
       </section>
 
       {/* NEWS FEED & CATEGORIZATION */}
-      <section className="bg-white dark:bg-black text-black dark:text-white container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-16 sm:py-24 border-b border-neutral-200 dark:border-neutral-800">
+      <section className="bg-white text-black container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-16 sm:py-24 border-b border-neutral-200">
         <Reveal>
           <div className="flex flex-col lg:flex-row items-center justify-between gap-6 mb-12">
             <div>
@@ -251,11 +269,13 @@ function NewsPage() {
               {CATEGORIES.map((cat) => (
                 <button
                   key={cat}
+                  type="button"
                   onClick={() => setSelectedCategory(cat)}
-                  className={`px-4 py-2 rounded-md text-xs font-semibold transition-all duration-200 ${selectedCategory === cat
-                    ? "bg-brand-red text-white"
-                    : "bg-white dark:bg-black text-black dark:text-white hover:border-black dark:hover:border-white border border-neutral-300 dark:border-neutral-700"
-                    }`}
+                  className={`px-4 py-2 rounded-md text-xs font-semibold transition-colors duration-200 cursor-pointer ${
+                    selectedCategory === cat
+                      ? "bg-brand-red text-white border border-transparent"
+                      : "bg-white text-black hover:bg-neutral-50 border border-neutral-300"
+                  }`}
                 >
                   {cat}
                 </button>
@@ -264,52 +284,54 @@ function NewsPage() {
           </div>
         </Reveal>
 
-        {/* 3-COLUMN CARD GRID */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* 3-COLUMN CARD GRID — Borderless TCS Editorial Style */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
           {filteredArticles.map((article, idx) => (
             <div key={article.id} className={idx >= 3 && !showAllNews ? "hidden md:block h-full" : "block h-full"}>
               <Reveal delay={(idx % 6) * 0.08} className="h-full">
-                <div className="rounded-md border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 p-6 h-full flex flex-col justify-between hover:border-black dark:hover:border-white transition-all duration-300">
+                <article className="tcs-card group h-full flex flex-col justify-between cursor-pointer">
                   <div>
-                    <div className="relative aspect-[16/10] rounded-2xl overflow-hidden mb-5 bg-muted">
+                    <div className="relative aspect-[16/10] rounded-md overflow-hidden mb-4 bg-muted">
                       <img
                         src={getAssetUrl(article.image)}
                         alt={article.title}
                         loading="lazy"
-                        className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                       />
-                      <div className="absolute top-3 left-3 bg-black/60 backdrop-blur-md text-white px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">
+                      <div className="absolute top-3 left-3 bg-black/75 backdrop-blur-sm text-white px-2.5 py-1 rounded-sm text-[10px] font-bold uppercase tracking-wider">
                         {article.category}
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-2 text-[11px] text-muted-foreground mb-2 font-medium">
-                      <Calendar className="h-3 w-3 text-brand" />
-                      <span>{article.date}</span>
+                    <div className="text-xs text-muted-foreground mb-2 font-medium">
+                      <span className="tcs-underline-subtle">{article.date}</span>
                     </div>
 
-                    <h3 className="text-lg font-bold text-foreground mb-2 leading-snug line-clamp-2">
-                      {article.title}
+                    <h3 className="text-lg sm:text-xl font-bold text-foreground mb-2 leading-snug line-clamp-2">
+                      <button
+                        type="button"
+                        onClick={() => setActiveArticle(article)}
+                        className="text-left tcs-underline after:absolute after:inset-0 focus:outline-none cursor-pointer"
+                      >
+                        {article.title}
+                      </button>
                     </h3>
 
-                    <p className="text-xs text-muted-foreground line-clamp-3 leading-relaxed mb-4">
+                    <p className="text-xs sm:text-sm text-muted-foreground line-clamp-3 leading-relaxed mb-4">
                       {article.summary}
                     </p>
                   </div>
 
-                  <div className="pt-4 border-t border-border/50 flex items-center justify-between text-xs">
+                  <div className="pt-3 border-t border-border/50 flex items-center justify-between text-xs">
                     <span className="text-[11px] text-muted-foreground font-semibold">
                       Official Release
                     </span>
-                    <button
-                      onClick={() => setActiveArticle(article)}
-                      className="font-bold text-brand hover:text-brand-red transition-colors inline-flex items-center gap-1 cursor-pointer"
-                    >
-                      <span>Read Full Release</span>
-                      <ChevronRight className="h-4 w-4" />
-                    </button>
+                    <span className="font-bold text-foreground group-hover:text-brand-red transition-colors inline-flex items-center gap-1">
+                      <span className="tcs-underline-subtle">Read Full Release</span>
+                      <ChevronRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                    </span>
                   </div>
-                </div>
+                </article>
               </Reveal>
             </div>
           ))}
@@ -320,7 +342,7 @@ function NewsPage() {
             <button
               type="button"
               onClick={() => setShowAllNews(!showAllNews)}
-              className="inline-flex items-center gap-2 text-xs font-bold text-black dark:text-white hover:text-brand-red py-2.5 px-6 rounded-md border border-black dark:border-white hover:border-brand-red bg-white dark:bg-black transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 text-xs font-bold text-black hover:text-brand-red py-2.5 px-6 rounded-md border border-neutral-300 hover:bg-neutral-50 bg-white transition-colors cursor-pointer"
               aria-expanded={showAllNews}
             >
               <span>{showAllNews ? "Show fewer articles" : `+ View all ${filteredArticles.length} releases`}</span>
@@ -336,7 +358,7 @@ function NewsPage() {
         className="container mx-auto px-4 sm:px-6 max-w-5xl relative z-10 py-16 sm:py-24"
       >
         <Reveal>
-          <div className="rounded-md border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
+          <div className="rounded-md border border-neutral-200 bg-white p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
             <div className="space-y-3 max-w-xl text-center md:text-left">
               <span className="text-[10px] font-bold uppercase tracking-wider text-brand-red">
                 Media &amp; Press Relations
@@ -368,14 +390,12 @@ function NewsPage() {
                 href="mailto:enquiry@acceleronsolutions.io?subject=Media%20Inquiry%20-%20Acceleron%20Solutions"
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-gradient px-6 py-3 text-xs font-bold text-white shadow-glow hover:scale-105 transition-all text-center"
               >
-                <Mail className="h-3.5 w-3.5" />
                 <span>Email Media Desk</span>
               </a>
               <a
                 href="tel:03335346222"
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-card px-6 py-3 text-xs font-bold text-foreground hover:bg-muted/40 transition-colors text-center"
               >
-                <Phone className="h-3.5 w-3.5 text-brand" />
                 <span>Call 033 3534 6222</span>
               </a>
             </div>
@@ -394,14 +414,17 @@ function NewsPage() {
             onClick={() => setActiveArticle(null)}
           >
             <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label={activeArticle.title}
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[90vh] max-w-3xl w-full rounded-md overflow-hidden bg-white dark:bg-black border border-neutral-200 dark:border-neutral-800 shadow-2xl flex flex-col"
+              className="relative max-h-[90vh] max-w-3xl w-full rounded-md overflow-hidden bg-white border border-neutral-200 shadow-2xl flex flex-col"
             >
               <div className="flex items-center justify-between p-6 border-b border-border/60 bg-muted/20">
-                <div className="flex items-center gap-2 text-xs font-semibold text-brand">
+                <div className="flex items-center gap-2 text-xs font-semibold text-brand-red">
                   <span className="uppercase tracking-wider">
                     {activeArticle.category}
                   </span>
@@ -409,8 +432,10 @@ function NewsPage() {
                   <span className="text-muted-foreground">{activeArticle.date}</span>
                 </div>
                 <button
+                  type="button"
+                  aria-label="Close press release"
                   onClick={() => setActiveArticle(null)}
-                  className="h-8 w-8 rounded-full bg-muted/60 text-foreground flex items-center justify-center hover:bg-brand hover:text-white transition-colors"
+                  className="h-8 w-8 rounded-full bg-muted/60 text-foreground flex items-center justify-center hover:bg-brand-red hover:text-white transition-colors cursor-pointer"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -421,7 +446,7 @@ function NewsPage() {
                   {activeArticle.title}
                 </h2>
 
-                <div className="aspect-[16/9] rounded-2xl overflow-hidden bg-muted">
+                <div className="aspect-[16/9] rounded-md overflow-hidden bg-muted">
                   <img
                     src={getAssetUrl(activeArticle.image)}
                     alt={activeArticle.title}
@@ -441,13 +466,14 @@ function NewsPage() {
                 </div>
               </div>
 
-              <div className="p-4 border-t border-neutral-200 dark:border-neutral-800 bg-white dark:bg-black flex items-center justify-between text-xs">
-                <span className="text-black dark:text-white">
+              <div className="p-4 border-t border-neutral-200 bg-white flex items-center justify-between text-xs">
+                <span className="text-black">
                   Acceleron Corporate Communications
                 </span>
                 <button
+                  type="button"
                   onClick={() => setActiveArticle(null)}
-                  className="rounded-md bg-brand-red hover:bg-brand-red-dark px-5 py-2 text-white font-bold text-xs transition-colors"
+                  className="rounded-md bg-brand-red hover:bg-brand-red-dark px-5 py-2 text-white font-bold text-xs transition-colors cursor-pointer"
                 >
                   Close Release
                 </button>

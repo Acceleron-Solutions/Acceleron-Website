@@ -26,14 +26,14 @@ export function WhyChooseUs() {
         <div className="mt-10 sm:mt-14 grid grid-cols-1 md:grid-cols-3 gap-5">
           {reasons.map((r, i) => (
             <Reveal key={r.title} delay={i * 0.08}>
-              <div className="group relative overflow-hidden rounded-md min-h-[300px] sm:min-h-[330px] h-full flex flex-col justify-end p-5 sm:p-5.5 border border-neutral-200 hover:border-black transition-colors">
+              <div className="relative overflow-hidden rounded-md min-h-[300px] sm:min-h-[330px] h-full flex flex-col justify-end p-5 sm:p-5.5">
                 {/* Base Image */}
                 <img
                   src={r.img}
                   alt={r.title}
                   loading="lazy"
                   decoding="async"
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="absolute inset-0 w-full h-full object-cover"
                 />
 
                 {/* Dark Overlay for optimal readability */}
@@ -41,14 +41,9 @@ export function WhyChooseUs() {
 
                 {/* Content Container */}
                 <div className="relative z-10 space-y-2.5">
-                  <div className="flex items-center gap-2.5">
-                    <div className="flex items-center justify-center text-white shrink-0">
-                      <r.icon className="h-4.5 w-4.5" />
-                    </div>
-                    <h3 className="text-xl font-bold text-white leading-tight">
-                      {r.title}
-                    </h3>
-                  </div>
+                  <h3 className="text-xl font-bold text-white leading-tight">
+                    {r.title}
+                  </h3>
 
                   <p className="text-white/85 text-xs sm:text-sm leading-relaxed">
                     {r.desc}
@@ -280,10 +275,7 @@ export function CSRSection({ images }: { images?: CsrCarouselImage[] }) {
             </Reveal>
             <Reveal delay={0.3}>
               <div className="mt-6 sm:mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
-                <div className="flex items-start gap-3.5 p-4 rounded-md border border-neutral-200 bg-white">
-                  <div className="flex items-center justify-center shrink-0 mt-0.5">
-                    <Leaf className="h-5 w-5 text-black" strokeWidth={1.6} aria-hidden="true" />
-                  </div>
+                <div className="p-4 rounded-md border border-neutral-200 bg-white">
                   <div>
                     <h4 className="text-sm font-bold text-foreground">
                       Green Future
@@ -294,10 +286,7 @@ export function CSRSection({ images }: { images?: CsrCarouselImage[] }) {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3.5 p-4 rounded-md border border-neutral-200 bg-white">
-                  <div className="flex items-center justify-center shrink-0 mt-0.5">
-                    <Heart className="h-5 w-5 text-brand-red" strokeWidth={1.6} aria-hidden="true" />
-                  </div>
+                <div className="p-4 rounded-md border border-neutral-200 bg-white">
                   <div>
                     <h4 className="text-sm font-bold text-foreground">
                       Community First
@@ -419,29 +408,26 @@ export function GlobalPresence() {
             {LOCATION_CARDS.map((loc, i) => (
               <Reveal key={loc.city} delay={i * 0.06}>
                 <div
+                  role="button"
+                  tabIndex={0}
+                  aria-pressed={activeLoc?.city === loc.city}
                   onClick={() => setActiveLoc(loc)}
-                  className={`rounded-md border p-5 cursor-pointer transition-colors shadow-xs ${activeLoc?.city === loc.city
-                      ? "border-brand-red bg-neutral-50"
-                      : "border-neutral-200 bg-white hover:border-black"
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setActiveLoc(loc);
+                    }
+                  }}
+                  className={`group rounded-md border p-5 cursor-pointer transition-colors shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red/60 focus-visible:ring-offset-2 ${activeLoc?.city === loc.city
+                      ? "border-brand-red/70 border-l-4 border-l-brand-red bg-neutral-50"
+                      : "border-neutral-200 bg-white"
                     }`}
                 >
                   <div className="flex items-start justify-between gap-3 sm:gap-4">
-                    <div className="flex items-start gap-3 sm:gap-4">
-                      <div
-                        className={`h-10 sm:h-11 w-10 sm:w-11 rounded-md flex items-center justify-center shrink-0 transition-colors ${activeLoc?.city === loc.city
-                            ? "bg-brand-red text-white"
-                            : "bg-muted text-brand-red"
-                          }`}
-                      >
-                        {loc.isInternational ? (
-                          <Globe className="h-5 w-5" />
-                        ) : (
-                          <MapPin className="h-5 w-5" />
-                        )}
-                      </div>
+                    <div>
                       <div className="space-y-1.5 min-w-0">
                         <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                          <h3 className="text-base sm:text-lg font-bold text-foreground">{loc.city}</h3>
+                          <h3 className="text-base sm:text-lg font-bold text-foreground tcs-underline">{loc.city}</h3>
                           {loc.isHq && (
                             <span className="text-[9px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-brand-red text-white">
                               HQ
@@ -454,8 +440,7 @@ export function GlobalPresence() {
                           {loc.address}
                         </p>
                         {loc.phone && (
-                          <div className="flex items-center gap-2 pt-1 text-xs text-foreground/90 font-medium">
-                            <Phone className="h-3.5 w-3.5 text-brand shrink-0" />
+                          <div className="pt-1 text-xs text-foreground/90 font-medium">
                             <div className="flex flex-wrap items-center gap-x-2">
                               {loc.phones ? (
                                 loc.phones.map((p, pIdx) => (
@@ -483,8 +468,7 @@ export function GlobalPresence() {
                           </div>
                         )}
                         {loc.email && (
-                          <div className="flex items-center gap-2 pt-0.5 text-xs text-muted-foreground">
-                            <Mail className="h-3.5 w-3.5 text-brand shrink-0" />
+                          <div className="pt-0.5 text-xs text-muted-foreground">
                             <a
                               href={`mailto:${loc.email}`}
                               onClick={(e) => e.stopPropagation()}
@@ -567,21 +551,31 @@ export function InsightsSection() {
               </Link>
             </div>
           </Reveal>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 sm:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8">
             {posts.map((post, i) => (
               <Reveal key={post.title} delay={i * 0.1}>
-                <Link to="/blog" className="group block h-full">
-                  <div className="rounded-md border border-neutral-200 bg-white overflow-hidden hover:border-black transition-all h-full">
-                    <div className="h-48 overflow-hidden relative">
-                      <img src={getAssetUrl(post.image)} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <Link
+                  to="/blog"
+                  className="card-link group block h-full rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red/60 focus-visible:ring-offset-2"
+                >
+                  <div className="h-full flex flex-col">
+                    <div className="aspect-[16/10] overflow-hidden relative rounded-md bg-muted mb-4">
+                      <img
+                        src={getAssetUrl(post.image)}
+                        alt={post.title}
+                        className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500 ease-out"
+                      />
                       <div className="absolute top-3 left-3 bg-black text-white text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-sm border border-white/20">
                         {post.tag}
                       </div>
                     </div>
-                    <div className="p-5">
-                      <h3 className="text-base font-bold text-foreground group-hover:text-brand-red transition-colors line-clamp-2">{post.title}</h3>
-                      <div className="mt-4 text-xs font-semibold text-brand-red flex items-center gap-1">
-                        Read article <ArrowUpRight className="h-3 w-3" />
+                    <div className="space-y-2">
+                      <h3 className="text-lg font-bold text-foreground leading-snug line-clamp-2 tcs-underline">
+                        {post.title}
+                      </h3>
+                      <div className="text-xs font-semibold text-neutral-600 group-hover:text-foreground transition-colors flex items-center gap-1.5">
+                        <span className="tcs-underline-subtle">Read article</span>
+                        <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </div>
                     </div>
                   </div>

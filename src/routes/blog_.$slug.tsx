@@ -59,8 +59,8 @@ function BlogDetailPage() {
             )}
 
             <div className="flex items-center gap-6 text-xs text-muted-foreground font-semibold">
-              <span className="flex items-center gap-1.5"><Calendar className="h-4 w-4 text-brand-red" /> {post.date}</span>
-              <span className="flex items-center gap-1.5"><Clock className="h-4 w-4 text-brand" /> {post.readTime}</span>
+              <span>{post.date}</span>
+              <span>{post.readTime}</span>
             </div>
           </div>
         </Reveal>
@@ -88,7 +88,7 @@ function BlogDetailPage() {
         <Reveal delay={0.4}>
           <div className="mt-16 pt-8 border-t border-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <div className="flex flex-wrap items-center gap-2">
-              <Tag className="h-4 w-4 text-brand-red mr-1" />
+              <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mr-1">Topics:</span>
               {post.tags.map((tag) => (
                 <span
                   key={tag}
@@ -111,19 +111,34 @@ function BlogDetailPage() {
 
         <div className="grid md:grid-cols-3 gap-8">
           {relatedPosts.map((rel, idx) => (
-            <Reveal key={rel.slug} delay={idx * 0.1}>
+            <Reveal key={rel.slug} delay={idx * 0.1} className="h-full">
               <Link
                 to="/blog/$slug"
                 params={{ slug: rel.slug }}
-                className="group flex flex-col justify-between rounded-md border border-neutral-200 bg-white p-6 hover:border-black transition-all duration-300 h-full"
+                className="card-link group flex flex-col justify-between rounded-md h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red/60 focus-visible:ring-offset-2"
               >
                 <div>
-                  <div className="relative h-44 rounded-2xl overflow-hidden mb-4 bg-muted">
-                    <img src={getAssetUrl(rel.image)} alt={rel.title} loading="lazy" decoding="async" className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <div className="relative aspect-[16/10] rounded-md overflow-hidden mb-4 bg-muted">
+                    <img
+                      src={getAssetUrl(rel.image)}
+                      alt={rel.title}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    />
                   </div>
-                  <div className="text-[10px] uppercase font-bold text-brand-red mb-2">{rel.category}</div>
-                  <h3 className="text-lg font-bold text-foreground group-hover:text-brand transition-colors mb-2 line-clamp-2">{rel.title}</h3>
-                  <p className="text-xs text-muted-foreground line-clamp-2">{rel.excerpt}</p>
+                  <div className="text-[10px] uppercase font-bold text-brand-red mb-1.5 tcs-underline-subtle">
+                    {rel.category}
+                  </div>
+                  <h3 className="text-lg font-bold text-foreground mb-2 line-clamp-2 leading-snug tcs-underline">
+                    {rel.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-muted-foreground line-clamp-2 leading-relaxed">
+                    {rel.excerpt}
+                  </p>
+                </div>
+                <div className="pt-3 mt-4 border-t border-border/50 text-xs font-medium text-muted-foreground tcs-underline-subtle">
+                  {rel.date}
                 </div>
               </Link>
             </Reveal>

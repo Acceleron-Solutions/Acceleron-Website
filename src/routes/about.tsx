@@ -162,8 +162,7 @@ function AboutPage() {
               {/* The Problem We Solve */}
               <Reveal delay={0.1}>
                 <div className="p-5 rounded-md border border-border bg-card shadow-xs">
-                  <div className="flex items-center gap-2.5 text-brand-red font-bold text-xs uppercase tracking-wider mb-2">
-                    <AlertCircle className="h-4 w-4 shrink-0" />
+                  <div className="text-brand-red font-bold text-xs uppercase tracking-wider mb-2">
                     <span>The Problem We Solve</span>
                   </div>
                   <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
@@ -175,8 +174,7 @@ function AboutPage() {
               {/* Our Lineage */}
               <Reveal delay={0.15}>
                 <div className="p-5 rounded-md border border-brand-red/30 bg-muted/50 shadow-xs">
-                  <div className="flex items-center gap-2.5 text-brand-red font-bold text-xs uppercase tracking-wider mb-2">
-                    <Building2 className="h-4 w-4 shrink-0" />
+                  <div className="text-brand-red font-bold text-xs uppercase tracking-wider mb-2">
                     <span>Our Lineage</span>
                   </div>
                   <p className="text-black text-sm sm:text-base leading-relaxed">
@@ -188,8 +186,7 @@ function AboutPage() {
               {/* Our Approach */}
               <Reveal delay={0.2}>
                 <div className="p-5 rounded-md border border-border bg-card shadow-xs">
-                  <div className="flex items-center gap-2.5 text-foreground font-bold text-xs uppercase tracking-wider mb-2">
-                    <Lightbulb className="h-4 w-4 text-amber-500 shrink-0" />
+                  <div className="text-foreground font-bold text-xs uppercase tracking-wider mb-2">
                     <span>Our Approach</span>
                   </div>
                   <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
@@ -223,11 +220,8 @@ function AboutPage() {
           <div className="grid md:grid-cols-2 gap-8">
             {/* Vision */}
             <Reveal delay={0.1}>
-              <div className="group rounded-md border border-border bg-card p-8 sm:p-10 hover:border-black transition-colors shadow-xs h-full flex flex-col justify-between relative">
+              <div className="rounded-md border border-border bg-card p-8 sm:p-10 shadow-xs h-full flex flex-col justify-between relative">
                 <div>
-                  <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-md bg-brand-red text-white">
-                    <Compass className="h-6 w-6" />
-                  </div>
                   <div className="text-xs font-bold uppercase tracking-wider text-brand-red mb-2">
                     Our Vision
                   </div>
@@ -243,11 +237,8 @@ function AboutPage() {
 
             {/* Mission */}
             <Reveal delay={0.15}>
-              <div className="group rounded-md border border-border bg-card p-8 sm:p-10 hover:border-black transition-colors shadow-xs h-full flex flex-col justify-between relative">
+              <div className="rounded-md border border-border bg-card p-8 sm:p-10 shadow-xs h-full flex flex-col justify-between relative">
                 <div>
-                  <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-md bg-brand-red text-white">
-                    <Target className="h-6 w-6" />
-                  </div>
                   <div className="text-xs font-bold uppercase tracking-wider text-brand-red mb-2">
                     Our Mission
                   </div>
@@ -288,11 +279,8 @@ function AboutPage() {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {PERFORMANCE_METRICS.map((item, idx) => (
               <Reveal key={item.label} delay={idx * 0.06} className="h-full">
-                <div className="rounded-md border border-border bg-card p-6 h-full shadow-xs hover:border-black transition-colors flex flex-col justify-between">
+                <div className="rounded-md border border-border bg-card p-6 h-full shadow-xs flex flex-col justify-between">
                   <div>
-                    <div className="flex items-center justify-start text-brand-red mb-4">
-                      <item.icon className="h-5 w-5" />
-                    </div>
                     <div className="text-3xl sm:text-4xl md:text-5xl font-black text-brand-red tracking-tight mb-2">
                       {item.metric}
                     </div>
@@ -323,7 +311,7 @@ function AboutPage() {
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4 md:gap-5">
               {CLIENT_LOGOS.map((client, idx) => (
                 <Reveal key={client.name} delay={idx * 0.02}>
-                  <div className="group flex items-center justify-center p-3 sm:p-4 rounded-md border border-border bg-card shadow-xs hover:border-black transition-colors h-24 sm:h-28 text-center">
+                  <div className="flex items-center justify-center p-3 sm:p-4 rounded-md border border-border bg-card shadow-xs h-24 sm:h-28 text-center">
                     <img
                       src={getAssetUrl(client.logo)}
                       alt={client.name}
@@ -355,29 +343,24 @@ function AboutPage() {
             {LOCATION_CARDS.map((loc, i) => (
               <Reveal key={loc.city} delay={i * 0.08}>
                 <div
-                  className={`relative rounded-md border p-6 transition-colors shadow-xs flex flex-col justify-between h-full bg-card ${
+                  className={`relative rounded-md border p-6 shadow-xs flex flex-col justify-between h-full bg-card ${
                     loc.isHq
                       ? "border-brand-red/60"
-                      : "border-border hover:border-black"
+                      : "border-border"
                   }`}
                 >
                   <div>
-                    <div className="flex items-center justify-between mb-6">
-                      <div className="flex items-center gap-3">
-                        <div className="flex items-center justify-center text-brand-red shrink-0">
-                          <loc.MapComponent className="h-6 w-6 text-brand-red" />
-                        </div>
-                        <div>
-                          <h3 className="text-lg font-bold text-foreground flex items-center gap-2">
-                            {loc.city}
-                            {loc.isHq && (
-                              <span className="text-[10px] uppercase font-bold px-1.5 py-0.5 rounded-sm bg-brand-red text-white">
-                                HQ
-                              </span>
-                            )}
-                          </h3>
-                          <p className="text-xs text-muted-foreground font-semibold">{loc.country}</p>
-                        </div>
+                    <div className="mb-4">
+                      <div>
+                        <h3 className="text-lg font-bold text-foreground flex items-center gap-2">
+                          {loc.city}
+                          {loc.isHq && (
+                            <span className="text-[10px] uppercase font-bold px-1.5 py-0.5 rounded-sm bg-brand-red text-white">
+                              HQ
+                            </span>
+                          )}
+                        </h3>
+                        <p className="text-xs text-muted-foreground font-semibold">{loc.country}</p>
                       </div>
                     </div>
 
@@ -388,14 +371,12 @@ function AboutPage() {
                     {(loc.address || loc.email || loc.phone) && (
                       <div className="space-y-3 text-xs text-muted-foreground leading-relaxed mt-4 pt-4 border-t border-border">
                         {loc.address && (
-                          <div className="flex items-start gap-2.5">
-                            <MapPin className="h-4 w-4 text-brand-red shrink-0 mt-0.5" />
+                          <div>
                             <span>{loc.address}</span>
                           </div>
                         )}
                         {loc.phone && (
-                          <div className="flex items-center gap-2.5">
-                            <Phone className="h-4 w-4 text-brand-red shrink-0" />
+                          <div>
                             <div className="flex flex-wrap items-center gap-x-2 font-medium text-foreground">
                               {loc.phones ? (
                                 loc.phones.map((p, pIdx) => (
@@ -421,8 +402,7 @@ function AboutPage() {
                           </div>
                         )}
                         {loc.email && (
-                          <div className="flex items-center gap-2.5">
-                            <Mail className="h-4 w-4 text-brand-red shrink-0" />
+                          <div>
                             <a
                               href={`mailto:${loc.email}`}
                               className="hover:text-brand-red transition-colors font-medium text-foreground"
@@ -483,8 +463,7 @@ function AboutPage() {
                 </div>
 
                 <div className="pt-6 border-t border-border flex flex-wrap items-center justify-center gap-6 text-xs text-muted-foreground">
-                  <div className="flex items-center gap-2">
-                    <Mail className="h-4 w-4 text-brand-red" />
+                  <div>
                     <a
                       href="mailto:enquiry@acceleronsolutions.io"
                       className="hover:text-foreground transition-colors font-medium"
@@ -493,8 +472,7 @@ function AboutPage() {
                     </a>
                   </div>
                   <div className="hidden sm:block text-border">•</div>
-                  <div className="flex items-center gap-2">
-                    <Phone className="h-4 w-4 text-brand-red" />
+                  <div>
                     <a
                       href="tel:03335346222"
                       className="hover:text-foreground transition-colors font-medium"
@@ -503,8 +481,7 @@ function AboutPage() {
                     </a>
                   </div>
                   <div className="hidden sm:block text-border">•</div>
-                  <div className="flex items-center gap-2">
-                    <Clock className="h-4 w-4 text-brand-red" />
+                  <div>
                     <span>Response within 1 business day</span>
                   </div>
                 </div>

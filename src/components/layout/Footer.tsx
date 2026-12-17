@@ -22,9 +22,9 @@ export function Footer() {
               aria-label="Acceleron Solutions Home"
             >
               <img
-                src={getAssetUrl("/logo.png")}
+                src={getAssetUrl("/Acceleronwhitelogo.png")}
                 alt="Acceleron Solutions"
-                className="w-52 sm:w-60 lg:w-64 max-w-full h-auto object-contain brightness-0 invert opacity-95 transition-opacity hover:opacity-100"
+                className="w-52 sm:w-60 lg:w-64 max-w-full h-auto object-contain opacity-95 transition-opacity hover:opacity-100"
               />
             </Link>
             <p className="text-neutral-200 text-xs sm:text-sm leading-relaxed max-w-sm">
@@ -146,8 +146,7 @@ export function Footer() {
               Global Headquarters
             </h4>
             <div className="space-y-3 text-xs sm:text-sm text-neutral-200">
-              <div className="flex items-start gap-2.5">
-                <MapPin className="h-4 w-4 text-brand-red shrink-0 mt-0.5" />
+              <div>
                 <div>
                   <span className="font-semibold text-white block">
                     {OFFICIAL_HQ.company}
@@ -158,8 +157,7 @@ export function Footer() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-2.5 pt-1">
-                <Mail className="h-4 w-4 text-brand-red shrink-0" />
+              <div className="pt-1">
                 <a
                   href={`mailto:${OFFICIAL_HQ.email}`}
                   className="hover:text-brand-red transition-colors text-xs font-medium text-white"

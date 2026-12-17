@@ -294,12 +294,9 @@ function CustomSoftwareDevelopmentPage() {
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
               {SOFTWARE_METRICS.map((metric, idx) => (
                 <Reveal key={metric.label} delay={idx * 0.05} className="h-full">
-                  <div className="rounded-lg border border-border/80 bg-card p-5 sm:p-6 h-full flex flex-col justify-between hover:border-black transition-colors shadow-2xs">
+                  <div className="rounded-lg border border-border/80 bg-card p-5 sm:p-6 h-full flex flex-col justify-between shadow-2xs">
                     <div>
-                      <div className="flex items-center justify-between mb-3">
-                        <div className="flex items-center justify-center text-black shrink-0">
-                          <metric.icon className="h-4 w-4" />
-                        </div>
+                      <div className="mb-2">
                         <span className="text-[10px] font-mono text-muted-foreground uppercase">
                           Standard
                         </span>
@@ -340,16 +337,8 @@ function CustomSoftwareDevelopmentPage() {
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
               {CLIENT_CHALLENGES.map((challenge, idx) => (
                 <Reveal key={challenge.title} delay={idx * 0.05} className="h-full">
-                  <div className="rounded-lg border border-border/80 bg-card p-5 sm:p-6 h-full flex flex-col justify-between hover:border-black transition-colors shadow-2xs">
+                  <div className="rounded-lg border border-border/80 bg-card p-5 sm:p-6 h-full flex flex-col justify-between shadow-2xs">
                     <div>
-                      <div className="flex items-center justify-between mb-3">
-                        <div className="flex items-center justify-center text-brand-red shrink-0">
-                          <challenge.icon className="h-3.5 w-3.5" />
-                        </div>
-                        <span className="text-[10px] font-mono font-semibold text-muted-foreground uppercase">
-                          0{idx + 1}
-                        </span>
-                      </div>
                       <h3 className="text-sm sm:text-base font-semibold text-foreground mb-2 leading-snug">
                         {challenge.title}
                       </h3>
@@ -383,24 +372,21 @@ function CustomSoftwareDevelopmentPage() {
             <div className="grid md:grid-cols-2 gap-6">
               {PRACTICE_PILLARS.map((pillar, idx) => (
                 <Reveal key={pillar.slug} delay={idx * 0.05} className="h-full">
-                  <div className="rounded-xl border border-border/80 bg-card p-6 sm:p-7 h-full flex flex-col justify-between hover:border-black transition-colors shadow-2xs group">
+                  <article className="tcs-card rounded-xl border border-border/80 bg-card p-6 sm:p-7 h-full flex flex-col justify-between shadow-2xs group">
                     <div>
-                      <div className="flex items-center justify-between mb-4">
-                        <div className="flex items-center gap-2">
-                          <div className="flex items-center justify-center text-black group-hover:text-brand-red transition-colors">
-                            <pillar.icon className="h-4 w-4" />
-                          </div>
-                          <span className="text-[10px] font-mono uppercase tracking-wider text-brand-red font-semibold">
-                            {pillar.badge}
-                          </span>
-                        </div>
-                        <span className="text-xs font-mono font-semibold text-black">
-                          0{idx + 1}
+                      <div className="mb-3">
+                        <span className="text-[10px] font-mono uppercase tracking-wider text-brand-red font-semibold">
+                          {pillar.badge}
                         </span>
                       </div>
 
-                      <h3 className="text-base sm:text-lg font-bold text-foreground mb-2 group-hover:text-brand-red transition-colors">
-                        {pillar.title}
+                      <h3 className="text-base sm:text-lg font-bold text-foreground mb-2 leading-snug">
+                        <Link
+                          to={pillar.href as any}
+                          className="card-link text-foreground tcs-underline after:absolute after:inset-0 focus:outline-none"
+                        >
+                          {pillar.title}
+                        </Link>
                       </h3>
 
                       <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-5">
@@ -413,7 +399,7 @@ function CustomSoftwareDevelopmentPage() {
                         </div>
                         {pillar.features.map((feat, fIdx) => (
                           <div key={fIdx} className="flex items-start gap-2 text-xs text-foreground/90">
-                            <CheckCircle2 className="h-3.5 w-3.5 text-brand-red shrink-0 mt-0.5" />
+                            <span className="h-1.5 w-1.5 rounded-full bg-brand-red shrink-0 mt-1.5" aria-hidden="true" />
                             <span>{feat}</span>
                           </div>
                         ))}
@@ -424,15 +410,12 @@ function CustomSoftwareDevelopmentPage() {
                       <div className="text-[11px] text-muted-foreground font-mono hidden sm:block">
                         Deliverable: {pillar.deliverable.split(",")[0]}
                       </div>
-                      <Link
-                        to={pillar.href as any}
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-red hover:text-brand-red-dark transition-colors ml-auto"
-                      >
-                        <span>Explore Solution</span>
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </Link>
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-red ml-auto">
+                        <span className="tcs-underline-subtle">Explore Solution</span>
+                        <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                      </span>
                     </div>
-                  </div>
+                  </article>
                 </Reveal>
               ))}
             </div>
@@ -458,7 +441,7 @@ function CustomSoftwareDevelopmentPage() {
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
               {PROPRIETARY_IP.map((ip, idx) => (
                 <Reveal key={ip.name} delay={idx * 0.05} className="h-full">
-                  <div className="rounded-lg border border-border/80 bg-card p-5 h-full flex flex-col justify-between hover:border-black transition-colors shadow-2xs group">
+                  <article className="tcs-card rounded-lg border border-border/80 bg-card p-5 h-full flex flex-col justify-between shadow-2xs group">
                     <div>
                       <div className="flex items-center justify-between mb-4">
                         <div className="h-10 w-24 rounded-md bg-muted px-2 py-1 flex items-center justify-center border border-border/60">
@@ -479,8 +462,13 @@ function CustomSoftwareDevelopmentPage() {
                         {ip.name}
                       </div>
 
-                      <h3 className="text-sm sm:text-base font-semibold text-foreground mb-2 leading-snug group-hover:text-brand-red transition-colors">
-                        {ip.fullName}
+                      <h3 className="text-sm sm:text-base font-semibold text-foreground mb-2 leading-snug">
+                        <Link
+                          to={ip.href as any}
+                          className="card-link text-foreground tcs-underline after:absolute after:inset-0 focus:outline-none"
+                        >
+                          {ip.fullName}
+                        </Link>
                       </h3>
 
                       <p className="text-xs text-muted-foreground leading-relaxed">
@@ -489,15 +477,12 @@ function CustomSoftwareDevelopmentPage() {
                     </div>
 
                     <div className="pt-4 mt-4 border-t border-border/60 flex items-center justify-between">
-                      <Link
-                        to={ip.href as any}
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-red hover:text-brand-red-dark transition-colors ml-auto"
-                      >
-                        <span>View Details</span>
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </Link>
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-red ml-auto">
+                        <span className="tcs-underline-subtle">View Details</span>
+                        <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                      </span>
                     </div>
-                  </div>
+                  </article>
                 </Reveal>
               ))}
             </div>
@@ -523,7 +508,7 @@ function CustomSoftwareDevelopmentPage() {
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
               {DELIVERY_FRAMEWORK.map((step, idx) => (
                 <Reveal key={step.step} delay={idx * 0.05} className="h-full">
-                  <div className="rounded-lg border border-border/80 bg-card p-5 h-full flex flex-col justify-between hover:border-black transition-colors shadow-2xs">
+                  <div className="rounded-lg border border-border/80 bg-card p-5 h-full flex flex-col justify-between shadow-2xs">
                     <div>
                       <div className="text-xs font-mono font-semibold text-brand-red mb-2">
                         Phase {step.step}
@@ -570,17 +555,17 @@ function CustomSoftwareDevelopmentPage() {
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4">
               {CLIENT_SHOWCASE.map((client, idx) => (
                 <Reveal key={client.name} delay={idx * 0.03}>
-                  <div className="group flex items-center justify-center p-4 rounded-lg border border-border/70 bg-card hover:border-black transition-colors h-24 sm:h-28 text-center shadow-2xs">
+                  <div className="flex items-center justify-center p-4 rounded-lg border border-border/70 bg-card h-24 sm:h-28 text-center shadow-2xs">
                     {client.logo ? (
                       <img
                         src={getAssetUrl(client.logo)}
                         alt={client.name}
                         loading="lazy"
                         decoding="async"
-                        className="max-h-12 max-w-[80%] object-contain filter transition-transform group-hover:scale-105"
+                        className="max-h-12 max-w-[80%] object-contain filter"
                       />
                     ) : (
-                      <div className="text-sm font-bold tracking-wider text-foreground group-hover:text-brand-red transition-colors">
+                      <div className="text-sm font-bold tracking-wider text-foreground">
                         {client.name}
                       </div>
                     )}
@@ -653,7 +638,6 @@ function CustomSoftwareDevelopmentPage() {
                     href="mailto:enquiry@acceleronsolutions.io"
                     className="inline-flex items-center gap-2 rounded-md border border-border bg-background hover:bg-muted px-5 py-2.5 text-xs sm:text-sm font-semibold text-foreground transition-colors"
                   >
-                    <Mail className="h-4 w-4 text-brand-red" />
                     <span>enquiry@acceleronsolutions.io</span>
                   </a>
                 </div>

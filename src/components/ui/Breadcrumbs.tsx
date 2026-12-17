@@ -38,9 +38,8 @@ export function Breadcrumbs({ items, className = "" }: BreadcrumbsProps) {
           <Link
             to="/"
             itemProp="item"
-            className="group inline-flex items-center gap-1.5 text-black hover:text-brand-red font-medium transition-colors"
+            className="group inline-flex items-center text-black hover:text-brand-red font-medium transition-colors"
           >
-            <Home className="h-3.5 w-3.5 text-black group-hover:text-brand-red transition-colors shrink-0" />
             <span itemProp="name">Home</span>
           </Link>
           <meta itemProp="position" content="1" />

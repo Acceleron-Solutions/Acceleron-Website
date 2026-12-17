@@ -74,9 +74,5 @@ export function ProductCardIcon({
     );
   }
 
-  return (
-    <div className="flex items-center justify-center text-brand-red shrink-0">
-      <FallbackIcon className="h-7 w-7" strokeWidth={1.6} aria-hidden="true" />
-    </div>
-  );
+  return null;
 }

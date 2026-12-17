@@ -215,19 +215,17 @@ function ITCustomSolutionsPage() {
           {CORE_PRACTICES.map((p, i) => (
             <div key={p.slug} className={i >= 3 && !showAllPractices ? "hidden md:block h-full" : "block h-full"}>
               <Reveal delay={i * 0.08} className="h-full">
-                <div className="rounded-md border border-neutral-200 bg-white p-7 sm:p-8 h-full transition-colors hover:border-black flex flex-col justify-between group">
+                <article className="tcs-card rounded-md border border-neutral-200 bg-white p-7 sm:p-8 h-full flex flex-col justify-between group">
                   <div>
-                    <div className="flex items-center justify-between mb-5">
-                      <div className="flex items-center justify-center text-brand-red">
-                        <p.icon className="h-6 w-6" />
-                      </div>
-                      <span className="text-xs font-mono font-bold text-black group-hover:text-brand-red transition-colors">
-                        0{i + 1}
-                      </span>
-                    </div>
+                    <div className="sr-only">{p.title}</div>
 
-                    <h3 className="text-xl font-bold text-foreground mb-3 group-hover:text-brand transition-colors">
-                      {p.title}
+                    <h3 className="text-xl font-bold text-foreground mb-3 leading-snug">
+                      <Link
+                        to={`/services/it-custom-solutions/${p.slug}` as any}
+                        className="card-link text-foreground tcs-underline after:absolute after:inset-0 focus:outline-none"
+                      >
+                        {p.title}
+                      </Link>
                     </h3>
 
                     <p className="text-muted-foreground text-sm leading-relaxed mb-6">
@@ -240,7 +238,7 @@ function ITCustomSolutionsPage() {
                       </div>
                       {p.features.map((feat, fIdx) => (
                         <div key={fIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-foreground/80">
-                          <Check className="h-4 w-4 text-brand shrink-0 mt-0.5" />
+                          <span className="h-1.5 w-1.5 rounded-full bg-brand-red shrink-0 mt-1.5" aria-hidden="true" />
                           <span>{feat}</span>
                         </div>
                       ))}
@@ -248,15 +246,12 @@ function ITCustomSolutionsPage() {
                   </div>
 
                   <div className="pt-4 border-t border-border/50">
-                    <Link
-                      to={`/services/it-custom-solutions/${p.slug}` as any}
-                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-red-600 via-rose-600 to-red-700 text-white px-5 py-2.5 text-xs sm:text-sm font-bold shadow-md shadow-red-600/30 hover:shadow-lg hover:shadow-red-600/50 hover:from-red-500 hover:to-rose-500 transition-all w-full sm:w-auto"
-                    >
-                      <span>Learn More & Solutions</span>
-                      <ArrowRight className="h-4 w-4" />
-                    </Link>
+                    <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-brand-red">
+                      <span className="tcs-underline-subtle">Learn More &amp; Solutions</span>
+                      <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+                    </span>
                   </div>
-                </div>
+                </article>
               </Reveal>
             </div>
           ))}
@@ -267,7 +262,7 @@ function ITCustomSolutionsPage() {
             <button
               type="button"
               onClick={() => setShowAllPractices(!showAllPractices)}
-              className="inline-flex items-center gap-2 text-xs font-bold text-black hover:text-brand-red py-2.5 px-5 rounded-md border border-black hover:border-brand-red bg-white transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 text-xs font-bold text-black hover:text-brand-red py-2.5 px-5 rounded-md border border-neutral-300 hover:bg-neutral-50 bg-white transition-colors cursor-pointer"
               aria-expanded={showAllPractices}
             >
               <span>{showAllPractices ? "Show fewer practices" : `+ View all ${CORE_PRACTICES.length} practice areas`}</span>
@@ -294,12 +289,9 @@ function ITCustomSolutionsPage() {
           <div className="grid md:grid-cols-3 gap-6 sm:gap-8">
             {PARTNER_ECOSYSTEM.map((cat, idx) => (
               <Reveal key={cat.category} delay={idx * 0.1} className="h-full">
-                <div className="rounded-md border border-neutral-200 bg-white p-6 sm:p-8 h-full hover:border-black transition-colors flex flex-col justify-between">
+                <div className="rounded-md border border-neutral-200 bg-white p-6 sm:p-8 h-full flex flex-col justify-between">
                   <div>
-                    <div className="flex items-center gap-3.5 mb-6">
-                      <div className="flex items-center justify-center text-brand-red">
-                        <cat.icon className="h-5 w-5" />
-                      </div>
+                    <div className="mb-6">
                       <h3 className="text-lg font-bold text-foreground">
                         {cat.category}
                       </h3>
@@ -341,8 +333,11 @@ function ITCustomSolutionsPage() {
           {CUSTOM_IP_PLATFORMS.map((ip, i) => (
             <div key={ip.name} className={i >= 3 && !showAllPlatforms ? "hidden sm:block h-full" : "block h-full"}>
               <Reveal delay={i * 0.08} className="h-full">
-                <Link to={ip.href as any} className="block h-full group">
-                  <div className="rounded-md border border-neutral-200 bg-white p-6 h-full hover:border-black transition-colors flex flex-col justify-between">
+                <Link
+                  to={ip.href as any}
+                  className="card-link block h-full group rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red/60 focus-visible:ring-offset-2"
+                >
+                  <div className="rounded-md border border-neutral-200 bg-white p-6 h-full flex flex-col justify-between">
                     <div>
                       <div className="flex items-center justify-between mb-4">
                         <div className="h-12 w-28 rounded-md bg-black px-3 py-2 border border-neutral-800 flex items-center justify-center transition-colors">
@@ -354,14 +349,14 @@ function ITCustomSolutionsPage() {
                             className="h-full w-full object-contain"
                           />
                         </div>
-                        <ArrowUpRight className="h-5 w-5 text-muted-foreground group-hover:text-brand group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                        <ArrowUpRight className="h-5 w-5 text-muted-foreground group-hover:text-brand-red group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                       </div>
 
                       <div className="mb-2">
                         <div className="text-xs font-bold uppercase tracking-wider text-brand-red">
                           {ip.name}
                         </div>
-                        <h3 className="text-lg font-bold text-foreground group-hover:text-brand transition-colors">
+                        <h3 className="text-lg font-bold text-foreground tcs-underline">
                           {ip.fullName}
                         </h3>
                       </div>
@@ -376,9 +371,9 @@ function ITCustomSolutionsPage() {
                     </div>
 
                     <div className="mt-5 pt-3.5 border-t border-border/50 flex items-center justify-between">
-                      <span className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-red-600 via-rose-600 to-red-700 text-white px-4 py-2 text-xs font-bold shadow-md shadow-red-600/25 group-hover:shadow-red-600/40 group-hover:from-red-500 group-hover:to-rose-500 transition-all w-full sm:w-auto">
-                        <span>Explore Solution</span>
-                        <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-red">
+                        <span className="tcs-underline-subtle">Explore Solution</span>
+                        <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                       </span>
                     </div>
                   </div>
@@ -393,7 +388,7 @@ function ITCustomSolutionsPage() {
             <button
               type="button"
               onClick={() => setShowAllPlatforms(!showAllPlatforms)}
-              className="inline-flex items-center gap-2 text-xs font-bold text-black hover:text-brand-red py-2.5 px-5 rounded-md border border-black hover:border-brand-red bg-white transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 text-xs font-bold text-black hover:text-brand-red py-2.5 px-5 rounded-md border border-neutral-300 hover:bg-neutral-50 bg-white transition-colors cursor-pointer"
               aria-expanded={showAllPlatforms}
             >
               <span>{showAllPlatforms ? "Show fewer platforms" : `+ View ${CUSTOM_IP_PLATFORMS.length - 3} more platform`}</span>
@@ -420,17 +415,17 @@ function ITCustomSolutionsPage() {
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 sm:gap-6">
             {CLIENT_SHOWCASE.map((client, idx) => (
               <Reveal key={client.name} delay={idx * 0.05}>
-                <div className="group flex items-center justify-center p-4 sm:p-5 rounded-md border border-neutral-200 bg-white hover:border-black transition-all h-28 sm:h-32 text-center">
+                <div className="flex items-center justify-center p-4 sm:p-5 rounded-md border border-neutral-200 bg-white h-28 sm:h-32 text-center">
                   {client.logo ? (
                     <img
                       src={getAssetUrl(client.logo)}
                       alt={client.name}
                       loading="lazy"
                       decoding="async"
-                      className="max-h-14 sm:max-h-16 max-w-[85%] object-contain filter transition-transform group-hover:scale-105"
+                      className="max-h-14 sm:max-h-16 max-w-[85%] object-contain filter"
                     />
                   ) : (
-                    <div className="text-base sm:text-lg font-black tracking-wider text-foreground group-hover:text-brand transition-colors">
+                    <div className="text-base sm:text-lg font-black tracking-wider text-foreground">
                       {client.name}
                     </div>
                   )}
@@ -486,7 +481,6 @@ function ITCustomSolutionsPage() {
                     href="mailto:enquiry@acceleronsolutions.io"
                     className="inline-flex items-center gap-2 hover:text-brand-red transition-colors font-medium"
                   >
-                    <Mail className="h-4 w-4 text-brand-red" />
                     <span>enquiry@acceleronsolutions.io</span>
                   </a>
                   <span className="text-neutral-300">|</span>
@@ -494,7 +488,6 @@ function ITCustomSolutionsPage() {
                     href="tel:+913335346222"
                     className="inline-flex items-center gap-2 hover:text-brand-red transition-colors font-medium"
                   >
-                    <Phone className="h-4 w-4 text-brand-red" />
                     <span>+91 33 3534 6222</span>
                   </a>
                 </div>

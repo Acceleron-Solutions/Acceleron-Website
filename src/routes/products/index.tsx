@@ -560,12 +560,9 @@ function ProductsHub() {
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
               {PRODUCT_METRICS.map((metric, idx) => (
                 <Reveal key={metric.label} delay={idx * 0.05} className="h-full">
-                  <div className="rounded-lg border border-border/80 bg-card p-5 sm:p-6 h-full flex flex-col justify-between hover:border-black transition-colors shadow-2xs">
+                  <div className="rounded-lg border border-border/80 bg-card p-5 sm:p-6 h-full flex flex-col justify-between shadow-2xs">
                     <div>
-                      <div className="flex items-center justify-between mb-3">
-                        <div className="h-8 w-8 rounded-md bg-muted text-foreground flex items-center justify-center">
-                          <metric.icon className="h-4 w-4" />
-                        </div>
+                      <div className="mb-2">
                         <span className="text-[10px] font-mono text-muted-foreground uppercase">
                           Standard
                         </span>
@@ -608,19 +605,16 @@ function ProductsHub() {
                 <Reveal key={cat.id} delay={cIdx * 0.05} className="h-full">
                   <Link
                     to={cat.landingHref as any}
-                    className="group rounded-lg border border-border/80 bg-card p-5 sm:p-6 h-full flex flex-col justify-between hover:border-black transition-colors shadow-2xs block"
+                    className="card-link group rounded-lg border border-border/80 bg-card p-5 sm:p-6 h-full flex flex-col justify-between shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red/60 focus-visible:ring-offset-2"
                   >
                     <div>
-                      <div className="flex items-center justify-between mb-4 pb-3 border-b border-border/60">
-                        <div className="h-9 w-9 rounded-md bg-muted text-foreground flex items-center justify-center group-hover:text-brand-red transition-colors">
-                          <cat.icon className="h-4 w-4" />
-                        </div>
+                      <div className="mb-4 pb-3 border-b border-border/60">
                         <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-brand-red">
                           Hub Landing
                         </span>
                       </div>
 
-                      <h3 className="text-base sm:text-lg font-bold text-foreground mb-1 group-hover:text-brand-red transition-colors">
+                      <h3 className="text-base sm:text-lg font-bold text-foreground mb-1 tcs-underline">
                         {cat.title}
                       </h3>
                       <p className="text-xs text-muted-foreground leading-relaxed mb-4">
@@ -634,7 +628,7 @@ function ProductsHub() {
                         {cat.products.map((p) => (
                           <div
                             key={p.name}
-                            className="truncate text-black group-hover:text-foreground transition-colors flex items-center gap-1.5"
+                            className="truncate text-black flex items-center gap-1.5"
                           >
                             <span className="h-1 w-1 rounded-full bg-brand-red shrink-0" />
                             <span className="truncate">{p.name.split(" - ")[0]}</span>
@@ -643,9 +637,9 @@ function ProductsHub() {
                       </div>
                     </div>
 
-                    <div className="pt-4 mt-4 border-t border-border/60 flex items-center justify-between text-xs font-semibold text-brand-red group-hover:text-brand-red-dark transition-colors">
-                      <span>Open Dedicated Hub</span>
-                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                    <div className="pt-4 mt-4 border-t border-border/60 flex items-center justify-between text-xs font-semibold text-brand-red">
+                      <span className="tcs-underline-subtle">Open Dedicated Hub</span>
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                     </div>
                   </Link>
                 </Reveal>
@@ -676,15 +670,12 @@ function ProductsHub() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
               {PRODUCT_CATEGORIES.map((cat, idx) => (
                 <Reveal key={cat.id} delay={idx * 0.05} className="h-full">
-                  <div className="rounded-lg border border-border/80 bg-card p-5 sm:p-6 h-full flex flex-col justify-between hover:border-black transition-colors shadow-2xs">
+                  <div className="rounded-lg border border-border/80 bg-card p-5 sm:p-6 h-full flex flex-col justify-between shadow-2xs">
                     <div>
                       <div className="flex items-center justify-between mb-3 pb-2 border-b border-border/60">
                         <span className="text-[11px] font-mono font-semibold uppercase text-brand-red">
                           {cat.title}
                         </span>
-                        <div className="h-7 w-7 rounded-md bg-muted text-foreground flex items-center justify-center">
-                          <cat.icon className="h-3.5 w-3.5" />
-                        </div>
                       </div>
 
                       <h3 className="text-sm sm:text-base font-semibold text-foreground mb-1">{cat.title}</h3>
@@ -699,7 +690,7 @@ function ProductsHub() {
                             to={p.href as any}
                             className="group flex items-center justify-between rounded-md px-2 py-1.5 text-xs text-black hover:text-brand-red hover:bg-muted/50 transition-colors"
                           >
-                            <span className="truncate pr-2">{p.name.split(" - ")[0]}</span>
+                            <span className="truncate pr-2 tcs-underline-subtle">{p.name.split(" - ")[0]}</span>
                             <ChevronRight className="h-3 w-3 text-black group-hover:text-brand-red group-hover:translate-x-0.5 transition-transform shrink-0" />
                           </Link>
                         ))}
@@ -772,7 +763,7 @@ function ProductsHub() {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 {cat.products.map((prod, pIdx) => (
                   <Reveal key={prod.id} delay={pIdx * 0.05} className="h-full">
-                    <div className="group rounded-lg border border-border/80 bg-card p-5 sm:p-6 h-full flex flex-col justify-between hover:border-black transition-colors shadow-2xs">
+                    <article className="tcs-card group rounded-lg border border-border/80 bg-card p-5 sm:p-6 h-full flex flex-col justify-between shadow-2xs">
                       <div>
                         <div className="flex items-center justify-between gap-3 mb-4 pb-3 border-b border-border/60">
                           <ProductCardIcon
@@ -787,8 +778,13 @@ function ProductsHub() {
                           </span>
                         </div>
 
-                        <h3 className="text-base sm:text-lg font-bold text-foreground mb-1 group-hover:text-brand-red transition-colors">
-                          {prod.name}
+                        <h3 className="text-base sm:text-lg font-bold text-foreground mb-1 leading-snug">
+                          <Link
+                            to={prod.href as any}
+                            className="card-link text-foreground tcs-underline after:absolute after:inset-0 focus:outline-none"
+                          >
+                            {prod.name}
+                          </Link>
                         </h3>
                         <div className="text-xs font-medium text-brand-red mb-3">
                           {prod.subtitle}
@@ -807,7 +803,7 @@ function ProductsHub() {
                               key={fIdx}
                               className="flex items-start gap-2 text-xs text-black"
                             >
-                              <CheckCircle2 className="h-3.5 w-3.5 text-brand-red shrink-0 mt-0.5" />
+                              <span className="h-1.5 w-1.5 rounded-full bg-brand-red shrink-0 mt-1.5" aria-hidden="true" />
                               <span>{feat}</span>
                             </div>
                           ))}
@@ -815,18 +811,15 @@ function ProductsHub() {
                       </div>
 
                       <div className="pt-3 border-t border-border/60 flex items-center justify-between">
-                        <Link
-                          to={prod.href as any}
-                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-red hover:text-brand-red-dark transition-colors"
-                        >
-                          <span>Explore Solution &amp; Demo</span>
-                          <ArrowRight className="h-3.5 w-3.5" />
-                        </Link>
+                        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-red">
+                          <span className="tcs-underline-subtle">Explore Solution &amp; Demo</span>
+                          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                        </span>
                         <span className="text-[10px] font-mono text-muted-foreground uppercase">
                           Acceleron IP
                         </span>
                       </div>
-                    </div>
+                    </article>
                   </Reveal>
                 ))}
               </div>
@@ -853,16 +846,8 @@ function ProductsHub() {
             <div className="grid md:grid-cols-3 gap-5">
               {DIFFERENTIATORS.map((diff, idx) => (
                 <Reveal key={diff.title} delay={idx * 0.05} className="h-full">
-                  <div className="rounded-lg border border-border/80 bg-card p-6 h-full flex flex-col justify-between hover:border-black transition-colors shadow-2xs">
+                  <div className="rounded-lg border border-border/80 bg-card p-6 h-full flex flex-col justify-between shadow-2xs">
                     <div>
-                      <div className="flex items-center justify-between mb-4 pb-3 border-b border-border/60">
-                        <div className="h-8 w-8 rounded-md bg-muted text-foreground flex items-center justify-center">
-                          <diff.icon className="h-4 w-4" />
-                        </div>
-                        <span className="text-xs font-mono font-semibold text-muted-foreground">
-                          0{idx + 1}
-                        </span>
-                      </div>
                       <h3 className="text-base font-bold text-foreground mb-2">
                         {diff.title}
                       </h3>
@@ -939,7 +924,6 @@ function ProductsHub() {
                     href="mailto:enquiry@acceleronsolutions.io"
                     className="inline-flex items-center gap-2 rounded-md border border-border bg-background hover:bg-muted px-5 py-2.5 text-xs sm:text-sm font-semibold text-foreground transition-colors"
                   >
-                    <Mail className="h-4 w-4 text-brand-red" />
                     <span>enquiry@acceleronsolutions.io</span>
                   </a>
                 </div>

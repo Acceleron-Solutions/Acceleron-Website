@@ -156,7 +156,7 @@ function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            className="max-w-3xl text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.12] tracking-tight text-white break-words"
+            className="max-w-3xl text-2xl sm:text-3xl md:text-[44px] lg:text-[52px] font-bold leading-[1.12] tracking-tight text-white break-words"
             style={{ textShadow: "0 2px 20px rgba(0,0,0,0.3)" }}
           >
             Built on Legacy.{" "}
@@ -194,11 +194,8 @@ function Hero() {
             </a>
             <Link
               to="/services"
-              className="group inline-flex items-center justify-center gap-2.5 rounded-full border border-white/20 bg-white/10 px-7 py-3.5 sm:py-4 text-sm font-medium text-white backdrop-blur-sm transition-all hover:bg-white/20 hover:border-white/30"
+              className="group inline-flex items-center justify-center rounded-full border border-white/20 bg-white/10 px-7 py-3.5 sm:py-4 text-sm font-medium text-white backdrop-blur-sm transition-all hover:bg-white/20 hover:border-white/30"
             >
-              <span className="grid h-6 w-6 place-items-center rounded-full border border-white/25 transition-transform group-hover:scale-110">
-                <Layers className="h-3 w-3 text-white/80" />
-              </span>
               <span>Explore Our Services</span>
             </Link>
           </motion.div>
@@ -290,22 +287,17 @@ function KeyMetricsBar() {
                   className="group relative bg-white p-5 sm:p-6 lg:p-7 flex flex-col justify-between hover:bg-neutral-50 transition-colors duration-200"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2 mb-3 sm:mb-4">
+                    <div className="mb-3 sm:mb-4">
                       <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-black transition-colors">
                         {item.metric}
                       </span>
-                      <item.icon
-                        className="h-5 w-5 text-black shrink-0"
-                        strokeWidth={1.6}
-                        aria-hidden="true"
-                      />
                     </div>
 
                     <div className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black tracking-tight text-brand-red">
                       {item.isSupport ? (
                         <span className="tabular-nums flex items-baseline">
                           <Counter to={24} duration={1.6} />
-                          <span className="text-black mx-1 font-bold">/</span>
+                          <span className="text-brand-red mx-1 font-bold">/</span>
                           <Counter to={7} duration={1.6} />
                         </span>
                       ) : (
@@ -500,7 +492,7 @@ function Services() {
               <Reveal delay={i * 0.05} className="h-full">
                 <Link
                   to={s.url as any}
-                  className="group relative overflow-hidden rounded-md h-[320px] sm:h-[380px] block cursor-pointer border border-neutral-200 hover:border-black transition-all duration-300"
+                  className="card-link group relative overflow-hidden rounded-md h-[320px] sm:h-[380px] block cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2"
                 >
                   {s.img.toLowerCase().includes("logo") ? (
                     <div className="absolute inset-0 flex items-center justify-center p-8 z-0 bg-black">
@@ -516,7 +508,7 @@ function Services() {
                     <img
                       src={getAssetUrl(s.img)}
                       alt={s.t}
-                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                     />
                   )}
 
@@ -530,27 +522,22 @@ function Services() {
                         {s.badge}
                       </span>
                       <span className="h-7 w-7 rounded-full bg-white/10 flex items-center justify-center text-white/90 group-hover:bg-brand-red group-hover:text-white transition-all">
-                        <ArrowUpRight className="h-3.5 w-3.5" />
+                        <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </span>
                     </div>
 
                     <div>
-                      <div className="flex items-center gap-3 mb-2.5">
-                        <div className="flex items-center justify-center text-white group-hover:text-brand-red transition-colors shrink-0">
-                          <s.icon className="h-4.5 w-4.5" />
-                        </div>
-                        <h3 className="text-base sm:text-lg md:text-xl font-bold text-white leading-snug">
-                          {s.t}
-                        </h3>
-                      </div>
+                      <h3 className="text-base sm:text-lg md:text-xl font-bold text-white leading-snug tcs-underline mb-2.5">
+                        {s.t}
+                      </h3>
 
                       <p className="text-white/80 text-xs sm:text-sm mb-3 leading-relaxed line-clamp-2">
                         {s.d}
                       </p>
 
-                      <div className="flex items-center gap-1.5 font-semibold text-xs text-red-300 group-hover:text-white transition-colors">
-                        <span>Explore Practice</span>
-                        <ArrowRight className="h-3 w-3" />
+                      <div className="flex items-center gap-1.5 font-semibold text-xs text-white/90 group-hover:text-white transition-colors">
+                        <span className="tcs-underline-subtle">Explore Practice</span>
+                        <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                       </div>
                     </div>
                   </div>
@@ -641,7 +628,7 @@ function TechnologyEcosystem() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {TECH_CATEGORIES.map((cat, idx) => (
             <Reveal key={cat.category} delay={idx * 0.08}>
-              <div className="rounded-md border border-neutral-200 bg-white p-5 sm:p-6 h-full flex flex-col justify-between hover:border-black transition-colors">
+              <div className="rounded-md border border-neutral-200 bg-white p-5 sm:p-6 h-full flex flex-col justify-between">
                 <div>
                   <h3 className="text-base font-bold text-black mb-1">{cat.category}</h3>
                   <p className="text-xs text-black mb-4 leading-relaxed">{cat.desc}</p>
@@ -649,7 +636,7 @@ function TechnologyEcosystem() {
                     {cat.items.map((item) => (
                       <div
                         key={item.name}
-                        className="flex items-center justify-between p-2 rounded-sm border border-neutral-200 bg-white hover:bg-neutral-50 transition-colors"
+                        className="flex items-center justify-between p-2 rounded-sm border border-neutral-200/80 bg-neutral-50/40"
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
                           <item.Logo className="h-4 w-4 text-black shrink-0" />
@@ -743,12 +730,12 @@ function Industries() {
             <Reveal key={it.t} delay={i * 0.06}>
               <Link
                 to={it.href as any}
-                className="group relative overflow-hidden rounded-md h-[320px] sm:h-[340px] block cursor-pointer border border-neutral-200 hover:border-black transition-all duration-300"
+                className="card-link group relative overflow-hidden rounded-md h-[320px] sm:h-[340px] block cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2"
               >
                 <img
                   src={it.img}
                   alt={it.t}
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/65 to-black/20" />
 
@@ -757,24 +744,21 @@ function Industries() {
                     <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-sm bg-black text-white border border-white/25">
                       {it.badge}
                     </span>
-                    <ArrowUpRight className="h-4 w-4 text-white group-hover:text-brand-red transition-colors" />
+                    <ArrowUpRight className="h-4 w-4 text-white group-hover:text-brand-red transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </div>
 
                   <div>
-                    <div className="flex items-center gap-2.5 mb-2">
-                      <it.icon className="h-5 w-5 text-white group-hover:text-brand-red transition-colors shrink-0" strokeWidth={1.6} aria-hidden="true" />
-                      <h3 className="text-lg font-bold text-white transition-colors">
-                        {it.t}
-                      </h3>
-                    </div>
+                    <h3 className="text-lg font-bold text-white leading-snug tcs-underline mb-2">
+                      {it.t}
+                    </h3>
 
-                    <p className="text-white text-xs sm:text-sm mb-3 leading-relaxed line-clamp-2">
+                    <p className="text-white/90 text-xs sm:text-sm mb-3 leading-relaxed line-clamp-2">
                       {it.desc}
                     </p>
 
-                    <div className="flex items-center gap-1.5 text-white font-semibold text-xs group-hover:text-red-300 transition-colors">
-                      <span>Explore Sector &amp; Case Studies</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
+                    <div className="flex items-center gap-1.5 text-white/90 group-hover:text-white font-semibold text-xs transition-colors">
+                      <span className="tcs-underline-subtle">Explore Sector &amp; Case Studies</span>
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                     </div>
                   </div>
                 </div>
@@ -864,7 +848,7 @@ function OurSelectedClientele() {
             {[...CLIENTELE_ROW_1, ...CLIENTELE_ROW_1].map((client, idx) => (
               <div
                 key={`${client.name}-r1-${idx}`}
-                className="group shrink-0 relative flex items-center justify-center p-2.5 sm:p-3 rounded-md border border-neutral-200 bg-white hover:border-black transition-colors w-44 sm:w-52 md:w-56 h-20 sm:h-22 md:h-24 text-center overflow-hidden"
+                className="shrink-0 relative flex items-center justify-center p-2.5 sm:p-3 rounded-md border border-neutral-200 bg-white w-44 sm:w-52 md:w-56 h-20 sm:h-22 md:h-24 text-center overflow-hidden"
               >
                 <img
                   src={getAssetUrl(client.src)}
@@ -873,7 +857,7 @@ function OurSelectedClientele() {
                   loading="lazy"
                   decoding="async"
                   style={{ transform: client.scale ? `scale(${client.scale})` : undefined }}
-                  className="w-full h-full max-h-12 sm:max-h-14 object-contain transition-transform duration-300 group-hover:scale-105"
+                  className="w-full h-full max-h-12 sm:max-h-14 object-contain"
                 />
               </div>
             ))}
@@ -884,7 +868,7 @@ function OurSelectedClientele() {
             {[...CLIENTELE_ROW_2, ...CLIENTELE_ROW_2].map((client, idx) => (
               <div
                 key={`${client.name}-r2-${idx}`}
-                className="group shrink-0 relative flex items-center justify-center p-2.5 sm:p-3 rounded-md border border-neutral-200 bg-white hover:border-black transition-colors w-44 sm:w-52 md:w-56 h-20 sm:h-22 md:h-24 text-center overflow-hidden"
+                className="shrink-0 relative flex items-center justify-center p-2.5 sm:p-3 rounded-md border border-neutral-200 bg-white w-44 sm:w-52 md:w-56 h-20 sm:h-22 md:h-24 text-center overflow-hidden"
               >
                 <img
                   src={getAssetUrl(client.src)}
@@ -893,7 +877,7 @@ function OurSelectedClientele() {
                   loading="lazy"
                   decoding="async"
                   style={{ transform: client.scale ? `scale(${client.scale})` : undefined }}
-                  className="w-full h-full max-h-12 sm:max-h-14 object-contain transition-transform duration-300 group-hover:scale-105"
+                  className="w-full h-full max-h-12 sm:max-h-14 object-contain"
                 />
               </div>
             ))}
@@ -933,8 +917,8 @@ function Contact() {
               <div className="space-y-6 mt-8">
                 <div className="rounded-lg border border-border bg-card p-5 sm:p-6 shadow-2xs">
                   <div className="space-y-3 text-xs sm:text-sm">
-                    <div className="flex items-center gap-3">
-                      <Phone className="h-4 w-4 text-brand-red shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-brand-red">Phone</span>
                       <div className="flex flex-wrap items-center gap-x-2 font-semibold text-black">
                         <a href="tel:03335346200" className="hover:text-brand-red transition-colors">
                           033-35346200
@@ -945,8 +929,8 @@ function Contact() {
                         </a>
                       </div>
                     </div>
-                    <div className="flex items-center gap-3">
-                      <Mail className="h-4 w-4 text-brand-red shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-brand-red">Email</span>
                       <a
                         href="mailto:enquiry@acceleronsolutions.io"
                         className="font-semibold text-foreground hover:text-brand-red transition-colors break-all"
@@ -968,9 +952,9 @@ function Contact() {
                     ].map((loc, i) => (
                       <div
                         key={i}
-                        className="flex items-center gap-2 text-black group/loc transition-colors cursor-default"
+                        className="flex items-center gap-2.5 text-black group/loc transition-colors cursor-default"
                       >
-                        <MapPin className="h-4 w-4 text-brand-red shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-brand-red shrink-0" aria-hidden="true" />
                         <span className="text-xs font-medium">{loc}</span>
                       </div>
                     ))}

@@ -305,7 +305,7 @@ function PartnersPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
               {filteredPartners.map((item, idx) => (
                 <Reveal key={item.id} delay={idx * 0.08}>
-                  <div className="group relative flex flex-col justify-between p-6 sm:p-7 rounded-lg border border-border bg-card hover:border-black hover:shadow-md transition-all duration-300 h-full">
+                  <article className="tcs-card group relative flex flex-col justify-between p-6 sm:p-7 rounded-lg border border-border bg-card shadow-xs h-full">
                     <div>
                       {/* Logo Container */}
                       <div className="h-24 w-full flex items-center justify-center p-4 rounded-md bg-white border border-neutral-200 mb-5 shadow-2xs">
@@ -329,8 +329,13 @@ function PartnersPage() {
                       </div>
 
                       {/* Name */}
-                      <h3 className="text-xl font-bold text-foreground group-hover:text-brand-red transition-colors mb-3">
-                        {item.name}
+                      <h3 className="text-xl font-bold text-foreground mb-3 leading-snug">
+                        <Link
+                          to={item.ctaHref as any}
+                          className="card-link text-foreground tcs-underline after:absolute after:inset-0 focus:outline-none"
+                        >
+                          {item.name}
+                        </Link>
                       </h3>
 
                       {/* Description */}
@@ -358,18 +363,15 @@ function PartnersPage() {
 
                     {/* Action Link */}
                     <div className="pt-5 mt-6 border-t border-border/60 flex items-center justify-between">
-                      <Link
-                        to={item.ctaHref}
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-red hover:underline"
-                      >
-                        <span>{item.ctaLabel}</span>
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </Link>
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-red">
+                        <span className="tcs-underline-subtle">{item.ctaLabel}</span>
+                        <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                      </span>
                       <span className="text-[11px] text-muted-foreground font-medium">
                         Verified Ecosystem
                       </span>
                     </div>
-                  </div>
+                  </article>
                 </Reveal>
               ))}
             </div>
@@ -393,11 +395,8 @@ function PartnersPage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
               {ALLIANCE_PILLARS.map((pillar, idx) => (
                 <Reveal key={pillar.title} delay={idx * 0.1}>
-                  <div className="rounded-md border border-border bg-card p-6 sm:p-8 hover:border-black transition-colors shadow-xs h-full flex flex-col justify-between">
+                  <div className="rounded-md border border-border bg-card p-6 sm:p-8 shadow-xs h-full flex flex-col justify-between">
                     <div>
-                      <div className="flex items-center justify-start text-brand-red mb-6">
-                        <pillar.icon className="h-5 w-5" />
-                      </div>
                       <span className="text-[10px] font-bold uppercase tracking-wider text-brand-red block mb-1">
                         {pillar.subtitle}
                       </span>
@@ -405,9 +404,8 @@ function PartnersPage() {
                       <p className="text-sm text-muted-foreground leading-relaxed">{pillar.desc}</p>
                     </div>
 
-                    <div className="pt-6 mt-6 border-t border-border/60 flex items-center justify-between text-xs font-semibold text-foreground">
+                    <div className="pt-6 mt-6 border-t border-border/60 text-xs font-semibold text-foreground">
                       <span className="text-brand-red">Alliance Standard</span>
-                      <CheckCircle2 className="h-4 w-4 text-emerald-600" />
                     </div>
                   </div>
                 </Reveal>
@@ -431,15 +429,15 @@ function PartnersPage() {
                     </p>
                     <div className="flex flex-wrap items-center gap-6 text-xs text-muted-foreground">
                       <div className="flex items-center gap-2">
-                        <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-brand-red shrink-0" aria-hidden="true" />
                         <span>Dedicated Alliance Manager</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-brand-red shrink-0" aria-hidden="true" />
                         <span>Joint Go-To-Market &amp; Co-Selling</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-brand-red shrink-0" aria-hidden="true" />
                         <span>Certified COE Enablement</span>
                       </div>
                     </div>
@@ -451,7 +449,6 @@ function PartnersPage() {
                       hash="form"
                       className="inline-flex items-center justify-center gap-2 rounded-md bg-brand-red hover:bg-brand-red-dark text-white px-6 py-3.5 text-sm font-semibold shadow-sm transition-all"
                     >
-                      <Calendar className="h-4 w-4" />
                       <span>Schedule Alliance Briefing</span>
                       <ArrowRight className="h-4 w-4 ml-1" />
                     </Link>
@@ -459,7 +456,6 @@ function PartnersPage() {
                       to="/about"
                       className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-card hover:bg-muted/50 text-foreground px-6 py-3.5 text-sm font-semibold transition-colors"
                     >
-                      <Building2 className="h-4 w-4" />
                       <span>Explore Our Heritage</span>
                       <ArrowUpRight className="h-4 w-4 ml-1" />
                     </Link>

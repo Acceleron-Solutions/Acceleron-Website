@@ -50,38 +50,36 @@ function IndustriesHub() {
           </div>
         </Reveal>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 sm:gap-x-8 gap-y-10">
           {industriesList.map((ind, idx) => {
             const IconComp = ICON_MAP[ind.slug] || Factory;
             return (
-              <Reveal key={ind.slug} delay={0.08 * idx}>
+              <Reveal key={ind.slug} delay={0.08 * idx} className="h-full">
                 <Link
                   to={`/industries/${ind.slug}` as any}
-                  className="block group rounded-md overflow-hidden border border-border bg-card hover:border-black transition-colors shadow-xs h-full flex flex-col justify-between"
+                  className="card-link group rounded-md overflow-hidden h-full flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red/60 focus-visible:ring-offset-2"
                 >
-                  <div className="relative h-52 w-full overflow-hidden bg-muted">
+                  <div className="relative h-52 w-full overflow-hidden rounded-md bg-muted">
                     <img
                       src={getAssetUrl(ind.image)}
                       alt={ind.title}
                       loading="lazy"
-                      className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
+                      className="object-cover w-full h-full group-hover:scale-[1.03] transition-transform duration-500 ease-out"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
-                    <div className="absolute bottom-4 left-6 flex h-10 w-10 items-center justify-center rounded-md bg-brand-red text-white">
-                      <IconComp className="h-5 w-5" />
-                    </div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent" />
                   </div>
-                  <div className="p-5 sm:p-6 pt-4 flex-1 flex flex-col justify-between">
+                  <div className="pt-4 flex-1 flex flex-col justify-between">
                     <div>
-                      <h3 className="text-xl font-bold text-foreground mb-2 group-hover:text-brand-red transition-colors">
+                      <h3 className="text-xl font-bold text-foreground mb-2 tcs-underline">
                         {ind.slug.split('-').map(s => s.charAt(0).toUpperCase() + s.slice(1)).join(' ')}
                       </h3>
-                      <p className="text-muted-foreground text-xs leading-relaxed mb-6">
+                      <p className="text-muted-foreground text-xs sm:text-sm leading-relaxed mb-5">
                         {ind.overview}
                       </p>
                     </div>
-                    <div className="flex items-center text-xs font-semibold text-brand-red mt-auto">
-                      Explore Vertical Solutions <ArrowRight className="ml-1.5 h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
+                    <div className="flex items-center text-xs font-semibold text-foreground group-hover:text-brand-red transition-colors mt-auto pt-3 border-t border-border/50">
+                      <span className="tcs-underline-subtle">Explore Vertical Solutions</span>
+                      <ArrowRight className="ml-1.5 h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
                     </div>
                   </div>
                 </Link>

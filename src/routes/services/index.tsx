@@ -556,30 +556,33 @@ function CapabilityCardItem({
   practiceTitle: string;
 }) {
   return (
-    <article className="group relative rounded-xl border border-border/80 bg-card p-5 sm:p-6 h-full shadow-xs hover:border-black transition-colors flex flex-col justify-between">
+    <article className="tcs-card group relative rounded-xl border border-border/80 bg-card p-5 sm:p-6 h-full shadow-xs flex flex-col justify-between">
       <div>
-        {/* Card Header: Icon & Badge */}
+        {/* Card Header: Logo & Badge */}
         <div className="flex items-center justify-between gap-3 mb-4">
-          <div className="h-11 w-11 rounded-lg bg-muted border border-border/60 p-2 flex items-center justify-center shrink-0">
-            {cap.logoImage ? (
+          {cap.logoImage && (
+            <div className="h-11 w-11 rounded-lg bg-muted border border-border/60 p-2 flex items-center justify-center shrink-0">
               <img
                 src={getAssetUrl(cap.logoImage)}
                 alt={`${cap.title} logo`}
                 loading="lazy"
                 className="max-h-full max-w-full object-contain filter"
               />
-            ) : (
-              <cap.icon className="h-5 w-5 text-brand-red" />
-            )}
-          </div>
+            </div>
+          )}
           <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-muted-foreground bg-muted/60 px-2.5 py-1 rounded-md border border-border/60 text-right">
             {cap.badge}
           </span>
         </div>
 
         {/* Title & Subtitle */}
-        <h3 className="text-base sm:text-lg font-bold text-foreground mb-1 group-hover:text-brand-red transition-colors leading-snug">
-          {cap.title}
+        <h3 className="text-base sm:text-lg font-bold text-foreground mb-1 leading-snug">
+          <Link
+            to={cap.href as any}
+            className="card-link text-foreground tcs-underline after:absolute after:inset-0 focus:outline-none"
+          >
+            {cap.title}
+          </Link>
         </h3>
         <div className="text-xs font-semibold text-brand-red mb-3">
           {cap.subtitle}
@@ -603,22 +606,19 @@ function CapabilityCardItem({
               key={fIdx}
               className="flex items-start gap-2 text-xs text-black leading-snug"
             >
-              <Check className="h-3.5 w-3.5 text-brand-red shrink-0 mt-0.5" />
+              <span className="h-1.5 w-1.5 rounded-full bg-brand-red shrink-0 mt-1.5" aria-hidden="true" />
               <span>{feat}</span>
             </div>
           ))}
         </div>
       </div>
 
-      {/* Card Action Button */}
+      {/* Card Action Footer */}
       <div className="pt-3.5 border-t border-border/50 flex items-center justify-between gap-3">
-        <Link
-          to={cap.href as any}
-          className="btn btn-primary btn-sm w-full sm:w-auto"
-        >
-          <span>Explore Capability</span>
-          <ArrowRight className="h-3.5 w-3.5" />
-        </Link>
+        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-red">
+          <span className="tcs-underline-subtle">Explore Capability</span>
+          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+        </span>
         <span className="text-[11px] font-medium text-black hidden sm:inline">
           {practiceTitle}
         </span>
@@ -722,15 +722,12 @@ function ServicesHub() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
               {SERVICES_METRICS.map((metric, idx) => (
                 <Reveal key={metric.label} delay={idx * 0.05} className="h-full">
-                  <div className="rounded-xl border border-border/80 bg-card p-5 shadow-xs hover:border-black transition-colors h-full flex flex-col justify-between">
+                  <div className="rounded-xl border border-border/80 bg-card p-5 shadow-xs h-full flex flex-col justify-between">
                     <div>
-                      <div className="flex items-center justify-between mb-3 pb-2 border-b border-border/60">
+                      <div className="mb-3 pb-2 border-b border-border/60">
                         <span className="text-xl sm:text-2xl font-bold font-mono text-foreground tracking-tight">
                           {metric.value}
                         </span>
-                        <div className="flex items-center justify-center text-brand-red shrink-0">
-                          <metric.icon className="h-4 w-4" />
-                        </div>
                       </div>
                       <div className="text-xs sm:text-sm font-bold text-foreground mb-1">
                         {metric.label}
@@ -786,17 +783,15 @@ function ServicesHub() {
                   <a
                     key={p.id}
                     href={`#${p.anchorId}`}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-border/70 bg-card hover:bg-muted hover:border-brand-red/40 hover:text-brand-red px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-foreground transition-all shrink-0"
+                    className="inline-flex items-center rounded-md border border-border/70 bg-card hover:bg-muted hover:border-brand-red/40 hover:text-brand-red px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-foreground transition-all shrink-0"
                   >
-                    <p.icon className="h-3.5 w-3.5 text-brand-red shrink-0" />
                     <span>{p.title.replace(" Practice", "")}</span>
                   </a>
                 ))}
                 <a
                   href="#delivery-locations"
-                  className="inline-flex items-center gap-1.5 rounded-md border border-border/70 bg-card hover:bg-muted hover:border-brand-red/40 hover:text-brand-red px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-foreground transition-all shrink-0"
+                  className="inline-flex items-center rounded-md border border-border/70 bg-card hover:bg-muted hover:border-brand-red/40 hover:text-brand-red px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-foreground transition-all shrink-0"
                 >
-                  <MapPin className="h-3.5 w-3.5 text-brand-red shrink-0" />
                   <span>Locations</span>
                 </a>
                 <a
@@ -889,26 +884,26 @@ function ServicesHub() {
             {PRACTICES.map((practice, idx) => (
               <div key={practice.id} className="h-full">
                 <Reveal delay={idx * 0.08} className="h-full">
-                  <div className="rounded-xl border border-border/80 bg-card p-5 sm:p-6 h-full shadow-xs hover:border-black transition-colors flex flex-col justify-between">
+                  <div className="rounded-xl border border-border/80 bg-card p-5 sm:p-6 h-full shadow-xs flex flex-col justify-between">
                     <div>
                       {/* Top Row */}
                       <div className="flex items-center justify-between mb-4">
                         <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-muted text-brand-red border border-border/70">
                           {practice.capabilities.length} Capabilities
                         </span>
-                        <div className="h-9 w-9 rounded-lg bg-muted border border-border/60 flex items-center justify-center text-foreground p-1.5">
-                          {practice.useZohoLogo ? (
-                            <ZohoLogo className="h-5 w-5" />
-                          ) : practice.logoImg ? (
-                            <img
-                              src={getAssetUrl(practice.logoImg)}
-                              alt={practice.title}
-                              className="max-h-full max-w-full object-contain"
-                            />
-                          ) : (
-                            <practice.icon className="h-5 w-5 text-brand-red" />
-                          )}
-                        </div>
+                        {(practice.useZohoLogo || practice.logoImg) && (
+                          <div className="h-9 w-9 rounded-lg bg-muted border border-border/60 flex items-center justify-center text-foreground p-1.5">
+                            {practice.useZohoLogo ? (
+                              <ZohoLogo className="h-5 w-5" />
+                            ) : (
+                              <img
+                                src={getAssetUrl(practice.logoImg!)}
+                                alt={practice.title}
+                                className="max-h-full max-w-full object-contain"
+                              />
+                            )}
+                          </div>
+                        )}
                       </div>
 
                       <h3 className="text-lg sm:text-xl font-bold text-foreground mb-1">
@@ -940,7 +935,7 @@ function ServicesHub() {
                           >
                             <span className="flex items-center gap-2 truncate">
                               <span className="h-1.5 w-1.5 rounded-full bg-brand-red/60 group-hover:bg-brand-red transition-colors shrink-0" />
-                              <span className="truncate">{c.title}</span>
+                              <span className="truncate tcs-underline-subtle">{c.title}</span>
                             </span>
                             <ChevronRight className="h-3.5 w-3.5 text-black group-hover:text-brand-red group-hover:translate-x-0.5 transition-all shrink-0" />
                           </Link>
@@ -975,7 +970,6 @@ function ServicesHub() {
         {filteredPractices.length === 0 ? (
           <section className="container mx-auto px-4 sm:px-6 max-w-3xl py-16 text-center">
             <div className="rounded-xl border border-dashed border-border/80 bg-card p-10 shadow-xs">
-              <SlidersHorizontal className="h-10 w-10 text-muted-foreground mx-auto mb-4" />
               <h3 className="text-xl font-bold text-foreground mb-2">
                 No matching capabilities found
               </h3>
@@ -1085,12 +1079,9 @@ function ServicesHub() {
             {LOCATIONS.map((loc, idx) => (
               <div key={loc.city} className="h-full">
                 <Reveal delay={idx * 0.08} className="h-full">
-                  <div className="rounded-xl border border-border/80 bg-card p-6 h-full shadow-xs hover:border-black transition-colors flex flex-col justify-between">
+                  <div className="rounded-xl border border-border/80 bg-card p-6 h-full shadow-xs flex flex-col justify-between">
                     <div>
-                      <div className="flex items-center justify-between mb-4">
-                        <div className="flex items-center justify-center text-brand-red">
-                          <loc.icon className="h-5 w-5" />
-                        </div>
+                      <div className="mb-4">
                         <span className="text-[10px] font-semibold tracking-wider uppercase bg-muted text-brand-red px-2 py-0.5 rounded-md border border-border/60">
                           {loc.badge}
                         </span>
@@ -1103,8 +1094,7 @@ function ServicesHub() {
                         {loc.city}
                       </h3>
 
-                      <div className="flex items-start gap-2.5 text-xs text-black bg-muted/40 p-3 rounded-lg border border-border/50 mb-5">
-                        <MapPin className="h-4 w-4 text-brand-red shrink-0 mt-0.5" />
+                      <div className="text-xs text-black bg-muted/40 p-3 rounded-lg border border-border/50 mb-5">
                         <span className="leading-relaxed">{loc.address}</span>
                       </div>
 
@@ -1117,7 +1107,7 @@ function ServicesHub() {
                             key={fIdx}
                             className="flex items-start gap-2 text-xs text-black leading-snug"
                           >
-                            <Check className="h-3.5 w-3.5 text-brand-red shrink-0 mt-0.5" />
+                            <span className="h-1.5 w-1.5 rounded-full bg-brand-red shrink-0 mt-1.5" aria-hidden="true" />
                             <span>{feat}</span>
                           </div>
                         ))}
@@ -1143,10 +1133,7 @@ function ServicesHub() {
           {/* DIRECT COMMUNICATIONS BANNER */}
           <Reveal delay={0.2}>
             <div className="rounded-xl border border-border/80 bg-card p-6 sm:p-8 shadow-xs flex flex-col lg:flex-row items-center justify-between gap-6">
-              <div className="flex items-center gap-4">
-                <div className="flex items-center justify-center text-brand-red shrink-0">
-                  <Headphones className="h-6 w-6" />
-                </div>
+              <div>
                 <div>
                   <div className="inline-flex items-center gap-2 text-[10px] font-semibold tracking-wider uppercase bg-muted text-brand-red px-2 py-0.5 rounded-md border border-border/60 mb-1">
                     24/7 Global Enterprise Support Desk
@@ -1165,14 +1152,12 @@ function ServicesHub() {
                   href="mailto:enquiry@acceleronsolutions.io"
                   className="btn btn-secondary btn-sm"
                 >
-                  <Mail className="h-4 w-4 text-brand-red" />
                   <span>enquiry@acceleronsolutions.io</span>
                 </a>
                 <a
                   href="tel:+913335346222"
                   className="btn btn-secondary btn-sm"
                 >
-                  <Phone className="h-4 w-4 text-brand-red" />
                   <span>033 3534 6222</span>
                 </a>
                 <Link
@@ -1227,11 +1212,8 @@ function ServicesHub() {
               ].map((d, dIdx) => (
                 <div key={d.title} className="h-full">
                   <Reveal delay={dIdx * 0.08} className="h-full">
-                    <div className="rounded-xl border border-border/70 bg-card p-5 sm:p-6 shadow-xs hover:border-black transition-colors h-full flex flex-col justify-between">
+                    <div className="rounded-xl border border-border/70 bg-card p-5 sm:p-6 shadow-xs h-full flex flex-col justify-between">
                       <div>
-                        <div className="flex items-center justify-start text-brand-red mb-4">
-                          <d.icon className="h-5 w-5" />
-                        </div>
                         <h4 className="text-sm sm:text-base font-bold text-foreground mb-1.5">
                           {d.title}
                         </h4>
@@ -1302,14 +1284,12 @@ function ServicesHub() {
                   href="tel:+913335346222"
                   className="btn btn-secondary btn-lg inline-flex items-center justify-center gap-2"
                 >
-                  <Phone className="h-4 w-4 text-brand-red" />
                   <span>Call 033 3534 6222</span>
                 </a>
                 <a
                   href="mailto:enquiry@acceleronsolutions.io"
                   className="btn btn-secondary btn-lg inline-flex items-center justify-center gap-2"
                 >
-                  <Mail className="h-4 w-4 text-brand-red" />
                   <span>Email RFP</span>
                 </a>
               </div>

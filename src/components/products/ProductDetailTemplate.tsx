@@ -151,23 +151,15 @@ export function ProductDetailTemplate({ data }: ProductDetailTemplateProps) {
               {data.highlights && data.highlights.length > 0 && (
                 <Reveal delay={0.16}>
                   <div className="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {data.highlights.map((hl, hIdx) => {
-                      const IconComp = hl.icon || CheckCircle2;
-                      return (
-                        <div
-                          key={hIdx}
-                          className="rounded-md border border-border bg-card p-4 shadow-xs flex items-center gap-3.5"
-                        >
-                          <div className="flex items-center justify-center text-brand-red shrink-0">
-                            <IconComp className="h-5 w-5" />
-                          </div>
-                          <div>
-                            <div className="text-sm font-bold text-foreground">{hl.title}</div>
-                            <div className="text-xs text-muted-foreground mt-0.5">{hl.desc}</div>
-                          </div>
-                        </div>
-                      );
-                    })}
+                    {data.highlights.map((hl, hIdx) => (
+                      <div
+                        key={hIdx}
+                        className="rounded-md border border-border bg-card p-4 shadow-xs"
+                      >
+                        <div className="text-sm font-bold text-foreground">{hl.title}</div>
+                        <div className="text-xs text-muted-foreground mt-0.5">{hl.desc}</div>
+                      </div>
+                    ))}
                   </div>
                 </Reveal>
               )}
@@ -184,7 +176,7 @@ export function ProductDetailTemplate({ data }: ProductDetailTemplateProps) {
                   <ul className="space-y-4 mb-8">
                     {data.atAGlance.bullets.map((bullet, bIdx) => (
                       <li key={bIdx} className="flex items-start gap-3">
-                        <CheckCircle2 className="h-4 w-4 text-brand-red shrink-0 mt-0.5" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-brand-red shrink-0 mt-2" aria-hidden="true" />
                         <span className="text-sm text-black leading-relaxed">
                           {bullet}
                         </span>
@@ -221,18 +213,15 @@ export function ProductDetailTemplate({ data }: ProductDetailTemplateProps) {
           <div className="grid md:grid-cols-2 gap-6">
             {data.capabilities.map((cap, idx) => (
               <Reveal key={cap.title} delay={idx * 0.08}>
-                <div className="rounded-md border border-border bg-card p-6 sm:p-7 h-full shadow-xs hover:border-black transition-colors flex flex-col justify-between">
+                <div className="rounded-md border border-border bg-card p-6 sm:p-7 h-full shadow-xs flex flex-col justify-between">
                   <div>
-                    <div className="flex items-center justify-between gap-3 mb-5">
-                      <div className="flex items-center justify-center text-brand-red shrink-0">
-                        <cap.icon className="h-5 w-5" />
-                      </div>
-                      {cap.metric && (
+                    {cap.metric && (
+                      <div className="mb-4">
                         <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground bg-muted px-2.5 py-0.5 rounded-sm border border-border">
                           {cap.metric}
                         </span>
-                      )}
-                    </div>
+                      </div>
+                    )}
                     <h3 className="text-lg sm:text-xl font-bold text-foreground mb-2.5">
                       {cap.title}
                     </h3>
@@ -241,9 +230,8 @@ export function ProductDetailTemplate({ data }: ProductDetailTemplateProps) {
                     </p>
                   </div>
                   <div className="mt-6 pt-4 border-t border-border flex items-center justify-between text-xs text-muted-foreground">
-                    <span className="inline-flex items-center gap-1.5 font-medium text-brand-red">
-                      <CheckCircle2 className="h-3.5 w-3.5" />
-                      <span>Enterprise Module</span>
+                    <span className="font-medium text-brand-red">
+                      Enterprise Module
                     </span>
                     <span className="font-mono text-[11px] text-black">
                       Standard SLA
@@ -272,18 +260,15 @@ export function ProductDetailTemplate({ data }: ProductDetailTemplateProps) {
             <div className="grid md:grid-cols-2 gap-6">
               {data.secondaryCapabilities.items.map((secCap, sIdx) => (
                 <Reveal key={secCap.title} delay={sIdx * 0.08}>
-                  <div className="rounded-md border border-border bg-card p-6 sm:p-7 h-full shadow-xs hover:border-black transition-colors flex flex-col justify-between">
+                  <div className="rounded-md border border-border bg-card p-6 sm:p-7 h-full shadow-xs flex flex-col justify-between">
                     <div>
-                      <div className="flex items-center justify-between gap-3 mb-5">
-                        <div className="flex items-center justify-center text-brand-red shrink-0">
-                          <secCap.icon className="h-5 w-5" />
-                        </div>
-                        {secCap.metric && (
+                      {secCap.metric && (
+                        <div className="mb-4">
                           <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground bg-muted px-2.5 py-0.5 rounded-sm border border-border">
                             {secCap.metric}
                           </span>
-                        )}
-                      </div>
+                        </div>
+                      )}
                       <h3 className="text-lg sm:text-xl font-bold text-foreground mb-2.5">
                         {secCap.title}
                       </h3>
@@ -292,9 +277,8 @@ export function ProductDetailTemplate({ data }: ProductDetailTemplateProps) {
                       </p>
                     </div>
                     <div className="mt-6 pt-4 border-t border-border flex items-center justify-between text-xs text-muted-foreground">
-                      <span className="inline-flex items-center gap-1.5 font-medium text-brand-red">
-                        <CheckCircle2 className="h-3.5 w-3.5" />
-                        <span>Extended Module</span>
+                      <span className="font-medium text-brand-red">
+                        Extended Module
                       </span>
                       <span className="font-mono text-[11px] text-black">
                         Plug &amp; Play
@@ -341,7 +325,7 @@ export function ProductDetailTemplate({ data }: ProductDetailTemplateProps) {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {data.benefits.map((ben, idx) => (
               <Reveal key={ben.title} delay={idx * 0.08}>
-                <div className="rounded-md border border-border bg-card p-6 text-center h-full shadow-xs hover:border-black transition-colors flex flex-col justify-between">
+                <div className="rounded-md border border-border bg-card p-6 text-center h-full shadow-xs flex flex-col justify-between">
                   <div>
                     <div className="text-2xl sm:text-3xl font-extrabold text-brand-red tracking-tight mb-2">
                       {ben.metric}
@@ -386,22 +370,22 @@ export function ProductDetailTemplate({ data }: ProductDetailTemplateProps) {
                   <Link
                     key={rel.name}
                     to={rel.href as any}
-                    className="group rounded-md border border-border bg-card p-6 shadow-xs hover:border-black transition-colors flex flex-col justify-between"
+                    className="card-link group rounded-md border border-border bg-card p-6 shadow-xs flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red/60 focus-visible:ring-offset-2"
                   >
                     <div>
                       <div className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground bg-muted px-2.5 py-0.5 rounded-sm border border-border inline-block mb-3">
                         {rel.badge}
                       </div>
-                      <h4 className="text-lg font-bold text-foreground group-hover:text-brand-red transition-colors mb-2">
+                      <h4 className="text-lg font-bold text-foreground mb-2 tcs-underline">
                         {rel.name}
                       </h4>
                       <p className="text-xs text-muted-foreground leading-relaxed mb-4">
                         {rel.desc}
                       </p>
                     </div>
-                    <div className="flex items-center text-xs font-bold text-brand-red group-hover:translate-x-1 transition-transform">
-                      <span>Explore Platform</span>
-                      <ArrowRight className="h-3.5 w-3.5 ml-1" />
+                    <div className="flex items-center text-xs font-bold text-brand-red">
+                      <span className="tcs-underline-subtle">Explore Platform</span>
+                      <ArrowRight className="h-3.5 w-3.5 ml-1 transition-transform duration-200 group-hover:translate-x-1" />
                     </div>
                   </Link>
                 ))}
@@ -439,8 +423,7 @@ export function ProductDetailTemplate({ data }: ProductDetailTemplateProps) {
                 </div>
 
                 <div className="pt-6 border-t border-border flex flex-wrap items-center justify-center gap-6 text-xs text-muted-foreground">
-                  <div className="flex items-center gap-2">
-                    <Mail className="h-4 w-4 text-brand-red" />
+                  <div>
                     <a
                       href="mailto:enquiry@acceleronsolutions.io"
                       className="hover:text-foreground transition-colors font-medium"
@@ -449,8 +432,7 @@ export function ProductDetailTemplate({ data }: ProductDetailTemplateProps) {
                     </a>
                   </div>
                   <div className="hidden sm:block text-border">•</div>
-                  <div className="flex items-center gap-2">
-                    <Phone className="h-4 w-4 text-brand-red" />
+                  <div>
                     <a
                       href="tel:03335346222"
                       className="hover:text-foreground transition-colors font-medium"
@@ -459,8 +441,7 @@ export function ProductDetailTemplate({ data }: ProductDetailTemplateProps) {
                     </a>
                   </div>
                   <div className="hidden sm:block text-border">•</div>
-                  <div className="flex items-center gap-2">
-                    <Clock className="h-4 w-4 text-brand-red" />
+                  <div>
                     <span>Response within 1 business day</span>
                   </div>
                 </div>

@@ -180,11 +180,8 @@ export function TeamPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
             {LEADERSHIP_PILLARS.map((pillar, idx) => (
               <Reveal key={pillar.title} delay={idx * 0.1}>
-                <div className="rounded-md border border-border/80 bg-card p-6 sm:p-8 h-full flex flex-col justify-between hover:border-black transition-colors shadow-xs">
+                <div className="rounded-md border border-border/80 bg-card p-6 sm:p-8 h-full flex flex-col justify-between shadow-xs">
                   <div>
-                    <div className="flex items-center justify-start text-brand-red mb-6">
-                      <pillar.icon className="h-5 w-5" />
-                    </div>
                     <span className="text-[10px] font-bold uppercase tracking-wider text-brand-red block mb-1">
                       {pillar.subtitle}
                     </span>
@@ -195,9 +192,8 @@ export function TeamPage() {
                       {pillar.desc}
                     </p>
                   </div>
-                  <div className="pt-6 mt-6 border-t border-border/50 flex items-center justify-between text-xs font-semibold text-foreground">
+                  <div className="pt-6 mt-6 border-t border-border/50 text-xs font-semibold text-foreground">
                     <span className="text-brand-red">Executive Standard</span>
-                    <CheckCircle2 className="h-4 w-4 text-emerald-600" />
                   </div>
                 </div>
               </Reveal>
@@ -227,7 +223,7 @@ export function TeamPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {sortedMembers.map((member, idx) => (
               <Reveal key={member.id} delay={0.08 * idx}>
-                <div className="group relative flex flex-col h-full rounded-md border border-border/80 bg-card p-6 shadow-xs hover:border-black hover:shadow-md transition-all duration-300">
+                <div className="relative flex flex-col h-full rounded-md border border-border/80 bg-card p-6 shadow-xs">
                   {/* Portrait Container */}
                   <div className="w-full aspect-[4/5] rounded-md overflow-hidden mb-5 relative bg-muted/40 border border-neutral-200">
                     <img
@@ -235,7 +231,7 @@ export function TeamPage() {
                       alt={member.name}
                       loading="lazy"
                       decoding="async"
-                      className="object-cover w-full h-full transition-transform duration-700 group-hover:scale-105"
+                      className="object-cover w-full h-full"
                     />
                     <div className="absolute top-3 right-3">
                       <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-black/70 text-white backdrop-blur-md border border-white/20">
@@ -249,7 +245,7 @@ export function TeamPage() {
                   {/* Header Details */}
                   <div className="flex flex-col justify-between flex-grow">
                     <div>
-                      <h3 className="text-lg font-bold text-foreground group-hover:text-brand-red transition-colors leading-snug">
+                      <h3 className="text-lg font-bold text-foreground leading-snug">
                         {member.name}
                       </h3>
                       <p className="text-brand-red font-bold text-xs mt-1 uppercase tracking-wider">
@@ -270,11 +266,10 @@ export function TeamPage() {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`${member.name} LinkedIn Profile`}
-                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-brand-red transition-colors"
+                          className="group/link inline-flex items-center gap-1.5 text-xs font-semibold text-foreground hover:text-brand-red transition-colors"
                         >
-                          <Linkedin className="h-3.5 w-3.5" />
-                          <span>Executive Profile</span>
-                          <ArrowUpRight className="h-3 w-3" />
+                          <span className="tcs-underline-subtle">Executive Profile</span>
+                          <ArrowUpRight className="h-3 w-3 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
                         </a>
                       ) : (
                         <span className="text-xs text-muted-foreground">Acceleron Leadership</span>
@@ -307,11 +302,8 @@ export function TeamPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {PRACTICE_COES.map((coe, idx) => (
               <Reveal key={coe.name} delay={idx * 0.08}>
-                <div className="rounded-md border border-border/80 bg-card p-6 h-full flex flex-col justify-between hover:border-black transition-colors shadow-xs">
+                <div className="rounded-md border border-border/80 bg-card p-6 h-full flex flex-col justify-between shadow-xs">
                   <div>
-                    <div className="flex items-center justify-start text-brand-red mb-5">
-                      <coe.icon className="h-5 w-5" />
-                    </div>
                     <h3 className="text-base font-bold text-foreground mb-2">
                       {coe.name}
                     </h3>
@@ -343,15 +335,15 @@ export function TeamPage() {
                     </p>
                     <div className="flex flex-wrap items-center gap-6 text-xs text-muted-foreground">
                       <div className="flex items-center gap-2">
-                        <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-brand-red shrink-0" aria-hidden="true" />
                         <span>Confidential Executive NDA</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-brand-red shrink-0" aria-hidden="true" />
                         <span>Dedicated Practice Director</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-brand-red shrink-0" aria-hidden="true" />
                         <span>Outcome-Driven Roadmap</span>
                       </div>
                     </div>
@@ -363,7 +355,6 @@ export function TeamPage() {
                       hash="form"
                       className="inline-flex items-center justify-center gap-2 rounded-md bg-brand-red hover:bg-brand-red-dark text-white px-6 py-3.5 text-sm font-semibold shadow-sm transition-all"
                     >
-                      <Calendar className="h-4 w-4" />
                       <span>Schedule Executive Briefing</span>
                       <ArrowRight className="h-4 w-4 ml-1" />
                     </Link>
@@ -371,7 +362,6 @@ export function TeamPage() {
                       to="/careers"
                       className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-card hover:bg-muted/50 text-foreground px-6 py-3.5 text-sm font-semibold transition-colors"
                     >
-                      <Briefcase className="h-4 w-4" />
                       <span>Join Our Engineering Team</span>
                       <ArrowUpRight className="h-4 w-4 ml-1" />
                     </Link>

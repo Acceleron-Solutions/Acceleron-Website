@@ -235,17 +235,8 @@ function SAPPage() {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4.5">
             {SAP_METRICS.map((item, idx) => (
               <Reveal key={item.label} delay={0.05 * idx} className="h-full">
-                <div className="group relative h-full rounded-lg border border-border/70 bg-card p-4 sm:p-5 shadow-xs hover:border-black transition-all flex flex-col justify-between overflow-hidden">
-                  <div className="absolute top-0 left-0 right-0 h-[2px] bg-brand-red opacity-0 group-hover:opacity-100 transition-opacity" />
+                <div className="relative h-full rounded-lg border border-border/70 bg-card p-4 sm:p-5 shadow-xs flex flex-col justify-between overflow-hidden">
                   <div>
-                    <div className="flex items-center justify-between mb-3">
-                      <div className="flex items-center justify-center text-brand-red shrink-0">
-                        <item.icon className="h-4.5 w-4.5" />
-                      </div>
-                      <span className="text-[10px] font-mono text-black tracking-wider uppercase">
-                        KPI 0{idx + 1}
-                      </span>
-                    </div>
                     <div className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight mb-1">
                       {item.value}
                     </div>
@@ -284,18 +275,9 @@ function SAPPage() {
                 className={i >= 3 && !showAllChallenges ? "hidden sm:block h-full" : "block h-full"}
               >
                 <Reveal delay={0.04 * i} className="h-full">
-                  <div className="group relative h-full rounded-lg border border-border/70 bg-card p-4 sm:p-5 shadow-xs hover:border-black transition-all flex flex-col justify-between">
-                    <div className="absolute top-0 left-0 right-0 h-[2px] bg-brand-red opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <div className="relative h-full rounded-lg border border-border/70 bg-card p-4 sm:p-5 shadow-xs flex flex-col justify-between">
                     <div>
-                      <div className="flex items-center justify-between mb-3">
-                        <div className="flex items-center justify-center text-brand-red shrink-0">
-                          <card.icon className="h-4.5 w-4.5" />
-                        </div>
-                        <span className="text-[11px] font-mono font-medium text-black">
-                          0{i + 1}
-                        </span>
-                      </div>
-                      <h3 className="text-sm sm:text-base font-semibold text-foreground mb-1.5 group-hover:text-brand-red transition-colors">
+                      <h3 className="text-sm sm:text-base font-semibold text-foreground mb-1.5">
                         {card.title}
                       </h3>
                       <p className="text-xs text-muted-foreground leading-relaxed">
@@ -313,7 +295,7 @@ function SAPPage() {
               <button
                 type="button"
                 onClick={() => setShowAllChallenges(!showAllChallenges)}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-red hover:text-brand-red-dark py-1.5 px-3 rounded-md border border-neutral-300 hover:border-black bg-white cursor-pointer transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-red hover:text-brand-red-dark py-1.5 px-3 rounded-md border border-neutral-300 hover:bg-neutral-50 bg-white cursor-pointer transition-colors"
                 aria-expanded={showAllChallenges}
               >
                 <span>{showAllChallenges ? "Show fewer challenges" : `+ View ${CLIENT_CHALLENGES.length - 3} more challenges`}</span>
@@ -345,10 +327,11 @@ function SAPPage() {
                 className={i >= 3 && !showAllCapabilities ? "hidden md:block h-full" : "block h-full"}
               >
                 <Reveal delay={i * 0.05} className="h-full">
-                  <Link to={cap.href as any} className="block h-full group">
-                    <div className="rounded-xl border border-border/70 bg-card p-5 sm:p-6 h-full transition-all hover:border-black shadow-xs hover:shadow-md flex flex-col justify-between relative overflow-hidden">
-                      <div className="absolute top-0 left-0 right-0 h-[2px] bg-brand-red opacity-0 group-hover:opacity-100 transition-opacity" />
-
+                  <Link
+                    to={cap.href as any}
+                    className="card-link block h-full group rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red/60 focus-visible:ring-offset-2"
+                  >
+                    <div className="rounded-xl border border-border/70 bg-card p-5 sm:p-6 h-full shadow-xs flex flex-col justify-between relative overflow-hidden">
                       <div>
                         {/* Header: Logo & Action Arrow */}
                         <div className="flex items-center justify-between gap-3 mb-4">
@@ -370,7 +353,7 @@ function SAPPage() {
                         <div className="text-[11px] font-semibold uppercase tracking-wider text-brand-red mb-1">
                           {cap.tagline}
                         </div>
-                        <h3 className="text-base sm:text-lg font-semibold text-foreground mb-2 group-hover:text-brand-red transition-colors">
+                        <h3 className="text-base sm:text-lg font-semibold text-foreground mb-2 tcs-underline">
                           {cap.title}
                         </h3>
                         <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
@@ -380,8 +363,8 @@ function SAPPage() {
 
                       {/* Clean Corporate Action Link */}
                       <div className="mt-5 pt-3.5 border-t border-border/60 flex items-center justify-between">
-                        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-red group-hover:text-brand-red-dark transition-colors">
-                          <span>Explore Practice Scope</span>
+                        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-red">
+                          <span className="tcs-underline-subtle">Explore Practice Scope</span>
                           <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                         </span>
                       </div>
@@ -397,7 +380,7 @@ function SAPPage() {
               <button
                 type="button"
                 onClick={() => setShowAllCapabilities(!showAllCapabilities)}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-red hover:text-brand-red-dark py-1.5 px-3 rounded-md border border-neutral-300 hover:border-black bg-white cursor-pointer transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-red hover:text-brand-red-dark py-1.5 px-3 rounded-md border border-neutral-300 hover:bg-neutral-50 bg-white cursor-pointer transition-colors"
                 aria-expanded={showAllCapabilities}
               >
                 <span>{showAllCapabilities ? "Show fewer offerings" : `+ View ${SAP_CAPABILITIES.length - 3} more offerings`}</span>
@@ -429,18 +412,9 @@ function SAPPage() {
                 className={idx >= 3 && !showAllValues ? "hidden md:block h-full" : "block h-full"}
               >
                 <Reveal delay={0.04 * idx} className="h-full">
-                  <div className="group relative h-full rounded-lg border border-border/70 bg-card p-4 sm:p-5 shadow-xs hover:border-black transition-all flex flex-col justify-between">
-                    <div className="absolute top-0 left-0 right-0 h-[2px] bg-brand-red opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <div className="relative h-full rounded-lg border border-border/70 bg-card p-4 sm:p-5 shadow-xs flex flex-col justify-between">
                     <div>
-                      <div className="flex items-center justify-between mb-3">
-                        <div className="flex items-center justify-center text-brand-red shrink-0">
-                          <val.icon className="h-4.5 w-4.5" />
-                        </div>
-                        <span className="text-[11px] font-mono font-medium text-black">
-                          0{idx + 1}
-                        </span>
-                      </div>
-                      <h3 className="text-sm sm:text-base font-semibold text-foreground mb-1.5 group-hover:text-brand-red transition-colors">
+                      <h3 className="text-sm sm:text-base font-semibold text-foreground mb-1.5">
                         {val.title}
                       </h3>
                       <p className="text-xs text-muted-foreground leading-relaxed">
@@ -458,7 +432,7 @@ function SAPPage() {
               <button
                 type="button"
                 onClick={() => setShowAllValues(!showAllValues)}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-red hover:text-brand-red-dark py-1.5 px-3 rounded-md border border-neutral-300 hover:border-black bg-white cursor-pointer transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-red hover:text-brand-red-dark py-1.5 px-3 rounded-md border border-neutral-300 hover:bg-neutral-50 bg-white cursor-pointer transition-colors"
                 aria-expanded={showAllValues}
               >
                 <span>{showAllValues ? "Show fewer pillars" : `+ View ${BUSINESS_VALUES.length - 3} more value pillars`}</span>
@@ -486,18 +460,15 @@ function SAPPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             {METHODOLOGY_STEPS.map((m, idx) => (
               <Reveal key={m.step} delay={idx * 0.06} className="h-full">
-                <div className="group relative rounded-lg border border-border/70 bg-card p-5 h-full shadow-xs hover:border-black transition-all flex flex-col justify-between">
-                  <div className="absolute top-0 left-0 right-0 h-[2px] bg-brand-red opacity-0 group-hover:opacity-100 transition-opacity" />
-
+                <div className="relative rounded-lg border border-border/70 bg-card p-5 h-full shadow-xs flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between mb-3.5">
                       <span className="text-xs font-mono font-bold text-brand-red px-2 py-0.5 rounded-sm bg-muted border border-border">
                         PHASE {m.step}
                       </span>
-                      <CheckCircle2 className="h-4 w-4 text-black group-hover:text-brand-red transition-colors" />
                     </div>
 
-                    <h3 className="text-sm sm:text-base font-semibold text-foreground mb-1.5 group-hover:text-brand-red transition-colors">
+                    <h3 className="text-sm sm:text-base font-semibold text-foreground mb-1.5">
                       {m.phase}
                     </h3>
 

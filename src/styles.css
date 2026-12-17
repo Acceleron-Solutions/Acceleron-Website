@@ -201,11 +201,64 @@
   .link-interactive {
     @apply text-foreground transition-colors hover:text-brand-red;
   }
+
+  /* TCS-style editorial underline on hover (multi-line & line-clamp safe, zero layout shift) */
+  .tcs-underline {
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    text-decoration-skip-ink: auto;
+    transition:
+      text-decoration-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 200ms ease;
+  }
+
+  .tcs-underline-subtle {
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-skip-ink: auto;
+    transition:
+      text-decoration-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 200ms ease;
+  }
+
+  .group:hover .tcs-underline,
+  .group:focus-visible .tcs-underline,
+  .group:focus-within .tcs-underline,
+  a:hover > .tcs-underline,
+  button:hover > .tcs-underline,
+  .tcs-underline:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .group:hover .tcs-underline-subtle,
+  .group:focus-visible .tcs-underline-subtle,
+  .group:focus-within .tcs-underline-subtle,
+  a:hover > .tcs-underline-subtle,
+  button:hover > .tcs-underline-subtle,
+  .tcs-underline-subtle:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* Borderless editorial card focus accessibility without hover borders */
+  .tcs-card {
+    @apply relative rounded-md focus-within:outline-none focus-within:ring-2 focus-within:ring-brand-red/60 focus-within:ring-offset-2;
+  }
 }
 
-/* Ensure all clickable links uniformly highlight with Acceleron Red */
-a:not([class*="btn"]):not([class*="text-white"]):not([class*="bg-"]):hover {
+/* Ensure clickable inline text links highlight with Acceleron Red, excluding full-card wrappers */
+a:not([class*="btn"]):not([class*="text-white"]):not([class*="bg-"]):not(.card-link):hover {
   color: var(--brand-red);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tcs-underline,
+  .tcs-underline-subtle {
+    transition: none;
+  }
 }
 
 @utility bg-hero {

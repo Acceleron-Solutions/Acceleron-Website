@@ -358,10 +358,7 @@ function CareersPage() {
         <div className="border-b border-border bg-muted/30 py-6">
           <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
-              <div className="flex items-center gap-3">
-                <div className="flex items-center justify-center text-brand-red shrink-0">
-                  <Award className="h-5 w-5" />
-                </div>
+              <div>
                 <div>
                   <div className="text-xs sm:text-sm font-bold text-foreground">
                     Great Place to Work®
@@ -370,10 +367,7 @@ function CareersPage() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-3">
-                <div className="flex items-center justify-center text-brand-red shrink-0">
-                  <Building2 className="h-5 w-5" />
-                </div>
+              <div>
                 <div>
                   <div className="text-xs sm:text-sm font-bold text-foreground">
                     80+ Years Heritage
@@ -382,10 +376,7 @@ function CareersPage() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-3">
-                <div className="flex items-center justify-center text-brand-red shrink-0">
-                  <Layers className="h-5 w-5" />
-                </div>
+              <div>
                 <div>
                   <div className="text-xs sm:text-sm font-bold text-foreground">
                     Enterprise Impact
@@ -394,10 +385,7 @@ function CareersPage() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-3">
-                <div className="flex items-center justify-center text-brand-red shrink-0">
-                  <Clock className="h-5 w-5" />
-                </div>
+              <div>
                 <div>
                   <div className="text-xs sm:text-sm font-bold text-foreground">
                     Agile &amp; Hybrid
@@ -429,8 +417,7 @@ function CareersPage() {
               <Reveal delay={0.12}>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                   <div className="rounded-md border border-border bg-card p-4 shadow-xs">
-                    <div className="flex items-start gap-3">
-                      <CheckCircle2 className="h-5 w-5 text-brand-red shrink-0 mt-0.5" />
+                    <div>
                       <div>
                         <div className="text-sm font-bold text-foreground">High Autonomy &amp; Agency</div>
                         <div className="text-xs text-muted-foreground mt-0.5">
@@ -441,8 +428,7 @@ function CareersPage() {
                   </div>
 
                   <div className="rounded-md border border-border bg-card p-4 shadow-xs">
-                    <div className="flex items-start gap-3">
-                      <CheckCircle2 className="h-5 w-5 text-brand-red shrink-0 mt-0.5" />
+                    <div>
                       <div>
                         <div className="text-sm font-bold text-foreground">Real Industrial Problems</div>
                         <div className="text-xs text-muted-foreground mt-0.5">
@@ -541,12 +527,9 @@ function CareersPage() {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {WHY_WORK_WITH_US.map((pillar, idx) => (
               <Reveal key={pillar.title} delay={idx * 0.08} className="h-full">
-                <div className="rounded-md border border-border bg-card p-6 h-full flex flex-col justify-between shadow-xs hover:border-black transition-colors">
+                <div className="rounded-md border border-border bg-card p-6 h-full flex flex-col justify-between shadow-xs">
                   <div>
-                    <div className="flex items-center justify-between mb-5">
-                      <div className="flex items-center justify-center text-brand-red shrink-0">
-                        <pillar.icon className="h-5 w-5" />
-                      </div>
+                    <div className="mb-4">
                       <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground bg-muted px-2 py-0.5 rounded-sm border border-border">
                         {pillar.badge}
                       </span>
@@ -558,8 +541,7 @@ function CareersPage() {
                       {pillar.desc}
                     </p>
                   </div>
-                  <div className="pt-5 mt-5 border-t border-border flex items-center gap-1.5 text-[11px] font-semibold text-brand-red uppercase tracking-wider">
-                    <CheckCircle2 className="h-3.5 w-3.5" />
+                  <div className="pt-5 mt-5 border-t border-border text-[11px] font-semibold text-brand-red uppercase tracking-wider">
                     <span>Acceleron Value</span>
                   </div>
                 </div>
@@ -646,9 +628,6 @@ function CareersPage() {
           {/* JOBS LIST */}
           {filteredJobs.length === 0 ? (
             <div className="rounded-md border border-border bg-card p-12 text-center space-y-4">
-              <div className="h-12 w-12 rounded-md bg-muted text-muted-foreground mx-auto flex items-center justify-center">
-                <Briefcase className="h-6 w-6" />
-              </div>
               <h3 className="text-lg font-bold text-foreground">No matching positions found</h3>
               <p className="text-sm text-muted-foreground max-w-md mx-auto">
                 We couldn't find an open role matching "{searchQuery}". You can submit a spontaneous application and our talent team will review your profile.
@@ -674,7 +653,7 @@ function CareersPage() {
                 const isExpanded = expandedJobId === job.id;
                 return (
                   <Reveal key={job.id} delay={idx * 0.05}>
-                    <div className="rounded-md border border-border bg-card p-6 sm:p-7 hover:border-black transition-colors shadow-xs">
+                    <div className="rounded-md border border-border bg-card p-6 sm:p-7 shadow-xs">
                       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                         <div className="space-y-2.5 max-w-3xl">
                           <div className="flex flex-wrap items-center gap-2">
@@ -690,7 +669,14 @@ function CareersPage() {
                           </div>
 
                           <h3 className="text-xl sm:text-2xl font-bold text-foreground">
-                            {job.title}
+                            <button
+                              type="button"
+                              onClick={() => setExpandedJobId(isExpanded ? null : job.id)}
+                              aria-expanded={isExpanded}
+                              className="text-left tcs-underline cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-red/60 focus-visible:rounded-xs"
+                            >
+                              {job.title}
+                            </button>
                           </h3>
 
                           <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
@@ -710,11 +696,11 @@ function CareersPage() {
                           </div>
 
                           <div className="flex flex-wrap items-center gap-5 text-xs text-muted-foreground font-semibold pt-1">
-                            <span className="flex items-center gap-1.5">
-                              <MapPin className="h-3.5 w-3.5 text-brand-red" /> {job.location}
+                            <span>
+                              {job.location}
                             </span>
-                            <span className="flex items-center gap-1.5">
-                              <Clock className="h-3.5 w-3.5 text-brand-red" /> {job.experience}
+                            <span>
+                              {job.experience}
                             </span>
                           </div>
                         </div>
@@ -756,8 +742,8 @@ function CareersPage() {
                           >
                             <div className="grid md:grid-cols-2 gap-8">
                               <div>
-                                <h4 className="text-xs font-bold uppercase tracking-wider text-foreground mb-3 flex items-center gap-2">
-                                  <Briefcase className="h-3.5 w-3.5 text-brand-red" /> Key Responsibilities
+                                <h4 className="text-xs font-bold uppercase tracking-wider text-foreground mb-3">
+                                  Key Responsibilities
                                 </h4>
                                 <ul className="space-y-2">
                                   {job.responsibilities.map((resp, rIdx) => (
@@ -765,7 +751,7 @@ function CareersPage() {
                                       key={rIdx}
                                       className="text-xs text-muted-foreground flex items-start gap-2.5 leading-relaxed"
                                     >
-                                      <CheckCircle2 className="h-3.5 w-3.5 text-brand-red shrink-0 mt-0.5" />
+                                      <span className="h-1.5 w-1.5 rounded-full bg-brand-red shrink-0 mt-1.5" aria-hidden="true" />
                                       <span>{resp}</span>
                                     </li>
                                   ))}
@@ -773,8 +759,8 @@ function CareersPage() {
                               </div>
 
                               <div>
-                                <h4 className="text-xs font-bold uppercase tracking-wider text-foreground mb-3 flex items-center gap-2">
-                                  <ShieldCheck className="h-3.5 w-3.5 text-brand-red" /> Qualifications &amp; Skills
+                                <h4 className="text-xs font-bold uppercase tracking-wider text-foreground mb-3">
+                                  Qualifications &amp; Skills
                                 </h4>
                                 <ul className="space-y-2">
                                   {job.requirements.map((req, reqIdx) => (
@@ -782,7 +768,7 @@ function CareersPage() {
                                       key={reqIdx}
                                       className="text-xs text-muted-foreground flex items-start gap-2.5 leading-relaxed"
                                     >
-                                      <CheckCircle2 className="h-3.5 w-3.5 text-brand-red shrink-0 mt-0.5" />
+                                      <span className="h-1.5 w-1.5 rounded-full bg-brand-red shrink-0 mt-1.5" aria-hidden="true" />
                                       <span>{req}</span>
                                     </li>
                                   ))}
@@ -817,10 +803,10 @@ function CareersPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {HIRING_STAGES.map((stage, sIdx) => (
                 <Reveal key={stage.step} delay={sIdx * 0.08}>
-                  <div className="rounded-md border border-border bg-card p-6 h-full shadow-xs hover:border-black transition-colors flex flex-col justify-between">
+                  <div className="rounded-md border border-border bg-card p-6 h-full shadow-xs flex flex-col justify-between">
                     <div>
-                      <div className="text-2xl font-black text-brand-red tracking-tight mb-3">
-                        {stage.step}
+                      <div className="text-xs font-mono font-semibold text-brand-red uppercase tracking-wider mb-3">
+                        Stage {stage.step}
                       </div>
                       <h3 className="text-base font-bold text-foreground mb-2">
                         {stage.title}
@@ -828,9 +814,6 @@ function CareersPage() {
                       <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
                         {stage.desc}
                       </p>
-                    </div>
-                    <div className="mt-5 pt-4 border-t border-border text-[11px] font-medium text-muted-foreground">
-                      Stage {sIdx + 1} of 4
                     </div>
                   </div>
                 </Reveal>
@@ -865,10 +848,7 @@ function CareersPage() {
           {/* DIRECT TALENT EMAIL CARD */}
           <Reveal delay={0.08}>
             <div className="rounded-md border border-border bg-card p-6 sm:p-8 mb-10 shadow-xs flex flex-col md:flex-row items-center justify-between gap-6">
-              <div className="flex items-center gap-4">
-                <div className="flex items-center justify-center text-brand-red shrink-0">
-                  <Mail className="h-6 w-6" />
-                </div>
+              <div>
                 <div>
                   <div className="text-xs font-semibold uppercase tracking-wider text-brand-red">
                     Direct Talent Acquisition Desk
@@ -886,7 +866,6 @@ function CareersPage() {
                 href="mailto:careers@acceleronsolutions.io?subject=Direct%20Career%20Application%20-%20Acceleron%20Solutions"
                 className="btn btn-outline btn-md shrink-0 w-full md:w-auto inline-flex items-center gap-2"
               >
-                <Send className="h-4 w-4" />
                 <span>Email Resume Directly</span>
               </a>
             </div>
@@ -911,8 +890,8 @@ function CareersPage() {
                     animate={{ opacity: 1, scale: 1 }}
                     className="text-center py-12 space-y-6"
                   >
-                    <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-brand-red text-white">
-                      <Check className="h-8 w-8" />
+                    <div className="mx-auto inline-flex px-3 py-1 rounded-sm bg-brand-red text-white text-xs font-bold uppercase tracking-wider">
+                      Submitted
                     </div>
                     <h3 className="text-2xl font-bold text-foreground">
                       Application Received Successfully!
@@ -1051,13 +1030,10 @@ function CareersPage() {
                           className="absolute inset-0 opacity-0 cursor-pointer w-full h-full"
                         />
                         <div className="flex flex-col items-center justify-center space-y-2">
-                          <div className="flex items-center justify-center text-brand-red shrink-0">
-                            <Upload className="h-5 w-5" />
-                          </div>
                           <div className="text-sm font-semibold text-foreground">
                             {resumeFile ? (
-                              <span className="text-brand-red font-bold flex items-center gap-1.5">
-                                <FileText className="h-4 w-4" /> {resumeFile.name}
+                              <span className="text-brand-red font-bold">
+                                {resumeFile.name}
                               </span>
                             ) : (
                               "Click to browse or drop your resume file here"
@@ -1089,7 +1065,6 @@ function CareersPage() {
                       type="submit"
                       className="w-full btn btn-primary btn-lg flex items-center justify-center gap-2"
                     >
-                      <Send className="h-4 w-4" />
                       <span>Submit Application to Talent Team</span>
                     </button>
                   </form>
@@ -1128,8 +1103,7 @@ function CareersPage() {
                 </div>
 
                 <div className="pt-6 border-t border-border flex flex-wrap items-center justify-center gap-6 text-xs text-muted-foreground">
-                  <div className="flex items-center gap-2">
-                    <Mail className="h-4 w-4 text-brand-red" />
+                  <div>
                     <a
                       href="mailto:careers@acceleronsolutions.io"
                       className="hover:text-foreground transition-colors font-medium"
@@ -1138,8 +1112,7 @@ function CareersPage() {
                     </a>
                   </div>
                   <div className="hidden sm:block text-border">•</div>
-                  <div className="flex items-center gap-2">
-                    <Phone className="h-4 w-4 text-brand-red" />
+                  <div>
                     <a
                       href="tel:03335346222"
                       className="hover:text-foreground transition-colors font-medium"
@@ -1148,8 +1121,7 @@ function CareersPage() {
                     </a>
                   </div>
                   <div className="hidden sm:block text-border">•</div>
-                  <div className="flex items-center gap-2">
-                    <Clock className="h-4 w-4 text-brand-red" />
+                  <div>
                     <span>Response within 48 business hours</span>
                   </div>
                 </div>

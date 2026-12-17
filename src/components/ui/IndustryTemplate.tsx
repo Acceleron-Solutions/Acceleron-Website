@@ -74,14 +74,11 @@ export function IndustryTemplate({ data }: IndustryTemplateProps) {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
               {data.challenges.map((c, i) => (
                 <Reveal key={c.title} delay={0.1 * i}>
-                  <motion.div
-                    whileHover={{ y: -4 }}
-                    className="rounded-md border border-neutral-200 bg-white p-6 sm:p-8 hover:border-black transition-all h-full"
-                  >
-                    <div className="text-xs font-bold text-brand-red uppercase tracking-wider mb-2">Challenge 0{i + 1}</div>
+                  <div className="rounded-md border border-neutral-200 bg-white p-6 sm:p-8 h-full">
+                    <div className="text-xs font-bold text-brand-red uppercase tracking-wider mb-2">Key Challenge</div>
                     <h4 className="text-xl font-bold text-black mb-3">{c.title}</h4>
                     <p className="text-black text-sm leading-relaxed">{c.desc}</p>
-                  </motion.div>
+                  </div>
                 </Reveal>
               ))}
             </div>
@@ -114,21 +111,20 @@ export function IndustryTemplate({ data }: IndustryTemplateProps) {
                   <Reveal key={cs.id} delay={idx * 0.08}>
                     <div
                       className={`rounded-md border transition-colors overflow-hidden shadow-xs ${isOpen
-                        ? "border-brand-red bg-card"
-                        : "border-border bg-card hover:border-black"
+                        ? "border-brand-red/70 border-l-4 border-l-brand-red bg-card"
+                        : "border-border bg-card"
                         }`}
                     >
                       {/* Clickable Header with Downward Arrow Indicator */}
                       <button
                         type="button"
                         onClick={() => toggleCaseStudy(cs.id)}
-                        className="w-full text-left p-5 sm:p-6 flex items-center justify-between gap-4 cursor-pointer focus:outline-none select-none group"
+                        className="w-full text-left p-5 sm:p-6 flex items-center justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-red/60 focus-visible:ring-inset select-none group"
                         aria-expanded={isOpen}
                       >
                         <div className="flex-1 min-w-0 pr-2">
                           <div className="flex flex-wrap items-center gap-2.5 mb-2">
-                            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider bg-muted text-brand-red px-2.5 py-0.5 rounded-sm border border-border">
-                              <FileText className="h-3.5 w-3.5" />
+                            <span className="inline-flex items-center text-[11px] font-semibold uppercase tracking-wider bg-muted text-brand-red px-2.5 py-0.5 rounded-sm border border-border">
                               {cs.badge}
                             </span>
                             <span className="text-[11px] text-muted-foreground hidden sm:inline-block">
@@ -136,7 +132,7 @@ export function IndustryTemplate({ data }: IndustryTemplateProps) {
                             </span>
                           </div>
 
-                          <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-foreground group-hover:text-brand-red transition-colors leading-snug">
+                          <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-foreground leading-snug tcs-underline">
                             {cs.title}
                           </h3>
 
@@ -149,13 +145,13 @@ export function IndustryTemplate({ data }: IndustryTemplateProps) {
 
                         {/* Downward Arrow Icon (Rotates 180deg when opened) */}
                         <div className="shrink-0 flex items-center gap-3">
-                          <span className="text-xs font-semibold text-muted-foreground hidden md:inline-block">
+                          <span className="text-xs font-semibold text-muted-foreground hidden md:inline-block tcs-underline-subtle">
                             {isOpen ? "Hide Details" : "View Details"}
                           </span>
                           <div
                             className={`h-9 w-9 rounded-md border flex items-center justify-center transition-all duration-300 ${isOpen
                               ? "bg-brand-red text-white border-brand-red rotate-180"
-                              : "bg-white border-neutral-300 text-black group-hover:border-brand-red group-hover:text-brand-red"
+                              : "bg-white border-neutral-300 text-black group-hover:text-brand-red"
                               }`}
                           >
                             <ChevronDown className="h-5 w-5 transition-transform duration-300" />
@@ -242,12 +238,9 @@ export function IndustryTemplate({ data }: IndustryTemplateProps) {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
             {data.solutions.map((s, idx) => (
               <Reveal key={s.title} delay={idx * 0.1}>
-                <div className="group rounded-md border border-neutral-200 bg-white p-6 sm:p-8 hover:border-black transition-colors flex items-start gap-5">
-                  <div className="flex items-center justify-center text-brand-red shrink-0 mt-0.5">
-                    <Zap className="h-5 w-5" strokeWidth={1.75} />
-                  </div>
+                <div className="rounded-md border border-neutral-200 bg-white p-6 sm:p-8">
                   <div>
-                    <h3 className="text-xl font-bold text-black group-hover:text-brand-red transition-colors mb-2">
+                    <h3 className="text-xl font-bold text-black mb-2">
                       {s.title}
                     </h3>
                     <p className="text-black text-sm leading-relaxed">
@@ -272,8 +265,8 @@ export function IndustryTemplate({ data }: IndustryTemplateProps) {
                 </h2>
                 <div className="space-y-3">
                   {data.benefits.map((b, i) => (
-                    <div key={i} className="flex items-center gap-4 p-4 rounded-md border border-border bg-card shadow-xs">
-                      <CheckCircle2 className="h-5 w-5 text-brand-red shrink-0" />
+                    <div key={i} className="flex items-center gap-3.5 p-4 rounded-md border border-border bg-card shadow-xs">
+                      <span className="h-2 w-2 rounded-full bg-brand-red shrink-0" aria-hidden="true" />
                       <span className="text-base font-semibold text-foreground">{b}</span>
                     </div>
                   ))}
@@ -283,8 +276,7 @@ export function IndustryTemplate({ data }: IndustryTemplateProps) {
 
             <Reveal delay={0.2}>
               <div className="rounded-md border border-neutral-200 bg-white p-8 sm:p-10">
-                <div className="flex items-center gap-3 mb-6">
-                  <Award className="h-7 w-7 text-brand-red" strokeWidth={1.6} />
+                <div className="mb-6">
                   <h3 className="text-2xl font-bold text-black">Why Acceleron?</h3>
                 </div>
                 <ul className="space-y-4 text-sm text-black leading-relaxed mb-8">

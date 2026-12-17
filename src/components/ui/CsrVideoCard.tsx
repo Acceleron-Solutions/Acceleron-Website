@@ -219,8 +219,7 @@ export function CsrVideoCard({
 
         {/* Bottom Interactive Bar */}
         <div className="absolute bottom-3 left-3 right-3 z-20 flex items-center justify-between text-white">
-          <div className="flex items-center gap-2 truncate pr-2">
-            <Sparkles className="h-3.5 w-3.5 text-brand-red shrink-0" />
+          <div className="truncate pr-2">
             <span className="text-xs sm:text-sm font-semibold truncate drop-shadow">
               {title}
             </span>

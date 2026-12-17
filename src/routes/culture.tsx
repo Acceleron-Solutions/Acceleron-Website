@@ -317,11 +317,8 @@ function CulturePage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
               {CULTURE_PILLARS.map((pillar, idx) => (
                 <Reveal key={pillar.title} delay={idx * 0.1}>
-                  <div className="rounded-md border border-border bg-card p-6 sm:p-8 hover:border-black transition-colors shadow-xs h-full flex flex-col justify-between">
+                  <div className="rounded-md border border-border bg-card p-6 sm:p-8 shadow-xs h-full flex flex-col justify-between">
                     <div>
-                      <div className="flex items-center justify-start text-brand-red mb-6">
-                        <pillar.icon className="h-5 w-5" />
-                      </div>
                       <span className="text-[10px] font-bold uppercase tracking-wider text-brand-red block mb-1">
                         {pillar.subtitle}
                       </span>
@@ -329,9 +326,8 @@ function CulturePage() {
                       <p className="text-sm text-muted-foreground leading-relaxed">{pillar.desc}</p>
                     </div>
 
-                    <div className="pt-6 mt-6 border-t border-border/60 flex items-center justify-between text-xs font-semibold text-foreground">
+                    <div className="pt-6 mt-6 border-t border-border/60 text-xs font-semibold text-foreground">
                       <span className="text-brand-red">Culture Standard</span>
-                      <CheckCircle2 className="h-4 w-4 text-emerald-600" />
                     </div>
                   </div>
                 </Reveal>
@@ -438,8 +434,7 @@ function CulturePage() {
                       <span className="text-border" aria-hidden="true">
                         •
                       </span>
-                      <span className="inline-flex items-center gap-1.5 font-medium text-muted-foreground">
-                        <Calendar className="h-3.5 w-3.5 text-brand-red" />
+                      <span className="font-medium text-muted-foreground">
                         {event.date}
                       </span>
                     </div>
@@ -548,15 +543,15 @@ function CulturePage() {
                     </p>
                     <div className="flex flex-wrap items-center gap-6 text-xs text-muted-foreground">
                       <div className="flex items-center gap-2">
-                        <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-brand-red shrink-0" aria-hidden="true" />
                         <span>Great Place to Work® Certified</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-brand-red shrink-0" aria-hidden="true" />
                         <span>Continuous Upskilling & Certifications</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-brand-red shrink-0" aria-hidden="true" />
                         <span>Transparent Meritocracy</span>
                       </div>
                     </div>
@@ -567,7 +562,6 @@ function CulturePage() {
                       to="/careers"
                       className="inline-flex items-center justify-center gap-2 rounded-md bg-brand-red hover:bg-brand-red-dark text-white px-6 py-3.5 text-sm font-semibold shadow-sm transition-all"
                     >
-                      <Briefcase className="h-4 w-4" />
                       <span>View Open Opportunities</span>
                       <ArrowRight className="h-4 w-4 ml-1" />
                     </Link>
@@ -575,7 +569,6 @@ function CulturePage() {
                       to="/contact"
                       className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-card hover:bg-muted/50 text-foreground px-6 py-3.5 text-sm font-semibold transition-colors"
                     >
-                      <Building2 className="h-4 w-4" />
                       <span>Contact Our Team</span>
                       <ArrowUpRight className="h-4 w-4 ml-1" />
                     </Link>

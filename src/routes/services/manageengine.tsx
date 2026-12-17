@@ -241,12 +241,9 @@ function ManageEnginePage() {
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
               {MANAGEENGINE_METRICS.map((metric, idx) => (
                 <Reveal key={metric.label} delay={idx * 0.05} className="h-full">
-                  <div className="rounded-lg border border-border/80 bg-card p-5 sm:p-6 h-full flex flex-col justify-between hover:border-black transition-colors shadow-2xs">
+                  <div className="rounded-lg border border-border/80 bg-card p-5 sm:p-6 h-full flex flex-col justify-between shadow-2xs">
                     <div>
-                      <div className="flex items-center justify-between mb-3">
-                        <div className="flex items-center justify-center text-black shrink-0">
-                          <metric.icon className="h-4 w-4" />
-                        </div>
+                      <div className="mb-2">
                         <span className="text-[10px] font-mono text-muted-foreground uppercase">
                           Impact
                         </span>
@@ -287,16 +284,8 @@ function ManageEnginePage() {
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
               {ITOM_CHALLENGES.map((challenge, idx) => (
                 <Reveal key={challenge.title} delay={idx * 0.05} className="h-full">
-                  <div className="rounded-lg border border-border/80 bg-card p-5 sm:p-6 h-full flex flex-col justify-between hover:border-black transition-colors shadow-2xs">
+                  <div className="rounded-lg border border-border/80 bg-card p-5 sm:p-6 h-full flex flex-col justify-between shadow-2xs">
                     <div>
-                      <div className="flex items-center justify-between mb-3">
-                        <div className="flex items-center justify-center text-brand-red shrink-0">
-                          <challenge.icon className="h-3.5 w-3.5" />
-                        </div>
-                        <span className="text-[10px] font-mono font-semibold text-muted-foreground uppercase">
-                          0{idx + 1}
-                        </span>
-                      </div>
                       <h3 className="text-sm sm:text-base font-semibold text-foreground mb-2 leading-snug">
                         {challenge.title}
                       </h3>
@@ -330,24 +319,21 @@ function ManageEnginePage() {
             <div className="grid md:grid-cols-2 gap-6">
               {CORE_PRODUCTS.map((prod, idx) => (
                 <Reveal key={prod.title} delay={idx * 0.05} className="h-full">
-                  <div className="rounded-xl border border-border/80 bg-card p-6 sm:p-7 h-full flex flex-col justify-between hover:border-black transition-colors shadow-2xs group">
+                  <article className="tcs-card rounded-xl border border-border/80 bg-card p-6 sm:p-7 h-full flex flex-col justify-between shadow-2xs group">
                     <div>
-                      <div className="flex items-center justify-between mb-4">
-                        <div className="flex items-center gap-2">
-                          <div className="flex items-center justify-center text-black group-hover:text-brand-red transition-colors">
-                            <prod.icon className="h-4 w-4" />
-                          </div>
-                          <span className="text-[10px] font-mono uppercase tracking-wider text-brand-red font-semibold">
-                            {prod.badge}
-                          </span>
-                        </div>
-                        <span className="text-xs font-mono font-semibold text-black">
-                          0{idx + 1}
+                      <div className="mb-3">
+                        <span className="text-[10px] font-mono uppercase tracking-wider text-brand-red font-semibold">
+                          {prod.badge}
                         </span>
                       </div>
 
-                      <h3 className="text-base sm:text-lg font-bold text-foreground mb-2 group-hover:text-brand-red transition-colors">
-                        {prod.title}
+                      <h3 className="text-base sm:text-lg font-bold text-foreground mb-2 leading-snug">
+                        <Link
+                          to={prod.href as any}
+                          className="card-link text-foreground tcs-underline after:absolute after:inset-0 focus:outline-none"
+                        >
+                          {prod.title}
+                        </Link>
                       </h3>
 
                       <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-5">
@@ -360,7 +346,7 @@ function ManageEnginePage() {
                         </div>
                         {prod.features.map((feat, fIdx) => (
                           <div key={fIdx} className="flex items-start gap-2 text-xs text-foreground/90">
-                            <CheckCircle2 className="h-3.5 w-3.5 text-brand-red shrink-0 mt-0.5" />
+                            <span className="h-1.5 w-1.5 rounded-full bg-brand-red shrink-0 mt-1.5" aria-hidden="true" />
                             <span>{feat}</span>
                           </div>
                         ))}
@@ -375,21 +361,18 @@ function ManageEnginePage() {
                         {prod.secondaryHref && (
                           <Link
                             to={prod.secondaryHref}
-                            className="text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
+                            className="relative z-10 text-xs font-medium text-muted-foreground hover:text-foreground hover:underline transition-colors"
                           >
                             {prod.secondaryLabel}
                           </Link>
                         )}
-                        <Link
-                          to={prod.href as any}
-                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-red hover:text-brand-red-dark transition-colors"
-                        >
-                          <span>Explore Solution</span>
-                          <ArrowRight className="h-3.5 w-3.5" />
-                        </Link>
+                        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-red">
+                          <span className="tcs-underline-subtle">Explore Solution</span>
+                          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                        </span>
                       </div>
                     </div>
-                  </div>
+                  </article>
                 </Reveal>
               ))}
             </div>
@@ -415,7 +398,7 @@ function ManageEnginePage() {
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
               {IMPLEMENTATION_STEPS.map((step, idx) => (
                 <Reveal key={step.step} delay={idx * 0.05} className="h-full">
-                  <div className="rounded-lg border border-border/80 bg-card p-5 h-full flex flex-col justify-between hover:border-black transition-colors shadow-2xs">
+                  <div className="rounded-lg border border-border/80 bg-card p-5 h-full flex flex-col justify-between shadow-2xs">
                     <div>
                       <div className="text-xs font-mono font-semibold text-brand-red mb-2">
                         Phase {step.step}
@@ -505,7 +488,6 @@ function ManageEnginePage() {
                     href="mailto:enquiry@acceleronsolutions.io"
                     className="inline-flex items-center gap-2 rounded-md border border-border bg-background hover:bg-muted px-5 py-2.5 text-xs sm:text-sm font-semibold text-foreground transition-colors"
                   >
-                    <Mail className="h-4 w-4 text-brand-red" />
                     <span>enquiry@acceleronsolutions.io</span>
                   </a>
                 </div>

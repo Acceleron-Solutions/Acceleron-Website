@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import {
   X,
@@ -72,6 +72,31 @@ function GalleryPage() {
       : GALLERY_ITEMS.filter((item) => item.category === selectedCategory);
 
   const currentItem = lightboxIndex !== null ? filteredItems[lightboxIndex] : null;
+  const isLightboxOpen = lightboxIndex !== null && currentItem !== null;
+
+  useEffect(() => {
+    if (!isLightboxOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setLightboxIndex(null);
+      } else if (e.key === "ArrowLeft") {
+        setLightboxIndex((prev) =>
+          prev !== null ? (prev - 1 + filteredItems.length) % filteredItems.length : null
+        );
+      } else if (e.key === "ArrowRight") {
+        setLightboxIndex((prev) =>
+          prev !== null ? (prev + 1) % filteredItems.length : null
+        );
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [isLightboxOpen, filteredItems.length]);
 
   const handlePrev = () => {
     if (lightboxIndex !== null) {
@@ -121,23 +146,19 @@ function GalleryPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 md:gap-8">
           {DELIVERY_HUBS.map((hub, idx) => (
             <Reveal key={hub.name} delay={idx * 0.1}>
-              <div className="rounded-md border border-neutral-200 bg-white p-6 sm:p-8 h-full flex flex-col justify-between hover:border-black transition-all">
+              <div className="rounded-md border border-neutral-200 bg-white p-6 sm:p-8 h-full flex flex-col justify-between">
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between">
+                  <div>
                     <span className="text-[10px] font-bold uppercase tracking-wider text-brand-red">
                       {hub.highlight}
                     </span>
-                    <div className="h-9 w-9 rounded-xl bg-muted/60 flex items-center justify-center text-brand">
-                      <Building2 className="h-5 w-5" />
-                    </div>
                   </div>
 
                   <h3 className="text-xl sm:text-2xl font-bold text-foreground">
                     {hub.name}
                   </h3>
 
-                  <div className="flex items-start gap-2.5 text-xs text-muted-foreground font-medium">
-                    <MapPin className="h-4 w-4 text-brand shrink-0 mt-0.5" />
+                  <div className="text-xs text-muted-foreground font-medium">
                     <span className="leading-relaxed">{hub.address}</span>
                   </div>
 
@@ -147,15 +168,13 @@ function GalleryPage() {
                 </div>
 
                 <div className="pt-4 mt-6 border-t border-border/50 flex flex-wrap items-center justify-between gap-4 text-xs">
-                  <div className="flex items-center gap-1.5 text-muted-foreground font-semibold">
-                    <Phone className="h-3.5 w-3.5 text-brand" />
+                  <div className="text-muted-foreground font-semibold">
                     <span>{hub.phone}</span>
                   </div>
                   <a
                     href={`mailto:${hub.email}`}
-                    className="text-brand font-bold hover:text-brand-red transition-colors flex items-center gap-1"
+                    className="text-brand font-bold hover:text-brand-red transition-colors"
                   >
-                    <Mail className="h-3.5 w-3.5" />
                     <span>{hub.email}</span>
                   </a>
                 </div>
@@ -183,14 +202,15 @@ function GalleryPage() {
               {CATEGORIES.map((cat) => (
                 <button
                   key={cat}
+                  type="button"
                   onClick={() => {
                     setSelectedCategory(cat);
                     setLightboxIndex(null);
                   }}
-                  className={`px-4 py-2 rounded-md text-xs font-semibold transition-all duration-200 ${
+                  className={`px-4 py-2 rounded-md text-xs font-semibold transition-colors duration-200 cursor-pointer ${
                     selectedCategory === cat
-                      ? "bg-brand-red text-white"
-                      : "bg-white text-black hover:border-black border border-neutral-300"
+                      ? "bg-brand-red text-white border border-transparent"
+                      : "bg-white text-black hover:bg-neutral-50 border border-neutral-300"
                   }`}
                 >
                   {cat}
@@ -200,17 +220,13 @@ function GalleryPage() {
           </div>
         </Reveal>
 
-        {/* Gallery Grid - 2 columns on mobile for iOS and Android */}
-        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-5 md:gap-6">
+        {/* Gallery Grid - Borderless TCS Editorial Cards */}
+        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 sm:gap-x-6 md:gap-x-8 gap-y-8 sm:gap-y-10">
           {filteredItems.map((item, idx) => (
             <Reveal key={item.id} delay={(idx % 6) * 0.05} className="h-full">
-              <motion.div
-                whileHover={{ y: -6, scale: 1.01 }}
-                onClick={() => setLightboxIndex(idx)}
-                className="group relative cursor-pointer overflow-hidden rounded-md border border-neutral-200 bg-white p-2.5 sm:p-4 hover:border-black transition-all duration-300 flex flex-col justify-between h-full"
-              >
+              <article className="tcs-card group relative cursor-pointer flex flex-col justify-between h-full">
                 <div>
-                  <div className="relative aspect-[4/3] rounded-xl sm:rounded-2xl overflow-hidden mb-2.5 sm:mb-3 bg-muted/40 flex items-center justify-center">
+                  <div className="relative aspect-[4/3] rounded-md overflow-hidden mb-3 bg-muted/40 flex items-center justify-center">
                     {/* Ambient blurred backdrop prevents blank space while avoiding crop */}
                     <img
                       src={getAssetUrl(item.src)}
@@ -224,11 +240,11 @@ function GalleryPage() {
                       alt={item.alt}
                       loading="lazy"
                       decoding="async"
-                      className="relative z-10 max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-105"
+                      className="relative z-10 max-h-full max-w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                     />
-                    <div className="absolute inset-0 z-20 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300 flex items-end p-2 sm:p-3">
+                    <div className="absolute inset-0 z-20 bg-gradient-to-t from-black/65 via-black/15 to-transparent opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300 flex items-end p-2.5 sm:p-3">
                       <div className="flex items-center justify-between w-full text-white">
-                        <span className="text-[9px] sm:text-[11px] font-semibold bg-brand px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full">
+                        <span className="text-[9px] sm:text-[11px] font-semibold bg-brand-red px-2.5 py-0.5 sm:py-1 rounded-sm">
                           Enlarge
                         </span>
                         <Maximize2 className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
@@ -240,8 +256,14 @@ function GalleryPage() {
                     <span className="text-brand-red truncate pr-1">{item.category}</span>
                   </div>
 
-                  <h3 className="font-bold text-xs sm:text-base text-foreground group-hover:text-brand transition-colors mb-1 line-clamp-1 sm:line-clamp-none">
-                    {item.title}
+                  <h3 className="font-bold text-xs sm:text-base text-foreground mb-1 line-clamp-1 sm:line-clamp-none leading-snug">
+                    <button
+                      type="button"
+                      onClick={() => setLightboxIndex(idx)}
+                      className="text-left tcs-underline after:absolute after:inset-0 focus:outline-none cursor-pointer"
+                    >
+                      {item.title}
+                    </button>
                   </h3>
 
                   {item.caption && (
@@ -252,12 +274,11 @@ function GalleryPage() {
                 </div>
 
                 {item.location && (
-                  <div className="pt-2 sm:pt-3 mt-2 sm:mt-3 border-t border-border/40 flex items-center gap-1 text-[10px] sm:text-[11px] text-muted-foreground font-medium">
-                    <MapPin className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-brand shrink-0" />
-                    <span className="truncate">{item.location}</span>
+                  <div className="pt-2 sm:pt-3 mt-2 sm:mt-3 border-t border-border/40 text-[10px] sm:text-[11px] text-muted-foreground font-medium">
+                    <span className="truncate tcs-underline-subtle block">{item.location}</span>
                   </div>
                 )}
-              </motion.div>
+              </article>
             </Reveal>
           ))}
         </div>
@@ -267,6 +288,9 @@ function GalleryPage() {
       <AnimatePresence>
         {lightboxIndex !== null && currentItem && (
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={currentItem.title}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -324,8 +348,7 @@ function GalleryPage() {
                     {currentItem.category}
                   </span>
                   {currentItem.location && (
-                    <span className="text-xs text-muted-foreground flex items-center gap-1">
-                      <MapPin className="h-3.5 w-3.5 text-brand-red" />
+                    <span className="text-xs text-muted-foreground">
                       {currentItem.location}
                     </span>
                   )}
