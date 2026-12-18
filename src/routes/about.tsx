@@ -132,7 +132,7 @@ const CLIENT_LOGOS = ALL_CLIENTS;
 
 function AboutPage() {
   return (
-    <main className="relative min-h-screen bg-background">
+    <main className="relative min-h-screen overflow-x-clip bg-background">
       {/* 1. STATIONARY HERO */}
       <PageHero
         title="Digital Engineering for Complex Operations"
@@ -220,7 +220,7 @@ function AboutPage() {
           <div className="grid md:grid-cols-2 gap-8">
             {/* Vision */}
             <Reveal delay={0.1}>
-              <div className="rounded-md border border-border bg-card p-8 sm:p-10 shadow-xs h-full flex flex-col justify-between relative">
+              <div className="rounded-md border border-border bg-card p-5 sm:p-10 shadow-xs h-full flex flex-col justify-between relative">
                 <div>
                   <div className="text-xs font-bold uppercase tracking-wider text-brand-red mb-2">
                     Our Vision
@@ -237,7 +237,7 @@ function AboutPage() {
 
             {/* Mission */}
             <Reveal delay={0.15}>
-              <div className="rounded-md border border-border bg-card p-8 sm:p-10 shadow-xs h-full flex flex-col justify-between relative">
+              <div className="rounded-md border border-border bg-card p-5 sm:p-10 shadow-xs h-full flex flex-col justify-between relative">
                 <div>
                   <div className="text-xs font-bold uppercase tracking-wider text-brand-red mb-2">
                     Our Mission
@@ -437,26 +437,26 @@ function AboutPage() {
         <section className="py-16 sm:py-20 bg-white text-black">
           <div className="container mx-auto px-4 sm:px-6 max-w-4xl text-center">
             <Reveal>
-              <div className="rounded-md border border-border bg-card p-8 sm:p-12 shadow-xs">
+              <div className="rounded-md border border-border bg-card p-5 sm:p-12 shadow-xs">
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-4 tracking-tight">
                   Ready to Discuss Your Enterprise Transformation?
                 </h2>
-                <p className="text-muted-foreground text-sm sm:text-base max-w-2xl mx-auto mb-8 leading-relaxed">
+                <p className="text-muted-foreground text-sm sm:text-base max-w-2xl mx-auto mb-6 sm:mb-8 leading-relaxed">
                   Schedule a discovery session with our technology architects and domain experts to evaluate your modernization roadmap.
                 </p>
 
-                <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
+                <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 mb-6 sm:mb-8">
                   <Link
                     to="/contact"
                     hash="form"
-                    className="w-full sm:w-auto btn btn-primary btn-md inline-flex items-center justify-center gap-2"
+                    className="btn btn-primary btn-md inline-flex items-center justify-center gap-2"
                   >
                     <span>Connect with our Experts</span>
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                   <Link
                     to="/services"
-                    className="w-full sm:w-auto btn btn-outline btn-md inline-flex items-center justify-center gap-2"
+                    className="btn btn-outline btn-md inline-flex items-center justify-center gap-2"
                   >
                     <span>Explore Our Capabilities</span>
                   </Link>

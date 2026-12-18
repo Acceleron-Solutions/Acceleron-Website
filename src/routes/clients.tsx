@@ -209,8 +209,8 @@ function ClientsPage() {
               </div>
 
               {/* Search Field & View Switcher */}
-              <div className="flex items-center gap-3 w-full lg:w-auto justify-end">
-                <div className="relative w-full sm:w-64">
+              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full lg:w-auto justify-end">
+                <div className="relative flex-1 min-w-[180px] sm:flex-initial sm:w-64">
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
                   <input
                     type="text"
@@ -230,8 +230,8 @@ function ClientsPage() {
                   )}
                 </div>
 
-                {/* View Switcher (Desktop/Tablet) */}
-                <div className="hidden sm:inline-flex items-center p-0.5 rounded-full border border-border bg-muted/40 shrink-0">
+                {/* View Switcher */}
+                <div className="inline-flex items-center p-0.5 rounded-full border border-border bg-muted/40 shrink-0">
                   <button
                     onClick={() => setViewMode("cards")}
                     className={`px-3 py-1 rounded-full text-xs font-semibold transition-colors ${
@@ -381,7 +381,7 @@ function ClientsPage() {
         <section className="py-16 sm:py-24 bg-background">
           <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
             <Reveal>
-              <div className="rounded-lg border border-border bg-card p-8 sm:p-12 lg:p-16 shadow-sm">
+              <div className="rounded-lg border border-border bg-card p-5 sm:p-12 lg:p-16 shadow-sm">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                   <div className="lg:col-span-8">
                     <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight leading-tight mb-4">
@@ -406,21 +406,21 @@ function ClientsPage() {
                     </div>
                   </div>
 
-                  <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 justify-center">
+                  <div className="lg:col-span-4 flex flex-wrap lg:flex-col items-center lg:items-stretch gap-2.5 sm:gap-3 justify-start lg:justify-center">
                     <Link
                       to="/contact"
                       hash="form"
-                      className="inline-flex items-center justify-center gap-2 rounded-md bg-brand-red hover:bg-brand-red-dark text-white px-6 py-3.5 text-sm font-semibold shadow-sm transition-all"
+                      className="inline-flex items-center justify-center gap-2 rounded-md bg-brand-red hover:bg-brand-red-dark text-white px-4 sm:px-6 py-2 sm:py-3 text-xs sm:text-sm font-semibold shadow-sm transition-all"
                     >
                       <span>Schedule Executive Briefing</span>
-                      <ArrowRight className="h-4 w-4 ml-1" />
+                      <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 ml-0.5" />
                     </Link>
                     <Link
                       to="/about"
-                      className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-card hover:bg-muted/50 text-foreground px-6 py-3.5 text-sm font-semibold transition-colors"
+                      className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-card hover:bg-muted/50 text-foreground px-4 sm:px-6 py-2 sm:py-3 text-xs sm:text-sm font-semibold transition-colors"
                     >
                       <span>Explore Our Heritage</span>
-                      <ArrowUpRight className="h-4 w-4 ml-1" />
+                      <ArrowUpRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 ml-0.5" />
                     </Link>
                   </div>
                 </div>

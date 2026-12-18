@@ -26,6 +26,7 @@ import {
   Workflow,
 } from "lucide-react";
 import { Reveal } from "../../components/ui/Animations";
+import { DeliveryStageGrid } from "../../components/ui/DeliveryStageGrid";
 import { PageHero } from "../../components/ui/PageHero";
 import {
   Accordion,
@@ -488,14 +489,14 @@ function ZohoPage() {
                   <Reveal delay={idx * 0.05} className="h-full">
                     <article className="tcs-card group rounded-lg border border-border/70 bg-card p-6 h-full shadow-xs flex flex-col justify-between">
                       <div>
-                        <div className="flex items-center justify-start mb-4">
-                          <div className="h-12 w-12 rounded-md bg-white p-2 border border-neutral-200 flex items-center justify-center shrink-0 shadow-2xs">
+                        <div className="flex items-center justify-start mb-4 min-h-[44px]">
+                          <div className="h-11 inline-flex items-center justify-start shrink-0 max-w-[180px]">
                             <img
                               src={getAssetUrl(cap.logo)}
                               alt={cap.title}
                               loading="lazy"
                               decoding="async"
-                              className="h-full w-full object-contain"
+                              className="h-8 sm:h-9 w-auto max-w-full object-contain mix-blend-multiply"
                             />
                           </div>
                         </div>
@@ -586,7 +587,7 @@ function ZohoPage() {
             </div>
 
             {/* Tab Content Card */}
-            <div className="rounded-xl border border-border/80 bg-card p-6 sm:p-8 shadow-xs max-w-5xl mx-auto">
+            <div className="rounded-xl border border-border/80 bg-card p-4 sm:p-8 shadow-xs max-w-5xl mx-auto">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentTab.id}
@@ -611,7 +612,7 @@ function ZohoPage() {
                       <div className="text-[11px] font-mono font-semibold uppercase tracking-wider text-muted-foreground mb-2.5">
                         Applications Included in Domain
                       </div>
-                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
                         {currentTab.apps.map((app) => (
                           <div
                             key={app}
@@ -637,14 +638,14 @@ function ZohoPage() {
                         </span>
                       </div>
 
-                      <div className="flex items-center gap-3">
-                        <div className="h-12 w-12 rounded-md bg-white p-2 border border-neutral-200 flex items-center justify-center shrink-0 shadow-2xs">
+                      <div className="flex flex-wrap items-center gap-3">
+                        <div className="h-10 inline-flex items-center justify-start shrink-0 max-w-[165px]">
                           <img
                             src={getAssetUrl(currentTab.featured.logo)}
                             alt={currentTab.featured.title}
                             loading="lazy"
                             decoding="async"
-                            className="h-full w-full object-contain"
+                            className="h-8 w-auto max-w-full object-contain mix-blend-multiply"
                           />
                         </div>
                         <div>
@@ -736,34 +737,14 @@ function ZohoPage() {
               </Reveal>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-              {DEPLOYMENT_LIFECYCLE.map((step, idx) => (
-                <Reveal key={step.step} delay={idx * 0.05} className="h-full">
-                  <div className="relative rounded-lg border border-border/70 bg-card p-5 sm:p-6 h-full shadow-xs flex flex-col justify-between">
-                    <div>
-                      <div className="text-xs font-mono font-semibold text-brand-red mb-2">
-                        Phase {step.step}
-                      </div>
-                      <h3 className="text-sm sm:text-base font-semibold text-foreground mb-2 leading-snug">
-                        {step.phase}
-                      </h3>
-                      <p className="text-xs text-muted-foreground leading-relaxed mb-4">
-                        {step.desc}
-                      </p>
-                    </div>
-
-                    <div className="pt-3 border-t border-border/60">
-                      <div className="text-[10px] font-mono text-muted-foreground uppercase">
-                        Deliverable
-                      </div>
-                      <div className="text-xs font-medium text-foreground mt-0.5">
-                        {step.deliverable}
-                      </div>
-                    </div>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
+            <DeliveryStageGrid
+              items={DEPLOYMENT_LIFECYCLE.map((step) => ({
+                title: step.phase,
+                desc: step.desc,
+                milestoneLabel: "Deliverable",
+                deliverable: step.deliverable,
+              }))}
+            />
           </div>
         </section>
 
@@ -784,19 +765,11 @@ function ZohoPage() {
             </div>
 
             <Reveal>
-              <Accordion type="single" collapsible className="w-full space-y-3">
+              <Accordion type="single" collapsible>
                 {FAQS.map((faq, i) => (
-                  <AccordionItem
-                    key={i}
-                    value={`faq-${i}`}
-                    className="rounded-lg border border-border/70 bg-card px-5 data-[state=open]:border-black transition-colors shadow-2xs"
-                  >
-                    <AccordionTrigger className="text-sm sm:text-base font-semibold text-foreground hover:no-underline py-4 text-left">
-                      {faq.q}
-                    </AccordionTrigger>
-                    <AccordionContent className="text-xs sm:text-sm text-muted-foreground leading-relaxed pb-4 pt-1 border-t border-border/50">
-                      {faq.a}
-                    </AccordionContent>
+                  <AccordionItem key={i} value={`faq-${i}`}>
+                    <AccordionTrigger>{faq.q}</AccordionTrigger>
+                    <AccordionContent>{faq.a}</AccordionContent>
                   </AccordionItem>
                 ))}
               </Accordion>
@@ -808,7 +781,7 @@ function ZohoPage() {
         <section className="relative py-14 sm:py-20">
           <div className="mx-auto max-w-5xl px-4 sm:px-6">
             <Reveal>
-              <div className="rounded-xl border border-border bg-card p-8 sm:p-12 text-center shadow-xs">
+              <div className="rounded-xl border border-border bg-card p-5 sm:p-12 text-center shadow-xs">
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight mb-3">
                   Schedule an Enterprise Zoho Architecture Session
                 </h2>
@@ -816,18 +789,18 @@ function ZohoPage() {
                   Engage directly with our certified Zoho Advanced Practice architects to assess your application ecosystem, optimize license tiers, and design custom SAP integration pipelines.
                 </p>
 
-                <div className="flex flex-wrap items-center justify-center gap-3">
+                <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
                   <Link
                     to="/contact"
                     hash="form"
-                    className="inline-flex items-center gap-2 rounded-md bg-brand-red hover:bg-brand-red-dark px-6 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-xs transition-colors"
+                    className="inline-flex items-center gap-2 rounded-md bg-brand-red hover:bg-brand-red-dark px-4 sm:px-6 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold text-white shadow-xs transition-colors"
                   >
                     <span>Schedule Architecture Session</span>
-                    <ArrowUpRight className="h-4 w-4" />
+                    <ArrowUpRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                   </Link>
                   <a
                     href="mailto:enquiry@acceleronsolutions.io"
-                    className="inline-flex items-center gap-2 rounded-md border border-border bg-background hover:bg-muted px-5 py-2.5 text-xs sm:text-sm font-semibold text-foreground transition-colors"
+                    className="inline-flex items-center gap-2 rounded-md border border-border bg-background hover:bg-muted px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold text-foreground transition-colors"
                   >
                     <span>enquiry@acceleronsolutions.io</span>
                   </a>

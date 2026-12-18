@@ -1,3 +1,4 @@
+import { AttendanceTimeIcon } from "../ui/Icons";
 import { getAssetUrl } from "../../lib/assets";
 
 /** Maps product route hrefs to their matching icon assets in /public/icons/products/. */
@@ -50,19 +51,18 @@ interface ProductCardIconProps {
   iconImage?: string;
 }
 
-/** Renders a product's PNG lockup when available, otherwise falls back to its Lucide badge icon. */
+/** Renders a product's PNG lockup without a border box, or falls back to its Lucide icon. */
 export function ProductCardIcon({
   href,
   name,
   FallbackIcon,
-  gradient,
   iconImage,
 }: ProductCardIconProps) {
   const imageSrc = iconImage ?? PRODUCT_ICON_IMAGES[href];
 
   if (imageSrc) {
     return (
-      <div className="h-14 w-auto max-w-[140px] rounded-md bg-white border border-neutral-200 px-3 py-1.5 flex items-center justify-center group-hover:scale-105 transition-transform shrink-0">
+      <div className="h-11 sm:h-12 w-auto max-w-[165px] inline-flex items-center justify-start shrink-0 transition-transform duration-200 group-hover:scale-[1.03]">
         <img
           src={getAssetUrl(imageSrc)}
           alt={name}
@@ -70,6 +70,22 @@ export function ProductCardIcon({
           decoding="async"
           className="h-full w-auto max-w-full object-contain"
         />
+      </div>
+    );
+  }
+
+  if (href === "/products/attendance-management") {
+    return (
+      <div className="h-11 sm:h-12 inline-flex items-center justify-start shrink-0">
+        <AttendanceTimeIcon className="h-9 w-9 sm:h-10 sm:w-10 shrink-0" />
+      </div>
+    );
+  }
+
+  if (FallbackIcon) {
+    return (
+      <div className="h-11 sm:h-12 inline-flex items-center justify-start shrink-0">
+        <FallbackIcon className="h-7 w-7 text-blue-600" aria-hidden="true" />
       </div>
     );
   }

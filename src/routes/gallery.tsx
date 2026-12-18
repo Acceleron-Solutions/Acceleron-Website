@@ -221,7 +221,7 @@ function GalleryPage() {
         </Reveal>
 
         {/* Gallery Grid - Borderless TCS Editorial Cards */}
-        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 sm:gap-x-6 md:gap-x-8 gap-y-8 sm:gap-y-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 sm:gap-x-6 md:gap-x-8 gap-y-8 sm:gap-y-10">
           {filteredItems.map((item, idx) => (
             <Reveal key={item.id} delay={(idx % 6) * 0.05} className="h-full">
               <article className="tcs-card group relative cursor-pointer flex flex-col justify-between h-full">

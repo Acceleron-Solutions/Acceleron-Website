@@ -31,7 +31,7 @@ export function IndustryTemplate({ data }: IndustryTemplateProps) {
   };
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-background">
+    <main className="relative min-h-screen overflow-x-clip bg-background">
       <PageHero
         title={data.title}
         subtitle={data.subtitle}
@@ -119,7 +119,7 @@ export function IndustryTemplate({ data }: IndustryTemplateProps) {
                       <button
                         type="button"
                         onClick={() => toggleCaseStudy(cs.id)}
-                        className="w-full text-left p-5 sm:p-6 flex items-center justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-red/60 focus-visible:ring-inset select-none group"
+                        className="w-full text-left p-4 sm:p-6 flex items-center justify-between gap-3 sm:gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-red/60 focus-visible:ring-inset select-none group"
                         aria-expanded={isOpen}
                       >
                         <div className="flex-1 min-w-0 pr-2">
@@ -275,7 +275,7 @@ export function IndustryTemplate({ data }: IndustryTemplateProps) {
             </Reveal>
 
             <Reveal delay={0.2}>
-              <div className="rounded-md border border-neutral-200 bg-white p-8 sm:p-10">
+              <div className="rounded-md border border-neutral-200 bg-white p-5 sm:p-10">
                 <div className="mb-6">
                   <h3 className="text-2xl font-bold text-black">Why Acceleron?</h3>
                 </div>
@@ -301,8 +301,8 @@ export function IndustryTemplate({ data }: IndustryTemplateProps) {
       </section>
 
       {/* Bottom CTA Banner */}
-      <section className="border-t border-neutral-200 bg-white text-black py-16">
-        <div className="container mx-auto px-6 max-w-5xl text-center">
+      <section className="border-t border-neutral-200 bg-white text-black py-12 sm:py-16">
+        <div className="container mx-auto px-4 sm:px-6 max-w-5xl text-center">
           <Reveal>
             <h2 className="text-3xl sm:text-4xl font-bold text-black mb-4">
               Ready to Transform Your Industry Operations?

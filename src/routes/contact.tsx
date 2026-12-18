@@ -256,7 +256,7 @@ function ContactPage() {
           {/* Main Inquiry Form */}
           <div className="lg:col-span-8">
             <Reveal delay={0.1}>
-              <div className="rounded-md border border-border bg-card p-6 sm:p-10 md:p-12 shadow-xs relative">
+              <div className="rounded-md border border-border bg-card p-5 sm:p-10 md:p-12 shadow-xs relative">
                 <div className="mb-8 pb-6 border-b border-border">
                   <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight">
                     Start a Conversation with Our Architects
@@ -362,7 +362,7 @@ function ContactPage() {
                         <select
                           value={selectedCountryCode}
                           onChange={(e) => setSelectedCountryCode(e.target.value)}
-                          className="rounded-xl border border-border bg-background px-3 py-3.5 text-xs font-semibold text-foreground focus:outline-none focus:ring-2 focus:ring-brand/40"
+                          className="w-[104px] sm:w-auto shrink-0 rounded-xl border border-border bg-background px-2.5 sm:px-3 py-3 text-xs font-semibold text-foreground focus:outline-none focus:ring-2 focus:ring-brand/40"
                         >
                           {COUNTRY_CODES.map((c) => (
                             <option key={c.code} value={c.code}>
@@ -374,9 +374,9 @@ function ContactPage() {
                           type="tel"
                           name="Phone"
                           placeholder="98765 43210"
-                          className={`w-full rounded-xl border ${
+                          className={`min-w-0 flex-1 rounded-xl border ${
                             errors.phone ? "border-brand-red focus:ring-brand-red" : "border-border"
-                          } bg-white p-3.5 text-sm text-black placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-brand-red/30`}
+                          } bg-white p-3 text-sm text-black placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-brand-red/30`}
                         />
                       </div>
                       {errors.phone && (
@@ -486,7 +486,7 @@ function ContactPage() {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="btn btn-primary btn-lg w-full justify-center text-base font-bold shadow-lg shadow-brand-red/20 py-4"
+                      className="btn btn-primary btn-lg w-full justify-center text-sm sm:text-base font-bold shadow-lg shadow-brand-red/20 py-2.5 sm:py-4"
                     >
                       {isSubmitting ? (
                         <>
@@ -514,7 +514,7 @@ function ContactPage() {
           {/* Direct Support & Escalation Card */}
           <div className="lg:col-span-4 space-y-6">
             <Reveal delay={0.2}>
-              <div className="rounded-md border border-border bg-card p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-md border border-border bg-card p-5 sm:p-8 shadow-xs space-y-6">
                 <div>
                   <h3 className="text-xl font-bold text-foreground">
                     Direct Contact Channels
@@ -736,7 +736,7 @@ function ContactPage() {
         <div className="grid md:grid-cols-3 gap-6 sm:gap-8">
           {ENGAGEMENT_COMMITMENTS.map((comm, idx) => (
             <Reveal key={comm.title} delay={idx * 0.1} className="h-full">
-              <div className="rounded-md border border-border bg-card p-7 sm:p-8 h-full shadow-xs flex flex-col justify-between">
+              <div className="rounded-md border border-border bg-card p-5 sm:p-8 h-full shadow-xs flex flex-col justify-between">
                 <div>
                   <h3 className="text-lg font-bold text-foreground mb-2.5">
                     {comm.title}
@@ -766,17 +766,11 @@ function ContactPage() {
           </Reveal>
 
           <Reveal>
-            <Accordion type="single" collapsible className="w-full space-y-3">
+            <Accordion type="single" collapsible>
               {FAQS.map((faq, i) => (
-                <AccordionItem
-                  key={i}
-                  value={`faq-${i}`}
-                  className="rounded-md border border-border bg-card px-5 sm:px-6 shadow-xs"
-                >
-                  <AccordionTrigger className="text-base sm:text-lg font-bold text-foreground hover:no-underline py-4 text-left">
-                    {faq.q}
-                  </AccordionTrigger>
-                  <AccordionContent className="text-sm sm:text-base text-muted-foreground leading-relaxed pb-4">
+                <AccordionItem key={i} value={`faq-${i}`}>
+                  <AccordionTrigger>{faq.q}</AccordionTrigger>
+                  <AccordionContent>
                     {faq.isCareer ? (
                       <>
                         Explore opportunities to grow your career with us. Visit our{" "}
@@ -799,12 +793,12 @@ function ContactPage() {
       {/* SECTION 6: BOTTOM CTA BANNER */}
       <section className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-16 sm:py-20 text-center">
         <Reveal>
-          <div className="rounded-md border border-border bg-card p-8 sm:p-12 max-w-5xl mx-auto shadow-xs">
+          <div className="rounded-md border border-border bg-card p-5 sm:p-12 max-w-5xl mx-auto shadow-xs">
             <div className="relative z-10 space-y-5">
-              <h2 className="text-3xl sm:text-4xl font-bold text-foreground tracking-tight">
+              <h2 className="text-2xl sm:text-4xl font-bold text-foreground tracking-tight">
                 Ready to Engineer Your Digital Future?
               </h2>
-              <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+              <p className="text-sm sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
                 Speak directly with our solution architects today.
               </p>
 
@@ -813,11 +807,11 @@ function ContactPage() {
                   href="#form"
                   className="btn btn-primary btn-lg inline-flex items-center gap-2"
                 >
-                  Request a Session <ArrowRight className="h-5 w-5" />
+                  Request a Session <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5" />
                 </a>
               </div>
 
-              <div className="flex flex-wrap items-center justify-center gap-6 pt-4 text-xs sm:text-sm text-black border-t border-border max-w-md mx-auto">
+              <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 pt-4 text-xs sm:text-sm text-black border-t border-border max-w-md mx-auto">
                 <a
                   href="mailto:enquiry@acceleronsolutions.io"
                   className="inline-flex items-center gap-2 hover:text-brand-red transition-colors font-medium"

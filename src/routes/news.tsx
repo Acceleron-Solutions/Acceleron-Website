@@ -358,7 +358,7 @@ function NewsPage() {
         className="container mx-auto px-4 sm:px-6 max-w-5xl relative z-10 py-16 sm:py-24"
       >
         <Reveal>
-          <div className="rounded-md border border-neutral-200 bg-white p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
+          <div className="rounded-md border border-neutral-200 bg-white p-6 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8">
             <div className="space-y-3 max-w-xl text-center md:text-left">
               <span className="text-[10px] font-bold uppercase tracking-wider text-brand-red">
                 Media &amp; Press Relations
@@ -385,16 +385,16 @@ function NewsPage() {
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row md:flex-col gap-3 shrink-0 w-full sm:w-auto">
+            <div className="flex flex-wrap sm:flex-row md:flex-col items-center justify-center gap-2.5 sm:gap-3 shrink-0 w-full sm:w-auto">
               <a
                 href="mailto:enquiry@acceleronsolutions.io?subject=Media%20Inquiry%20-%20Acceleron%20Solutions"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-gradient px-6 py-3 text-xs font-bold text-white shadow-glow hover:scale-105 transition-all text-center"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-gradient px-4 sm:px-6 py-2 sm:py-3 text-xs font-bold text-white shadow-glow hover:scale-105 transition-all text-center"
               >
                 <span>Email Media Desk</span>
               </a>
               <a
                 href="tel:03335346222"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-card px-6 py-3 text-xs font-bold text-foreground hover:bg-muted/40 transition-colors text-center"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-card px-4 sm:px-6 py-2 sm:py-3 text-xs font-bold text-foreground hover:bg-muted/40 transition-colors text-center"
               >
                 <span>Call 033 3534 6222</span>
               </a>

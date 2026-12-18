@@ -324,7 +324,7 @@ export function TeamPage() {
         <section className="py-16 sm:py-24 bg-background">
           <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
             <Reveal>
-              <div className="rounded-lg border border-border bg-card p-8 sm:p-12 lg:p-16 shadow-sm">
+              <div className="rounded-lg border border-border bg-card p-5 sm:p-12 lg:p-16 shadow-sm">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                   <div className="lg:col-span-8">
                     <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight leading-tight mb-4">
@@ -349,21 +349,21 @@ export function TeamPage() {
                     </div>
                   </div>
 
-                  <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 justify-center">
+                  <div className="lg:col-span-4 flex flex-wrap lg:flex-col items-center lg:items-stretch gap-2.5 sm:gap-3 justify-start lg:justify-center">
                     <Link
                       to="/contact"
                       hash="form"
-                      className="inline-flex items-center justify-center gap-2 rounded-md bg-brand-red hover:bg-brand-red-dark text-white px-6 py-3.5 text-sm font-semibold shadow-sm transition-all"
+                      className="inline-flex items-center justify-center gap-2 rounded-md bg-brand-red hover:bg-brand-red-dark text-white px-4 sm:px-6 py-2 sm:py-3 text-xs sm:text-sm font-semibold shadow-sm transition-all"
                     >
                       <span>Schedule Executive Briefing</span>
-                      <ArrowRight className="h-4 w-4 ml-1" />
+                      <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 ml-0.5" />
                     </Link>
                     <Link
                       to="/careers"
-                      className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-card hover:bg-muted/50 text-foreground px-6 py-3.5 text-sm font-semibold transition-colors"
+                      className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-card hover:bg-muted/50 text-foreground px-4 sm:px-6 py-2 sm:py-3 text-xs sm:text-sm font-semibold transition-colors"
                     >
                       <span>Join Our Engineering Team</span>
-                      <ArrowUpRight className="h-4 w-4 ml-1" />
+                      <ArrowUpRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 ml-0.5" />
                     </Link>
                   </div>
                 </div>

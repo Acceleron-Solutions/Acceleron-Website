@@ -487,7 +487,7 @@ export function Nav() {
               <img
                 src={getAssetUrl("/Acceleronwhitelogo.png")}
                 alt="Acceleron Solutions"
-                className="h-9 sm:h-10 lg:h-11 w-auto object-contain border-0 outline-none opacity-95 transition-opacity hover:opacity-100"
+                className="h-8 sm:h-10 lg:h-11 w-auto object-contain border-0 outline-none opacity-95 transition-opacity hover:opacity-100"
               />
             </Link>
 
@@ -607,7 +607,7 @@ export function Nav() {
                 <img
                   src={getAssetUrl("/batch.png")}
                   alt="Great Place To Work Certified"
-                  className="h-full w-auto object-contain block py-0"
+                  className="h-full w-auto object-contain block py-1"
                 />
               </Link>
             )}
@@ -880,7 +880,7 @@ export function Nav() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             className={`lg:hidden fixed inset-x-0 ${scrolled ? "top-14" : "top-16"
-              } bg-[#1E2222] text-white border-b border-white/15 shadow-2xl max-h-[calc(100vh-4rem)] overflow-y-auto z-40`}
+              } bg-[#1E2222] text-white border-b border-white/15 shadow-2xl max-h-[calc(100dvh-3.5rem)] overflow-y-auto z-40`}
           >
             <div className="mx-auto max-w-7xl px-4 py-5 flex flex-col gap-1">
               {NAV_LINKS.map((l) => (
@@ -991,7 +991,7 @@ export function Nav() {
                   to="/contact"
                   hash="form"
                   onClick={() => setOpen(false)}
-                  className="group w-full inline-flex h-10 items-center justify-center gap-2 rounded-sm bg-brand-red hover:bg-brand-red-dark px-4 text-[13px] font-semibold tracking-wide text-white transition-all duration-150"
+                  className="group inline-flex h-9 items-center justify-center gap-2 rounded-sm bg-brand-red hover:bg-brand-red-dark px-5 text-xs sm:text-[13px] font-semibold tracking-wide text-white transition-all duration-150"
                 >
                   <span>Get in touch</span>
                   <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />

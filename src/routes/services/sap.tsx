@@ -20,6 +20,7 @@ import {
   ChevronDown,
 } from "lucide-react";
 import { Reveal } from "../../components/ui/Animations";
+import { DeliveryStageGrid } from "../../components/ui/DeliveryStageGrid";
 import { PageHero } from "../../components/ui/PageHero";
 import { Link } from "@tanstack/react-router";
 import { getAssetUrl } from "../../lib/assets";
@@ -128,7 +129,7 @@ const SAP_CAPABILITIES = [
     tagline: "Multi-Hyperscaler Hosting",
     text: "Low-risk migration of multi-terabyte SAP ECC and S/4HANA workloads to AWS, Azure, and Google Cloud with automated disaster recovery and cost optimization.",
     href: "/services/sap/sap-cloud-migration",
-    logo: "/icons/sap/SAP_Integration_to_Cloud-removebg-preview.png",
+    logo: "/icons/sap/SAP_Migration_to_Cloud-removebg-preview.png",
   },
   {
     title: "AuditComply & SAP Governance",
@@ -333,15 +334,15 @@ function SAPPage() {
                   >
                     <div className="rounded-xl border border-border/70 bg-card p-5 sm:p-6 h-full shadow-xs flex flex-col justify-between relative overflow-hidden">
                       <div>
-                        {/* Header: Logo & Action Arrow */}
-                        <div className="flex items-center justify-between gap-3 mb-4">
-                          <div className="flex h-11 w-auto max-w-[150px] shrink-0 items-center justify-center rounded-md bg-white px-2.5 py-1 border border-neutral-200 shadow-2xs">
+                        {/* Header: Logo (No Border Box) & Action Arrow */}
+                        <div className="flex items-center justify-between gap-3 mb-4 min-h-[44px]">
+                          <div className="h-11 inline-flex items-center justify-start shrink-0 max-w-[175px]">
                             <img
                               src={getAssetUrl(cap.logo || "/sap_s4hana-transparentbg.png")}
                               alt={cap.title}
                               loading="lazy"
                               decoding="async"
-                              className="h-full w-auto max-h-8 object-contain"
+                              className="h-8 sm:h-9 w-auto max-w-full object-contain mix-blend-multiply"
                             />
                           </div>
                           <span className="text-black group-hover:text-brand-red flex items-center justify-center transition-colors">
@@ -444,7 +445,7 @@ function SAPPage() {
       </section>
 
       {/* ═══════════════════ SECTION 6: DELIVERY METHODOLOGY (SAP ACTIVATE) ═══════════════════ */}
-      <section className="relative bg-background py-14 sm:py-20 border-b border-border">
+      <section className="relative bg-white text-black py-14 sm:py-20 border-b border-border">
         <div className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10">
           <Reveal>
             <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
@@ -457,38 +458,14 @@ function SAPPage() {
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-            {METHODOLOGY_STEPS.map((m, idx) => (
-              <Reveal key={m.step} delay={idx * 0.06} className="h-full">
-                <div className="relative rounded-lg border border-border/70 bg-card p-5 h-full shadow-xs flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between mb-3.5">
-                      <span className="text-xs font-mono font-bold text-brand-red px-2 py-0.5 rounded-sm bg-muted border border-border">
-                        PHASE {m.step}
-                      </span>
-                    </div>
-
-                    <h3 className="text-sm sm:text-base font-semibold text-foreground mb-1.5">
-                      {m.phase}
-                    </h3>
-
-                    <p className="text-xs text-muted-foreground leading-relaxed mb-4">
-                      {m.desc}
-                    </p>
-                  </div>
-
-                  <div className="pt-3 border-t border-border/60">
-                    <div className="text-[10px] uppercase tracking-wider text-black font-semibold mb-0.5">
-                      Key Milestone
-                    </div>
-                    <div className="text-xs font-medium text-foreground">
-                      {m.deliverable}
-                    </div>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          <DeliveryStageGrid
+            items={METHODOLOGY_STEPS.map((m) => ({
+              title: m.phase,
+              desc: m.desc,
+              milestoneLabel: "Key Milestone",
+              deliverable: m.deliverable,
+            }))}
+          />
         </div>
       </section>
 
@@ -496,7 +473,7 @@ function SAPPage() {
       <section className="relative bg-white text-black py-14 sm:py-20 border-b border-border text-center">
         <div className="container mx-auto px-4 sm:px-6 max-w-4xl relative z-10">
           <Reveal>
-            <div className="rounded-xl border border-border bg-card p-8 sm:p-12 shadow-sm relative overflow-hidden">
+            <div className="rounded-xl border border-border bg-card p-5 sm:p-12 shadow-sm relative overflow-hidden">
               <div className="relative z-10 space-y-4">
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight">
                   Ready to Modernize Your SAP Landscape?
@@ -504,18 +481,18 @@ function SAPPage() {
                 <p className="text-xs sm:text-sm md:text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed">
                   Engage directly with our certified SAP enterprise architects to conduct a complimentary Clean Core readiness audit and S/4HANA migration roadmap.
                 </p>
-                <div className="pt-3 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <div className="pt-3 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
                   <Link
                     to="/contact"
                     hash="form"
-                    className="inline-flex items-center justify-center gap-2 rounded-md bg-brand-red hover:bg-brand-red-dark px-7 py-3 text-sm font-semibold text-white shadow-sm transition-all w-full sm:w-auto"
+                    className="inline-flex items-center justify-center gap-2 rounded-md bg-brand-red hover:bg-brand-red-dark px-4 sm:px-7 py-2 sm:py-3 text-xs sm:text-sm font-semibold text-white shadow-sm transition-all"
                   >
                     <span>Schedule Executive Briefing</span>
-                    <ArrowRight className="h-4 w-4" />
+                    <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                   </Link>
                   <Link
                     to="/services"
-                    className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-muted/40 hover:bg-muted px-6 py-3 text-sm font-semibold text-foreground transition-all w-full sm:w-auto"
+                    className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-muted/40 hover:bg-muted px-4 sm:px-6 py-2 sm:py-3 text-xs sm:text-sm font-semibold text-foreground transition-all"
                   >
                     <span>Explore All Practices</span>
                   </Link>

@@ -338,7 +338,7 @@ function CareersPage() {
   };
 
   return (
-    <main className="relative min-h-screen bg-background">
+    <main className="relative min-h-screen overflow-x-clip bg-background">
       {/* SECTION 1: STATIONARY HERO */}
       <PageHero
         badge="GREAT PLACE TO WORK® CERTIFIED • CAREERS"
@@ -441,7 +441,7 @@ function CareersPage() {
               </Reveal>
 
               <Reveal delay={0.16}>
-                <div className="flex flex-wrap gap-4 pt-4">
+                <div className="flex flex-wrap gap-2.5 sm:gap-4 pt-3 sm:pt-4">
                   <a
                     href="#openings"
                     className="btn btn-primary btn-md inline-flex items-center gap-2"
@@ -612,11 +612,10 @@ function CareersPage() {
                   <button
                     key={dept.key}
                     onClick={() => setSelectedDepartment(dept.key)}
-                    className={`text-xs font-semibold px-3 py-1.5 rounded-sm transition-colors cursor-pointer ${
-                      isActive
-                        ? "bg-brand-red text-white"
-                        : "bg-muted text-muted-foreground hover:text-foreground hover:bg-muted/80 border border-border"
-                    }`}
+                    className={`text-xs font-semibold px-3 py-1.5 rounded-sm transition-colors cursor-pointer ${isActive
+                      ? "bg-brand-red text-white"
+                      : "bg-muted text-muted-foreground hover:text-foreground hover:bg-muted/80 border border-border"
+                      }`}
                   >
                     {dept.label}
                   </button>
@@ -706,23 +705,22 @@ function CareersPage() {
                         </div>
 
                         {/* Action Buttons */}
-                        <div className="flex sm:flex-col lg:flex-row items-center gap-3 shrink-0">
+                        <div className="flex flex-wrap sm:flex-col lg:flex-row items-center gap-2.5 sm:gap-3 shrink-0">
                           <button
                             type="button"
                             onClick={() => setExpandedJobId(isExpanded ? null : job.id)}
-                            className="btn btn-outline btn-sm w-full sm:w-auto"
+                            className="btn btn-outline btn-sm"
                           >
                             <span>{isExpanded ? "Hide Details" : "View Responsibilities"}</span>
                             <ChevronDown
-                              className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                                isExpanded ? "rotate-180" : ""
-                              }`}
+                              className={`h-3.5 w-3.5 transition-transform duration-200 ${isExpanded ? "rotate-180" : ""
+                                }`}
                             />
                           </button>
                           <button
                             type="button"
                             onClick={() => handleApplyClick(job.title)}
-                            className="btn btn-primary btn-sm w-full sm:w-auto"
+                            className="btn btn-primary btn-sm"
                           >
                             <span>Apply for Role</span>
                             <ArrowRight className="h-3.5 w-3.5" />
@@ -1078,25 +1076,25 @@ function CareersPage() {
         <section className="py-16 sm:py-20 bg-white text-black">
           <div className="container mx-auto px-4 sm:px-6 max-w-4xl text-center">
             <Reveal>
-              <div className="rounded-md border border-border bg-card p-8 sm:p-12 shadow-xs">
+              <div className="rounded-md border border-border bg-card p-5 sm:p-12 shadow-xs">
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-4 tracking-tight">
                   Ready to Build the Future of Enterprise Software?
                 </h2>
-                <p className="text-muted-foreground text-sm sm:text-base max-w-2xl mx-auto mb-8 leading-relaxed">
+                <p className="text-muted-foreground text-sm sm:text-base max-w-2xl mx-auto mb-6 sm:mb-8 leading-relaxed">
                   Whether you are a seasoned principal architect or an ambitious software engineer, we would love to connect and explore how our journeys align.
                 </p>
 
-                <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
+                <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 mb-6 sm:mb-8">
                   <a
                     href="#openings"
-                    className="w-full sm:w-auto btn btn-primary btn-md inline-flex items-center justify-center gap-2"
+                    className="btn btn-primary btn-md inline-flex items-center justify-center gap-2"
                   >
                     <span>View All {CURRENT_OPENINGS.length} Positions</span>
                     <ArrowRight className="h-4 w-4" />
                   </a>
                   <Link
                     to="/culture"
-                    className="w-full sm:w-auto btn btn-outline btn-md inline-flex items-center justify-center gap-2"
+                    className="btn btn-outline btn-md inline-flex items-center justify-center gap-2"
                   >
                     <span>Explore Life &amp; Celebrations</span>
                   </Link>

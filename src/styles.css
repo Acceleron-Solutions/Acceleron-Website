@@ -188,13 +188,13 @@
     @apply bg-background text-foreground border border-border hover:bg-muted hover:border-neutral-400 transition-colors;
   }
   .btn-lg {
-    @apply px-6 sm:px-7 py-3 min-h-[46px] text-sm sm:text-base font-semibold;
+    @apply px-4 sm:px-7 py-2 sm:py-3 min-h-[38px] sm:min-h-[46px] text-xs sm:text-base font-semibold;
   }
   .btn-md {
-    @apply px-5 sm:px-6 py-2.5 min-h-[40px] text-xs sm:text-sm font-semibold;
+    @apply px-3.5 sm:px-6 py-2 sm:py-2.5 min-h-[34px] sm:min-h-[40px] text-xs sm:text-sm font-semibold;
   }
   .btn-sm {
-    @apply px-3.5 sm:px-4 py-2 min-h-[34px] text-xs font-medium;
+    @apply px-3 sm:px-4 py-1.5 sm:py-2 min-h-[32px] sm:min-h-[34px] text-xs font-medium;
   }
 
   /* Interactive link style uniform red accent */
@@ -272,6 +272,13 @@ a:not([class*="btn"]):not([class*="text-white"]):not([class*="bg-"]):not(.card-l
 }
 @utility shadow-red-glow {
   box-shadow: 0 4px 12px -2px rgba(222, 30, 36, 0.2);
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 @utility bg-mesh {
   background: transparent;
@@ -512,6 +519,58 @@ html, body {
   top: 0 !important;
   z-index: 0 !important;
   will-change: transform, opacity;
+}
+
+/* Feathered backdrop blur and directional dark scrim behind left-aligned hero text */
+.hero-left-blur {
+  pointer-events: none;
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 100%;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  mask-image: linear-gradient(90deg, #000 0%, #000 55%, rgba(0, 0, 0, 0.35) 82%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 55%, rgba(0, 0, 0, 0.35) 82%, transparent 100%);
+}
+
+.hero-left-scrim {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.88) 0%,
+    rgba(0, 0, 0, 0.78) 45%,
+    rgba(0, 0, 0, 0.56) 85%,
+    rgba(0, 0, 0, 0.35) 100%
+  );
+}
+
+@media (min-width: 640px) {
+  .hero-left-blur {
+    width: 78%;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    mask-image: linear-gradient(90deg, #000 0%, #000 45%, rgba(0, 0, 0, 0.45) 72%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 45%, rgba(0, 0, 0, 0.45) 72%, transparent 100%);
+  }
+
+  .hero-left-scrim {
+    background: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.88) 0%,
+      rgba(0, 0, 0, 0.78) 28%,
+      rgba(0, 0, 0, 0.62) 50%,
+      rgba(0, 0, 0, 0.28) 72%,
+      rgba(0, 0, 0, 0) 92%
+    );
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-left-blur {
+    width: 68%;
+  }
 }
 
 /* Content sheet that rolls up over the sticky hero */

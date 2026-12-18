@@ -32,17 +32,19 @@ export function Footer() {
             </p>
 
             <div className="pt-2">
-              <div className="inline-flex items-center gap-3 p-3 rounded-md border border-neutral-800 bg-neutral-950">
-                <img
-                  src={getAssetUrl(GAINWELL_GROUP_LOGO)}
-                  alt="Gainwell Group"
-                  className="h-7 w-auto object-contain brightness-0 invert opacity-90 shrink-0"
-                />
-                <div className="border-l border-neutral-800 pl-3">
-                  <div className="text-[10px] uppercase tracking-wider font-semibold text-neutral-300">
+              <div className="inline-flex max-w-full items-stretch rounded-md border border-neutral-800 bg-neutral-950 overflow-hidden">
+                <div className="bg-white px-2.5 sm:px-3.5 py-2 sm:py-2.5 flex items-center justify-center shrink-0">
+                  <img
+                    src={getAssetUrl(GAINWELL_GROUP_LOGO)}
+                    alt="Gainwell Group"
+                    className="h-5 sm:h-7 w-auto object-contain"
+                  />
+                </div>
+                <div className="border-l border-neutral-800 px-2.5 sm:px-3.5 py-2 sm:py-2.5 flex flex-col justify-center min-w-0">
+                  <div className="text-[9px] sm:text-[10px] uppercase tracking-wider font-semibold text-neutral-300">
                     A Gainwell Group Company
                   </div>
-                  <div className="text-xs text-white font-medium">
+                  <div className="text-[11px] sm:text-xs text-white font-medium">
                     80+ Years Industrial Legacy
                   </div>
                 </div>
@@ -181,9 +183,9 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar: Legal, Compliance & Copyright */}
-        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-neutral-300">
+        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-neutral-300 text-center md:text-left">
           <p>© {currentYear} Acceleron Solutions Pvt. Ltd. All rights reserved.</p>
-          <div className="flex flex-wrap items-center gap-6">
+          <div className="flex flex-wrap items-center justify-center md:justify-end gap-x-5 gap-y-2 sm:gap-6">
             <Link to="/about" className="hover:text-white transition-colors">
               About Acceleron
             </Link>

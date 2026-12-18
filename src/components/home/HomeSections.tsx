@@ -68,7 +68,7 @@ export function WhyChooseUs() {
                   window.location.href = "/contact#form";
                 }
               }}
-              className="inline-flex items-center justify-center gap-2 rounded-md bg-brand-red hover:bg-brand-red-dark px-7 py-3 text-sm font-semibold text-white shadow-xs transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-brand-red hover:bg-brand-red-dark px-5 sm:px-7 py-2 sm:py-3 text-xs sm:text-sm font-semibold text-white shadow-xs transition-colors cursor-pointer"
             >
               Partner with us
               <ArrowRight className="h-4 w-4" />
@@ -300,18 +300,18 @@ export function CSRSection({ images }: { images?: CsrCarouselImage[] }) {
             </Reveal>
 
             <Reveal delay={0.4}>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
+              <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-2.5 sm:gap-3">
                 <Link
                   to="/csr"
-                  className="inline-flex items-center justify-center gap-2 rounded-md bg-brand-red hover:bg-brand-red-dark text-white px-6 py-2.5 text-xs sm:text-sm font-semibold shadow-xs transition-colors"
+                  className="inline-flex items-center justify-center gap-2 rounded-md bg-brand-red hover:bg-brand-red-dark text-white px-4 sm:px-6 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold shadow-xs transition-colors"
                 >
                   <span>Explore CSR Initiatives</span>
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 </Link>
                 <Link
                   to="/csr"
                   hash="initiatives"
-                  className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-card hover:bg-muted text-foreground px-5 py-2.5 text-xs sm:text-sm font-semibold shadow-xs transition-colors"
+                  className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-card hover:bg-muted text-foreground px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold shadow-xs transition-colors"
                 >
                   <span>View Impact &amp; Gallery</span>
                 </Link>
@@ -418,7 +418,7 @@ export function GlobalPresence() {
                       setActiveLoc(loc);
                     }
                   }}
-                  className={`group rounded-md border p-5 cursor-pointer transition-colors shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red/60 focus-visible:ring-offset-2 ${activeLoc?.city === loc.city
+                  className={`group rounded-md border p-4 sm:p-5 cursor-pointer transition-colors shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red/60 focus-visible:ring-offset-2 ${activeLoc?.city === loc.city
                       ? "border-brand-red/70 border-l-4 border-l-brand-red bg-neutral-50"
                       : "border-neutral-200 bg-white"
                     }`}
@@ -540,7 +540,7 @@ export function InsightsSection() {
       <section className="relative bg-muted py-16 sm:py-20 border-b border-border/80">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 relative z-10">
           <Reveal>
-            <div className="flex flex-col md:flex-row justify-between items-end gap-6 mb-12">
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 sm:gap-6 mb-10 sm:mb-12">
               <div>
                 <h2 className="text-3xl md:text-4xl font-bold text-foreground">
                   Perspectives & Tech Pulse

@@ -102,10 +102,10 @@ function BlogDetailPage() {
         </Reveal>
       </section>
 
-      <section className="container mx-auto px-6 max-w-7xl relative z-10 py-20 sm:py-24 bg-white text-black">
+      <section className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 py-14 sm:py-20 bg-white text-black">
         <Reveal>
-          <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold text-foreground">Related <span className="text-gradient">Insights</span></h2>
+          <div className="text-center mb-10 sm:mb-12">
+            <h2 className="text-2xl sm:text-3xl font-bold text-foreground">Related <span className="text-gradient">Insights</span></h2>
           </div>
         </Reveal>
 

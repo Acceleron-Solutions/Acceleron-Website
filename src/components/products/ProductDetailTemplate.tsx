@@ -111,7 +111,7 @@ interface ProductDetailTemplateProps {
 
 export function ProductDetailTemplate({ data }: ProductDetailTemplateProps) {
   return (
-    <main className="relative min-h-screen bg-background">
+    <main className="relative min-h-screen overflow-x-clip bg-background">
       {/* SECTION 1: STATIONARY HERO */}
       <PageHero
         badge={data.badge}
@@ -398,25 +398,25 @@ export function ProductDetailTemplate({ data }: ProductDetailTemplateProps) {
         <section className="border-t border-border py-16 sm:py-20 bg-white text-black">
           <div className="container mx-auto px-4 sm:px-6 max-w-4xl text-center">
             <Reveal>
-              <div className="rounded-md border border-border bg-card p-8 sm:p-12 shadow-xs">
+              <div className="rounded-md border border-border bg-card p-5 sm:p-12 shadow-xs">
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-4 tracking-tight">
                   Deploy Acceleron's {data.productName} Across Your Enterprise
                 </h2>
-                <p className="text-muted-foreground text-sm sm:text-base max-w-2xl mx-auto mb-8 leading-relaxed">
+                <p className="text-muted-foreground text-sm sm:text-base max-w-2xl mx-auto mb-6 sm:mb-8 leading-relaxed">
                   Consult with our solution architects for an end-to-end technical discovery, ERP compatibility assessment, and live proof-of-value demonstration tailored to your operating environment.
                 </p>
 
-                <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
+                <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 mb-6 sm:mb-8">
                   <Link
                     to="/contact"
-                    className="w-full sm:w-auto btn btn-primary btn-md inline-flex items-center justify-center gap-2"
+                    className="btn btn-primary btn-md inline-flex items-center justify-center gap-2"
                   >
                     <span>Schedule Solution Discovery</span>
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                   <Link
                     to={data.categoryHref as any}
-                    className="w-full sm:w-auto btn btn-outline btn-md inline-flex items-center justify-center gap-2"
+                    className="btn btn-outline btn-md inline-flex items-center justify-center gap-2"
                   >
                     <span>Explore {data.categoryTitle}</span>
                   </Link>

@@ -457,7 +457,7 @@ function ITCustomSolutionsPage() {
       <section className="bg-white text-black relative z-10 py-16 sm:py-24 text-center">
         <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
           <Reveal>
-            <div className="rounded-md border border-neutral-200 bg-white p-8 sm:p-12 md:p-16 relative overflow-hidden max-w-5xl mx-auto">
+            <div className="rounded-md border border-neutral-200 bg-white p-5 sm:p-12 md:p-16 relative overflow-hidden max-w-5xl mx-auto">
               <div className="relative z-10 space-y-6">
                 <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-black tracking-tight">
                   Build Your Custom Enterprise Solution
@@ -476,7 +476,7 @@ function ITCustomSolutionsPage() {
                   </Link>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-center gap-6 pt-4 text-xs sm:text-sm text-black border-t border-neutral-200 max-w-md mx-auto">
+                <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 pt-4 text-xs sm:text-sm text-black border-t border-neutral-200 max-w-md mx-auto">
                   <a
                     href="mailto:enquiry@acceleronsolutions.io"
                     className="inline-flex items-center gap-2 hover:text-brand-red transition-colors font-medium"

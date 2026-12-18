@@ -18,6 +18,7 @@ import {
   FileCheck2,
 } from "lucide-react";
 import { Reveal } from "../../components/ui/Animations";
+import { DeliveryStageGrid } from "../../components/ui/DeliveryStageGrid";
 import { PageHero } from "../../components/ui/PageHero";
 import {
   Accordion,
@@ -354,7 +355,7 @@ function ManageEnginePage() {
                     </div>
 
                     <div className="pt-4 border-t border-border/60 flex flex-wrap items-center justify-between gap-3">
-                      <div className="text-[11px] text-muted-foreground font-mono hidden sm:block">
+                      <div className="text-[11px] text-muted-foreground font-mono">
                         Deliverable: {prod.deliverable.split(",")[0]}
                       </div>
                       <div className="flex items-center gap-3 ml-auto">
@@ -380,7 +381,7 @@ function ManageEnginePage() {
         </section>
 
         {/* ═══════════════════ SECTION 4: IMPLEMENTATION FRAMEWORK ═══════════════════ */}
-        <section className="relative py-12 sm:py-20 border-b border-border">
+        <section className="relative py-12 sm:py-20 bg-white text-black border-b border-border">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
               <Reveal delay={0.05}>
@@ -395,34 +396,14 @@ function ManageEnginePage() {
               </Reveal>
             </div>
 
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-              {IMPLEMENTATION_STEPS.map((step, idx) => (
-                <Reveal key={step.step} delay={idx * 0.05} className="h-full">
-                  <div className="rounded-lg border border-border/80 bg-card p-5 h-full flex flex-col justify-between shadow-2xs">
-                    <div>
-                      <div className="text-xs font-mono font-semibold text-brand-red mb-2">
-                        Phase {step.step}
-                      </div>
-                      <h3 className="text-sm sm:text-base font-semibold text-foreground mb-2 leading-snug">
-                        {step.phase}
-                      </h3>
-                      <p className="text-xs text-muted-foreground leading-relaxed mb-4">
-                        {step.desc}
-                      </p>
-                    </div>
-
-                    <div className="pt-3 border-t border-border/60">
-                      <div className="text-[10px] font-mono text-muted-foreground uppercase">
-                        Deliverable
-                      </div>
-                      <div className="text-xs font-medium text-foreground mt-0.5">
-                        {step.deliverable}
-                      </div>
-                    </div>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
+            <DeliveryStageGrid
+              items={IMPLEMENTATION_STEPS.map((step) => ({
+                title: step.phase,
+                desc: step.desc,
+                milestoneLabel: "Deliverable",
+                deliverable: step.deliverable,
+              }))}
+            />
           </div>
         </section>
 
@@ -443,19 +424,11 @@ function ManageEnginePage() {
             </div>
 
             <Reveal>
-              <Accordion type="single" collapsible className="w-full space-y-3">
+              <Accordion type="single" collapsible>
                 {FAQS.map((faq, i) => (
-                  <AccordionItem
-                    key={i}
-                    value={`faq-${i}`}
-                    className="rounded-lg border border-border/70 bg-card px-5 data-[state=open]:border-black transition-colors shadow-2xs"
-                  >
-                    <AccordionTrigger className="text-sm sm:text-base font-semibold text-foreground hover:no-underline py-4 text-left">
-                      {faq.q}
-                    </AccordionTrigger>
-                    <AccordionContent className="text-xs sm:text-sm text-muted-foreground leading-relaxed pb-4 pt-1 border-t border-border/50">
-                      {faq.a}
-                    </AccordionContent>
+                  <AccordionItem key={i} value={`faq-${i}`}>
+                    <AccordionTrigger>{faq.q}</AccordionTrigger>
+                    <AccordionContent>{faq.a}</AccordionContent>
                   </AccordionItem>
                 ))}
               </Accordion>
@@ -467,7 +440,7 @@ function ManageEnginePage() {
         <section className="relative py-14 sm:py-20">
           <div className="mx-auto max-w-5xl px-4 sm:px-6">
             <Reveal>
-              <div className="rounded-xl border border-border bg-card p-8 sm:p-12 text-center shadow-xs">
+              <div className="rounded-xl border border-border bg-card p-5 sm:p-12 text-center shadow-xs">
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight mb-3">
                   Schedule a ManageEngine Architecture &amp; Licensing Session
                 </h2>
@@ -475,18 +448,18 @@ function ManageEnginePage() {
                   Engage directly with our certified ManageEngine specialists to evaluate your endpoint estate, audit licensing tiers, and design automated ITIL service desk workflows.
                 </p>
 
-                <div className="flex flex-wrap items-center justify-center gap-3">
+                <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
                   <Link
                     to="/contact"
                     hash="form"
-                    className="inline-flex items-center gap-2 rounded-md bg-brand-red hover:bg-brand-red-dark px-6 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-xs transition-colors"
+                    className="inline-flex items-center gap-2 rounded-md bg-brand-red hover:bg-brand-red-dark px-4 sm:px-6 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold text-white shadow-xs transition-colors"
                   >
                     <span>Schedule Architecture Session</span>
-                    <ArrowUpRight className="h-4 w-4" />
+                    <ArrowUpRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                   </Link>
                   <a
                     href="mailto:enquiry@acceleronsolutions.io"
-                    className="inline-flex items-center gap-2 rounded-md border border-border bg-background hover:bg-muted px-5 py-2.5 text-xs sm:text-sm font-semibold text-foreground transition-colors"
+                    className="inline-flex items-center gap-2 rounded-md border border-border bg-background hover:bg-muted px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold text-foreground transition-colors"
                   >
                     <span>enquiry@acceleronsolutions.io</span>
                   </a>

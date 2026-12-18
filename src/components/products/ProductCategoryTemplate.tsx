@@ -93,7 +93,7 @@ export function ProductCategoryTemplate({ data }: ProductCategoryTemplateProps) 
   ].filter((c) => c.slug !== data.slug);
 
   return (
-    <main className="relative min-h-screen bg-background">
+    <main className="relative min-h-screen overflow-x-clip bg-background">
       {/* SECTION 1: STATIONARY HERO */}
       <PageHero
         badge={data.badge}
@@ -188,12 +188,12 @@ export function ProductCategoryTemplate({ data }: ProductCategoryTemplateProps) 
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             {data.products.map((prod, pIdx) => (
               <Reveal key={prod.name} delay={pIdx * 0.06} className="h-full">
-                <article className="tcs-card group rounded-md border border-border bg-card p-6 sm:p-7 h-full shadow-xs flex flex-col justify-between">
+                <article className="tcs-card group relative rounded-md bg-neutral-100/75 p-5 sm:p-6 h-full flex flex-col justify-between">
                   <div>
-                    <div className="flex items-center justify-between gap-3 mb-5">
+                    <div className="flex flex-wrap items-center justify-between gap-2.5 mb-5 min-h-[44px]">
                       <ProductCardIcon
                         href={prod.href}
                         name={prod.name}
@@ -201,32 +201,35 @@ export function ProductCategoryTemplate({ data }: ProductCategoryTemplateProps) 
                         gradient={prod.gradient}
                         iconImage={prod.iconImage}
                       />
-                      <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground bg-muted px-2.5 py-0.5 rounded-sm border border-border truncate">
+                      <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-neutral-700">
                         {prod.badge}
                       </span>
                     </div>
 
-                    <h3 className="text-xl font-bold text-foreground mb-3 leading-snug">
+                    <h3 className="text-lg sm:text-xl font-bold text-black mb-2.5 leading-snug">
                       <Link
                         to={prod.href as any}
-                        className="card-link text-foreground tcs-underline after:absolute after:inset-0 focus:outline-none"
+                        className="card-link text-black tcs-underline after:absolute after:inset-0 focus:outline-none"
                       >
                         {prod.name}
                       </Link>
                     </h3>
 
-                    <p className="text-muted-foreground text-sm leading-relaxed mb-6">
+                    <p className="text-neutral-700 text-xs sm:text-sm leading-relaxed mb-5">
                       {prod.desc}
                     </p>
 
                     {prod.features && prod.features.length > 0 && (
-                      <div className="space-y-2.5 pt-4 border-t border-border mb-6">
-                        <div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground mb-2">
-                          Key Capabilities
+                      <div className="space-y-2 p-3.5 rounded-md bg-white mb-5">
+                        <div className="text-[10px] font-bold uppercase tracking-wider text-neutral-600 flex items-center justify-between pb-1.5 border-b border-neutral-200/70">
+                          <span>Key Capabilities</span>
+                          <span className="text-[10px] font-mono text-black font-bold">
+                            {prod.features.length} Modules
+                          </span>
                         </div>
                         {prod.features.map((feat, fIdx) => (
-                          <div key={fIdx} className="flex items-start gap-2.5 text-xs text-black">
-                            <span className="h-1.5 w-1.5 rounded-full bg-brand-red shrink-0 mt-1.5" aria-hidden="true" />
+                          <div key={fIdx} className="flex items-start gap-2 text-xs text-black leading-snug">
+                            <span className="h-1.5 w-1.5 rounded-full bg-black shrink-0 mt-1.5" aria-hidden="true" />
                             <span>{feat}</span>
                           </div>
                         ))}
@@ -234,12 +237,12 @@ export function ProductCategoryTemplate({ data }: ProductCategoryTemplateProps) 
                     )}
                   </div>
 
-                  <div className="pt-4 border-t border-border flex items-center justify-between">
-                    <span className="inline-flex items-center gap-2 text-xs font-semibold text-brand-red">
+                  <div className="pt-3.5 border-t border-neutral-200/80 flex items-center justify-between">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-black">
                       <span className="tcs-underline-subtle">Explore Solution &amp; Demo</span>
                       <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                     </span>
-                    <span className="text-[11px] font-semibold text-black">
+                    <span className="text-[11px] font-semibold text-neutral-600">
                       Acceleron IP
                     </span>
                   </div>
@@ -400,25 +403,25 @@ export function ProductCategoryTemplate({ data }: ProductCategoryTemplateProps) 
         <section className="border-t border-border py-16 sm:py-20 bg-white text-black">
           <div className="container mx-auto px-4 sm:px-6 max-w-4xl text-center">
             <Reveal>
-              <div className="rounded-md border border-border bg-card p-8 sm:p-12 shadow-xs">
+              <div className="rounded-md border border-border bg-card p-5 sm:p-12 shadow-xs">
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-4 tracking-tight">
                   Accelerate Your {data.categoryTitle} Transformation
                 </h2>
-                <p className="text-muted-foreground text-sm sm:text-base max-w-2xl mx-auto mb-8 leading-relaxed">
+                <p className="text-muted-foreground text-sm sm:text-base max-w-2xl mx-auto mb-6 sm:mb-8 leading-relaxed">
                   Schedule a confidential architecture discovery session with our senior solution architects to evaluate deployment timelines, ERP integration, and customized proof-of-concept scopes.
                 </p>
 
-                <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
+                <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 mb-6 sm:mb-8">
                   <Link
                     to="/contact"
-                    className="w-full sm:w-auto btn btn-primary btn-md inline-flex items-center justify-center gap-2"
+                    className="btn btn-primary btn-md inline-flex items-center justify-center gap-2"
                   >
                     <span>Schedule Technical Discovery</span>
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                   <Link
                     to="/products"
-                    className="w-full sm:w-auto btn btn-outline btn-md inline-flex items-center justify-center gap-2"
+                    className="btn btn-outline btn-md inline-flex items-center justify-center gap-2"
                   >
                     <span>View All 20 Enterprise Products</span>
                   </Link>

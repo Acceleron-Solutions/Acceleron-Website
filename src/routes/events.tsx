@@ -208,10 +208,10 @@ function EventsPage() {
                     <div className="pt-4 border-t border-border/50">
                       <Link
                         to={evt.ctaHref as any}
-                        className="inline-flex items-center justify-center gap-2 w-full rounded-xl bg-brand-gradient py-3.5 px-6 text-xs font-bold text-white shadow-glow hover:scale-[1.02] transition-transform"
+                        className="inline-flex items-center justify-center gap-2 w-auto sm:w-full rounded-xl bg-brand-gradient py-2.5 sm:py-3.5 px-4 sm:px-6 text-xs font-bold text-white shadow-glow hover:scale-[1.02] transition-transform"
                       >
                         <span>{evt.ctaText}</span>
-                        <ArrowRight className="h-4 w-4" />
+                        <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                       </Link>
                       <p className="text-[11px] text-center text-muted-foreground mt-2">
                         Complimentary registration for enterprise executives.
@@ -314,20 +314,20 @@ function EventsPage() {
       {/* SECTION 3: EVENT REGISTRATION & ENGAGEMENT CTA */}
       <section className="container mx-auto px-4 sm:px-6 max-w-5xl relative z-10 py-16 sm:py-24">
         <Reveal>
-          <div className="rounded-md border border-neutral-200 bg-white p-8 sm:p-14 text-center relative overflow-hidden">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-black max-w-2xl mx-auto leading-tight mb-4">
+          <div className="rounded-md border border-neutral-200 bg-white p-6 sm:p-14 text-center relative overflow-hidden">
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold text-black max-w-2xl mx-auto leading-tight mb-4">
               Looking for a Keynote Speaker or Technical Panelist?
             </h2>
-            <p className="text-black text-sm sm:text-base leading-relaxed max-w-xl mx-auto mb-8">
+            <p className="text-black text-sm sm:text-base leading-relaxed max-w-xl mx-auto mb-6 sm:mb-8">
               Visitors can register for upcoming sessions or request presentation decks and recordings from past webinars by reaching out via our contact page.
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-4">
+            <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 rounded-md bg-brand-red hover:bg-brand-red-dark px-8 py-3.5 text-xs font-bold text-white transition-colors"
+                className="inline-flex items-center gap-2 rounded-md bg-brand-red hover:bg-brand-red-dark px-5 sm:px-8 py-2.5 sm:py-3.5 text-xs font-bold text-white transition-colors"
               >
                 <span>Get in Touch with Our Events Team</span>
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
               </Link>
             </div>
           </div>
