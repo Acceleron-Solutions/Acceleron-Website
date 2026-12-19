@@ -69,6 +69,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "google-site-verification", content: "eiMk7QYrfBWKCfMV7Sfuiyv3CtH-Qo1s1l5SGlMLVXk" },
       { title: "Acceleron Solutions | SAP, AI & Enterprise IT Services" },
       { name: "description", content: "Acceleron Solutions, part of the Gainwell Group, delivers SAP consulting, Zoho solutions, custom software, AI and enterprise IT services." },
       { name: "author", content: "Acceleron Solutions" },
